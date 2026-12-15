@@ -1,0 +1,171 @@
+"""One-off M-Pesa payments for the Shamba Yetu Lands site (site viewings, posting plans).
+
+The land site cannot call M-Pesa itself, so it links here:
+    /pay/?amount=1000&ref=VISIT-S034-AB12C
+The customer enters their phone, approves the STK prompt, and sees the M-Pesa code to copy back.
+"""
+import logging
+import re
+from datetime import timedelta
+
+from django.conf import settings
+import json
+
+from django.http import Http404, JsonResponse
+from django.shortcuts import redirect, render
+from django.utils import timezone
+from django.utils.crypto import constant_time_compare, salted_hmac
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_GET, require_POST
+
+from . import mpesa
+
+from .models import Payment
+
+logger = logging.getLogger("pay")
+
+PHONE_LIMIT = (3, timedelta(minutes=10))   # prompts per phone
+IP_LIMIT = (10, timedelta(hours=1))        # prompts per visitor
+
+
+def _key(pk):
+    return salted_hmac("pay.wait", str(pk)).hexdigest()[:16]
+
+
+def _purpose(ref):
+    if ref.startswith("VISIT-"):
+        return "Site viewing fee"
+    if ref.startswith("SUB-"):
+        return "Posting plan"
+    return "Payment"
+
+
+def _clean(request):
+    """Validate amount and reference from the query string or form. Returns (amount, ref, error)."""
+    src = request.POST if request.method == "POST" else request.GET
+    ref = re.sub(r"[^A-Z0-9-]", "", (src.get("ref") or "").upper())[:40]
+    try:
+        amount = int(str(src.get("amount", "")).strip())
+    except ValueError:
+        amount = 0
+    if amount not in settings.PAY_AMOUNTS:
+        return amount, ref, "This payment link is not valid. Go back and use the Pay now button again."
+    if not ref:
+        return amount, ref, "This payment link has no reference. Go back and use the Pay now button again."
+    return amount, ref, ""
+
+
+def _ip(request):
+    return (request.META.get("HTTP_X_FORWARDED_FOR", "").split(",")[0].strip()
+            or request.META.get("REMOTE_ADDR") or None)
+
+
+def start(request):
+    amount, ref, error = _clean(request)
+    ctx = {"amount": amount, "ref": ref, "purpose": _purpose(ref), "error": error,
+           "label": settings.PAY_LABEL, "payee": settings.PAY_PAYEE, "return_url": settings.PAY_RETURN_URL,
+           "phone": request.POST.get("phone", "")}
+    if error or request.method != "POST":
+        return render(request, "pay/start.html", ctx, status=400 if error else 200)
+
+    phone = mpesa.format_phone(request.POST.get("phone", ""))
+    if not phone:
+        ctx["error"] = "Enter a valid Safaricom number, e.g. 0712 345 678."
+        return render(request, "pay/start.html", ctx, status=400)
+
+    now = timezone.now()
+    ip = _ip(request)
+    if Payment.objects.filter(phone=phone, created__gte=now - PHONE_LIMIT[1]).count() >= PHONE_LIMIT[0]:
+        ctx["error"] = "Too many prompts to this number. Wait 10 minutes and try again."
+        return render(request, "pay/start.html", ctx, status=429)
+    if ip and Payment.objects.filter(ip=ip, created__gte=now - IP_LIMIT[1]).count() >= IP_LIMIT[0]:
+        ctx["error"] = "Too many payment attempts. Try again in an hour."
+        return render(request, "pay/start.html", ctx, status=429)
+
+    qp = Payment.objects.create(reference=ref, purpose=ctx["purpose"], amount=amount, phone=phone, ip=ip)
+    res = mpesa.stk_push(phone, amount, qp.account_ref, "Land site fee")
+    if not res["ok"]:
+        qp.status = "FAILED"
+        qp.result_desc = res["error"][:255]
+        qp.save(update_fields=["status", "result_desc"])
+        ctx["error"] = res["error"]
+        return render(request, "pay/start.html", ctx, status=502)
+    qp.checkout_request_id = res["checkout_request_id"]
+    qp.save(update_fields=["checkout_request_id"])
+    return redirect("pay:wait", pk=qp.pk, key=_key(qp.pk))
+
+
+def _get(pk, key):
+    if not constant_time_compare(key, _key(pk)):
+        raise Http404
+    try:
+        return Payment.objects.get(pk=pk)
+    except Payment.DoesNotExist:
+        raise Http404
+
+
+@require_GET
+def wait(request, pk, key):
+    qp = _get(pk, key)
+    return render(request, "pay/wait.html", {
+        "qp": qp, "label": settings.PAY_LABEL, "payee": settings.PAY_PAYEE, "return_url": settings.PAY_RETURN_URL,
+        "status_url": request.path + "status/",
+    })
+
+
+@require_GET
+def status(request, pk, key):
+    qp = _get(pk, key)
+    if qp.status == "PENDING" and qp.checkout_request_id and request.GET.get("query") == "1":
+        res = mpesa.stk_query(qp.checkout_request_id)
+        if res["status"] == "paid":
+            qp.status = "PAID"           # the receipt arrives with Safaricom's callback
+            qp.save(update_fields=["status"])
+        elif res["status"] == "failed":
+            qp.status = "FAILED"
+            qp.result_desc = res["desc"][:255]
+            qp.save(update_fields=["status", "result_desc"])
+    return JsonResponse({"status": qp.status.lower(), "receipt": qp.receipt,
+                         "message": qp.result_desc or ""})
+
+
+@csrf_exempt
+@require_POST
+def callback(request):
+    """Safaricom posts the result here: MPESA_CALLBACK_URL?t=MPESA_CALLBACK_TOKEN."""
+    token = settings.MPESA_CALLBACK_TOKEN
+    if token and not constant_time_compare(request.GET.get("t", ""), token):
+        logger.warning("M-Pesa callback with a wrong token from %s", _ip(request))
+        return JsonResponse({"ResultCode": 1, "ResultDesc": "Rejected"}, status=403)
+    try:
+        cb = json.loads(request.body).get("Body", {}).get("stkCallback", {})
+    except (ValueError, AttributeError):
+        return JsonResponse({"ResultCode": 1, "ResultDesc": "Bad payload"})
+    if not handle_callback(cb):
+        logger.warning("M-Pesa callback for unknown request %s", cb.get("CheckoutRequestID"))
+    return JsonResponse({"ResultCode": 0, "ResultDesc": "Accepted"})
+
+
+def handle_callback(cb):
+    """Record Safaricom's result. Returns True if it matched a payment."""
+    qp = Payment.objects.filter(checkout_request_id=cb.get("CheckoutRequestID") or "-").first()
+    if not qp:
+        return False
+    if qp.receipt:
+        return True
+    if str(cb.get("ResultCode")) == "0":
+        meta = {i.get("Name"): i.get("Value") for i in cb.get("CallbackMetadata", {}).get("Item", [])}
+        paid = int(float(meta.get("Amount", 0) or 0))
+        qp.receipt = str(meta.get("MpesaReceiptNumber", ""))[:20]
+        qp.paid_amount = paid
+        if paid < qp.amount:
+            qp.status = "FAILED"
+            qp.result_desc = f"Underpaid: received KES {paid} of {qp.amount}"
+        else:
+            qp.status = "PAID"
+    else:
+        qp.status = "FAILED"
+        qp.result_desc = str(cb.get("ResultDesc", "Payment failed"))[:255]
+    qp.save()
+    logger.info("Payment %s → %s %s", qp.pk, qp.status, qp.receipt)
+    return True

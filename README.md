@@ -13,6 +13,8 @@ https://claude.ai/artifact/3tqHmajgxqF4vPYPqrXbaU
 | `photos/` | Sample listing photos from Wikimedia Commons (credits below) |
 | `data/` | Sample listings and produce the tests load |
 | `tests/` | Playwright smoke tests that take screenshots |
+| `pay/`, `site_config/`, `manage.py` | The M-Pesa pay page (Django), hosted on PythonAnywhere |
+| `deploy/pythonanywhere.sh` | Sets up or updates the pay page on PythonAnywhere |
 
 ## What the site does
 
@@ -33,18 +35,61 @@ https://claude.ai/artifact/3tqHmajgxqF4vPYPqrXbaU
 
 ## Where data lives
 
-Listings, orders and settings are saved with the artifact's own storage
-(`window.claude`), which only exists on claude.ai. Opened anywhere else,
-the page still shows its sample listings, but nothing is saved and the
-team desk stays hidden.
+Listings, orders, photos and settings are saved in the artifact's own storage
+(`window.claude`), which only exists on claude.ai. So the land site runs only
+there. The copy of `index.html` in this repo is for safekeeping: opened
+anywhere else it shows no listings and saves nothing.
+
+## Pay page (`/pay/`)
+
+The land site's **Pay now** button opens
+`https://<host>/pay/?amount=1000&ref=VISIT-S034`. The customer enters their
+number and gets an M-Pesa prompt from **Delight Care Plus, Till 4977609**.
+Once they enter their PIN, the page shows the M-Pesa code. The team sees every
+payment at `/admin/`.
+
+- The prompt is a Buy Goods payment: store number 4701129 is the shortcode and
+  Till 4977609 receives the money (`MPESA_SHORTCODE`, `MPESA_PARTY_B`).
+- Only the amounts in `PAY_AMOUNTS` are accepted (default `500,1000,1500,3000`).
+- Safaricom's callback goes to `/pay/callback/?t=<MPESA_CALLBACK_TOKEN>`;
+  calls without the token are refused.
+- Limits: 3 prompts per phone every 10 minutes, 10 per visitor every hour.
+- `/` sends visitors to the land site on claude.ai.
+
+### Put it on PythonAnywhere
+
+1. On the **Web** tab: *Add a new web app* > *Next* > *Manual configuration* >
+   *Python 3.10* > *Next*.
+2. Open a **Bash console** and run:
+
+   ```bash
+   git clone https://github.com/dicks6n/shamba.git ~/shamba && bash ~/shamba/deploy/pythonanywhere.sh
+   ```
+
+   It asks for the Daraja consumer key, consumer secret and passkey for store
+   number 4701129, then for a team login for `/admin/`.
+3. Back on the **Web** tab, set *Virtualenv* to `/home/<you>/.virtualenvs/shamba`,
+   add a static files entry `/static/` -> `/home/<you>/shamba/staticfiles`,
+   turn on *Force HTTPS*, and press **Reload**.
+4. In the land site's Business details, set the payment link to
+   `https://<you>.pythonanywhere.com/pay/?amount={amount}&ref={ref}`.
+
+To update later, run `bash ~/shamba/deploy/pythonanywhere.sh` again.
+
+Free PythonAnywhere accounts can only reach an allowed list of sites. The
+script checks whether `api.safaricom.co.ke` is reachable and says so.
 
 ## Run locally
 
+The pay page:
+
 ```bash
-python3 -m http.server 8765
+pip install -r requirements.txt && python manage.py migrate && python manage.py runserver
 ```
 
-Then open http://localhost:8765.
+Then open http://127.0.0.1:8000/pay/?amount=1000&ref=TEST. Run its tests with `python manage.py test pay`.
+
+The smoke tests serve the land page with `python3 -m http.server 8765`.
 
 ## Tests
 

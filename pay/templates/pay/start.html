@@ -1,0 +1,23 @@
+{% extends "pay/_base.html" %}{% load humanize %}
+{% block body %}
+{% if error and not amount %}
+  <h1>Payment link not valid</h1>
+  <div class="err">{{ error }}</div>
+  <a class="btn light" href="{{ return_url }}">Back to {{ label }}</a>
+{% else %}
+  <h1>{{ purpose }}</h1>
+  <p class="soft">For {{ label }}</p>
+  <div class="amt">KES {{ amount|intcomma }}</div>
+  <dl><dt>Pay to</dt><dd>{{ payee }}</dd><dt>Reference</dt><dd>{{ ref }}</dd></dl>
+  {% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="amount" value="{{ amount }}"><input type="hidden" name="ref" value="{{ ref }}">
+    <label for="phone">Your M-Pesa number</label>
+    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" value="{{ phone }}" required autofocus>
+    <button class="btn" type="submit">Send M-Pesa prompt</button>
+  </form>
+  <p class="soft">A prompt from {{ payee }} appears on your phone. Enter your M-Pesa PIN to pay. Nothing is charged until you do.</p>
+  <a class="btn light" href="{{ return_url }}">Cancel</a>
+{% endif %}
+{% endblock %}

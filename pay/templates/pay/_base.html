@@ -1,0 +1,30 @@
+{% load humanize %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block title %}Pay with M-Pesa{% endblock %} · {{ payee }}</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f2,#0f1712);--card:light-dark(#fff,#18231b);--ink:light-dark(#13201a,#e8f0ea);--soft:light-dark(#56655c,#9fb1a5);--line:light-dark(#dfe6e0,#2a3a2f);--mp:#2f9e44}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:grid;place-items:start center;padding:24px 16px}
+main{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.top{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--mp);margin-bottom:14px}.top span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--mp);color:#fff;font-size:15px}
+h1{font-size:26px;line-height:1.15;margin:0 0 4px}.amt{font-size:40px;font-weight:800;margin:10px 0 2px}
+p{margin:8px 0}.soft{color:var(--soft);font-size:15px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0;font-size:15px}dt{color:var(--soft)}dd{margin:0;font-weight:600;word-break:break-word}
+label{display:block;font-weight:700;font-size:14px;margin:18px 0 6px}
+input{width:100%;font:inherit;font-size:20px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:inherit}
+input:focus{outline:3px solid color-mix(in srgb,var(--mp) 40%,transparent);border-color:var(--mp)}
+.btn{display:flex;justify-content:center;align-items:center;width:100%;min-height:56px;margin-top:14px;border:0;border-radius:14px;background:var(--mp);color:#fff;font:700 18px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.light{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.err{background:light-dark(#fde8e6,#3a1714);color:light-dark(#8a1f12,#ffb4a8);border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0}
+.code{font:800 32px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-align:center;padding:16px;border:2px dashed var(--mp);border-radius:14px;margin:14px 0}
+.spin{width:44px;height:44px;border:4px solid var(--line);border-top-color:var(--mp);border-radius:50%;animation:s 1s linear infinite;margin:18px auto}@keyframes s{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body><main>
+<div class="top"><span>M</span>Lipa na M-Pesa · {{ payee }}</div>
+{% block body %}{% endblock %}
+</main></body></html>

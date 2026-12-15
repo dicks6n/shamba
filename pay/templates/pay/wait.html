@@ -1,0 +1,52 @@
+{% extends "pay/_base.html" %}{% load humanize %}
+{% block title %}Check your phone{% endblock %}
+{% block body %}
+<div id="pending" {% if qp.status != "PENDING" %}hidden{% endif %}>
+  <h1>Check your phone</h1>
+  <p>Enter your M-Pesa PIN in the prompt sent to <b>+{{ qp.phone }}</b> to pay <b>KES {{ qp.amount|intcomma }}</b>.</p>
+  <div class="spin" aria-hidden="true"></div>
+  <p class="soft" id="msg" role="status">Waiting for your PIN…</p>
+</div>
+<div id="paid" {% if qp.status != "PAID" %}hidden{% endif %}>
+  <h1>Paid. Thank you!</h1>
+  <p>KES {{ qp.amount|intcomma }} for {{ qp.purpose|lower }} · {{ qp.reference }}</p>
+  <p class="soft">Your M-Pesa code. Copy it into the {{ label }} form:</p>
+  <div class="code" id="code">{{ qp.receipt|default:"…" }}</div>
+  <button class="btn" type="button" id="copy">Copy code</button>
+  <a class="btn light" href="{{ return_url }}">Back to {{ label }}</a>
+</div>
+<div id="failed" {% if qp.status != "FAILED" %}hidden{% endif %}>
+  <h1>Payment not completed</h1>
+  <div class="err" id="fmsg">{{ qp.result_desc|default:"The payment was cancelled or timed out." }}</div>
+  <a class="btn" href="{% url 'pay:start' %}?amount={{ qp.amount }}&amp;ref={{ qp.reference|urlencode }}">Try again</a>
+  <a class="btn light" href="{{ return_url }}">Back to {{ label }}</a>
+</div>
+<script>
+{
+  const url = "{{ status_url|escapejs }}";
+  const show = s => ["pending","paid","failed"].forEach(id => document.getElementById(id).hidden = id !== s);
+  let n = 0;
+  async function poll(){
+    n++;
+    try{
+      const r = await fetch(url + (n % 3 === 0 ? "?query=1" : ""), {headers:{"Accept":"application/json"}});
+      const d = await r.json();
+      if (d.status === "paid"){
+        show("paid");
+        if (d.receipt){ document.getElementById("code").textContent = d.receipt; return; }
+        document.getElementById("code").textContent = "Getting your code…";
+      } else if (d.status === "failed"){
+        show("failed"); if (d.message) document.getElementById("fmsg").textContent = d.message; return;
+      }
+    }catch(e){}
+    if (n < 60) setTimeout(poll, 3000);
+    else document.getElementById("msg").textContent = "Still waiting. If you paid, your code is in the M-Pesa SMS.";
+  }
+  {% if qp.status == "PENDING" or not qp.receipt %}setTimeout(poll, 2500);{% endif %}
+  document.getElementById("copy").addEventListener("click", async () => {
+    const c = document.getElementById("code").textContent.trim();
+    try{ await navigator.clipboard.writeText(c); document.getElementById("copy").textContent = "Copied " + c; }catch(e){}
+  });
+}
+</script>
+{% endblock %}
