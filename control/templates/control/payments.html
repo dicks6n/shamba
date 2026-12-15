@@ -1,7 +1,7 @@
 {% extends "control/base.html" %}{% load humanize %}
 {% block title %}M-Pesa payments{% endblock %}
 {% block content %}
-<div class="head"><div><p class="kicker">Money in</p><h1>M-Pesa payments</h1><p class="soft" style="margin:6px 0 0">Payments made with the Pay now button. They go to the Delight Care Plus till.</p></div></div>
+<div class="head"><div><p class="kicker">Money in</p><h1>M-Pesa payments</h1><p class="soft" style="margin:6px 0 0">Payments made with the Pay now button. They go to your M-Pesa till.</p></div></div>
 <div class="toolbar">
   <div class="pills"><a href="?" {% if not status %}aria-current="page"{% endif %}>All</a><a href="?status=PAID" {% if status == "PAID" %}aria-current="page"{% endif %}>Paid</a><a href="?status=PENDING" {% if status == "PENDING" %}aria-current="page"{% endif %}>Waiting</a><a href="?status=FAILED" {% if status == "FAILED" %}aria-current="page"{% endif %}>Failed</a></div>
   <form class="search" method="get">{% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}<input name="q" value="{{ q }}" placeholder="Code, phone or reference" aria-label="Search"><button class="btn light" type="submit">Search</button></form>

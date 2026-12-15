@@ -1,4 +1,4 @@
-"""Shamba Yetu Lands: the land site, its data store, and /pay/ (M-Pesa STK push to the Delight Care Plus till).
+"""Shamba Yetu Lands: the land site, its data store, and /pay/ (M-Pesa STK push to Till 4977609).
 
 Settings come from environment variables, or from a .env file next to manage.py (KEY=value lines).
 """
@@ -79,7 +79,7 @@ LOGGING = {
 }
 
 # --- M-Pesa (Safaricom Daraja STK push) -------------------------------------------------------
-# Delight Care Plus is paid through Till 4977609. For a till, the prompt is sent with the store
+# Payments go to Till 4977609. For a till, the prompt is sent with the store
 # (head-office) number as SHORTCODE and the till as PARTY_B, as a "Buy Goods" payment.
 # For a PayBill instead: SHORTCODE = PARTY_B = the paybill, TRANSACTION_TYPE = CustomerPayBillOnline.
 MPESA_ENVIRONMENT = env("MPESA_ENVIRONMENT", "production")  # production | sandbox
@@ -97,7 +97,7 @@ MPESA_CALLBACK_TOKEN = env("MPESA_CALLBACK_TOKEN")        # long random string; 
 # --- The pay page -----------------------------------------------------------------------------
 PAY_AMOUNTS = {int(a) for a in env("PAY_AMOUNTS", "500,1000,1500,3000").split(",") if a.strip().isdigit()}
 PAY_LABEL = env("PAY_LABEL", "Shamba Yetu Lands")
-PAY_PAYEE = env("PAY_PAYEE", "Delight Care Plus")
+PAY_PAYEE = env("PAY_PAYEE", "")  # empty: the "Pay to" name from Business details, else the business name
 PAY_RETURN_URL = env("PAY_RETURN_URL", SITE_URL + "/")
 
 if not DEBUG:

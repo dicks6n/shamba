@@ -85,7 +85,7 @@ FIELDS = {
 SITE_FIELDS = [
     ("name", "Business name", "text"), ("tag", "One line about you", "text"), ("phone", "Phone / WhatsApp", "tel"),
     ("email", "Email", "text"), ("office", "Office location", "text"),
-    ("tillName", "Pay to (name M-Pesa shows)", "text"), ("till", "M-Pesa Till or Paybill number", "text"),
+    ("tillName", "Pay to (name buyers see; empty = business name)", "text"), ("till", "M-Pesa Till or Paybill number", "text"),
     ("payLink", "Online payment link", "text"), ("vfee", "Site viewing fee (KES)", "number"),
     ("kfee", "Verification visit fee (KES, empty = free)", "number"),
     ("free", "Free posts per seller", "number"), ("p1", "Starter plan, KES a month", "number"),

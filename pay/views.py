@@ -28,6 +28,16 @@ PHONE_LIMIT = (3, timedelta(minutes=10))   # prompts per phone
 IP_LIMIT = (10, timedelta(hours=1))        # prompts per visitor
 
 
+def _names():
+    """(payee, label): the "Pay to" name and business name from the site's Business details."""
+    from store.models import Doc
+    d = Doc.objects.filter(coll="site", key="info").first()
+    info = (d.data if d else None) or {}
+    label = (info.get("name") or "").strip() or settings.PAY_LABEL
+    payee = (info.get("tillName") or "").strip() or settings.PAY_PAYEE or label
+    return payee, label
+
+
 def _key(pk):
     return salted_hmac("pay.wait", str(pk)).hexdigest()[:16]
 
@@ -62,8 +72,9 @@ def _ip(request):
 
 def start(request):
     amount, ref, error = _clean(request)
+    payee, label = _names()
     ctx = {"amount": amount, "ref": ref, "purpose": _purpose(ref), "error": error,
-           "label": settings.PAY_LABEL, "payee": settings.PAY_PAYEE, "return_url": settings.PAY_RETURN_URL,
+           "label": label, "payee": payee, "return_url": settings.PAY_RETURN_URL,
            "phone": request.POST.get("phone", "")}
     if error or request.method != "POST":
         return render(request, "pay/start.html", ctx, status=400 if error else 200)
@@ -107,8 +118,9 @@ def _get(pk, key):
 @require_GET
 def wait(request, pk, key):
     qp = _get(pk, key)
+    payee, label = _names()
     return render(request, "pay/wait.html", {
-        "qp": qp, "label": settings.PAY_LABEL, "payee": settings.PAY_PAYEE, "return_url": settings.PAY_RETURN_URL,
+        "qp": qp, "label": label, "payee": payee, "return_url": settings.PAY_RETURN_URL,
         "status_url": request.path + "status/",
     })
 

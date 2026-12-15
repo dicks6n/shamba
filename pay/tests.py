@@ -69,7 +69,7 @@ class QuickPayTests(TestCase):
 
 
 class TillDefaultsTests(TestCase):
-    """The STK push pays Delight Care Plus's till: store number as shortcode, till as PartyB, Buy Goods."""
+    """The STK push pays Till 4977609: store number as shortcode, till as PartyB, Buy Goods."""
 
     @mock.patch("pay.mpesa._token", return_value="tok")
     @mock.patch("pay.mpesa.requests.post")
@@ -102,3 +102,16 @@ class CallbackTokenTests(TestCase):
         self.client.post("/pay/callback/?t=s3cret", json.dumps(body), content_type="application/json")
         qp.refresh_from_db()
         self.assertEqual((qp.status, qp.receipt), ("PAID", "FAKE000000"))
+
+
+class PayeeNameTests(TestCase):
+    def test_pay_to_name_comes_from_business_details(self):
+        from store.models import Doc
+        url = "/pay/?amount=1000&ref=VISIT-1"
+        r = self.client.get(url)
+        self.assertContains(r, "Shamba Yetu Lands")
+        self.assertNotContains(r, "Delight Care Plus")
+        Doc.objects.create(coll="site", key="info", data={"name": "Shamba Yetu Lands", "tillName": "Asset Yangu Ltd"})
+        r = self.client.get(url)
+        self.assertContains(r, "Lipa na M-Pesa · Asset Yangu Ltd")
+        self.assertContains(r, "<dd>Asset Yangu Ltd</dd>", html=False)

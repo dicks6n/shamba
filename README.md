@@ -2,7 +2,7 @@
 
 A one-page site for selling and leasing land in Kenya, with farm produce,
 shared lorries and team checks. It runs on PythonAnywhere (Django), with M-Pesa
-payments to the Delight Care Plus till.
+payments to Till 4977609.
 
 ## Files
 
@@ -25,7 +25,7 @@ payments to the Delight Care Plus till.
   imports the code, and the post stays pending until the team approves it.
 - After a set number of free posts, a posting plan must be paid for
   (Starter, Business, Unlimited).
-- Paid site viewings. Payment goes to the Delight Care Plus M-Pesa till.
+- Paid site viewings. Payment goes to M-Pesa Till 4977609.
   The "Pay now" button uses the payment link in Business details, for
   example `https://delightcareplus.com/pay/?amount={amount}&ref={ref}`.
 - Land checks: a 4-step document checklist and seller KYC.
@@ -61,7 +61,7 @@ that same small API, backed by the Django app in `store/`:
 
 The land site's **Pay now** button opens
 `https://<host>/pay/?amount=1000&ref=VISIT-S034`. The customer enters their
-number and gets an M-Pesa prompt from **Delight Care Plus, Till 4977609**.
+number and gets an M-Pesa prompt to pay **Till 4977609**. The page shows the "Pay to" name from Business details (or the business name).
 Once they enter their PIN, the page shows the M-Pesa code. The team sees every
 payment at `/admin/`.
 

@@ -770,7 +770,7 @@ body:has(.cartbar:not([hidden])) .toast{bottom:96px}
       <fieldset><legend>M-Pesa payments</legend>
         <p class="soft" style="margin:0 0 8px;font-size:13px">One till receives both site viewing fees and posting subscriptions.</p>
         <div class="grid2">
-          <label class="f">Pay to (name M-Pesa shows)<input id="sTillName" maxlength="60" placeholder="Delight Care Plus"></label>
+          <label class="f">Pay to (name M-Pesa shows)<input id="sTillName" maxlength="60" placeholder="Shamba Yetu Lands"></label>
           <label class="f">M-Pesa Till or Paybill number<input id="sTill" maxlength="40" placeholder="e.g. Till 123456"></label>
           <label class="f" style="grid-column:1/-1">Online payment link (optional)<input id="sPayLink" maxlength="300" placeholder="https://…/pay/?amount={amount}&amp;ref={ref}"><small class="soft" style="font-weight:500">With a link, people get a Pay now button that opens it. {amount} and {ref} are filled in for them.</small></label>
           <label class="f">Site viewing fee (KES)<input id="sVfee" type="number" min="0" step="50" placeholder="1000"></label>
@@ -1993,7 +1993,7 @@ $('#desk').addEventListener('click',async e=>{const b=e.target.closest('[data-wl
 
 /* ===== M-Pesa pay-to details ===== */
 const fee=(k,d)=>site[k]===''||site[k]==null?d:Math.max(0,+site[k]||0);
-const payName=()=>site.tillName||'Delight Care Plus';
+const payName=()=>site.tillName||site.name||'Shamba Yetu Lands';
 function payLinkFor(amt,ref){const u=String(site.payLink||'');if(!/^https:\/\//.test(u))return'';return u.replace(/\{amount\}/g,encodeURIComponent(Math.round(amt))).replace(/\{ref\}/g,encodeURIComponent(ref||''))}
 function payHtml(amt,ref){
   const link=payLinkFor(amt,ref);
