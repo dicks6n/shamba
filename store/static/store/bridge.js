@@ -83,4 +83,39 @@
     },
   };
   window.claude = { use: async name => services[name] || null };
+
+  // Accounts for sellers and buyers: a Log in / My account button, and the sell and booking
+  // buttons open the account pages. The team keeps the page's own tools.
+  const go = url => { location.href = url; };
+  const ACCOUNT_LINKS = {
+    '#postBtn': '/account/sell/', '#sellBtn': '/account/sell/land/', '#bPost': '/account/sell/',
+    '#farmerBtn': '/account/sell/produce/', '#kBook': '/account/visit/verify/',
+  };
+  let WHO = null;                       // known before anyone can click: fetched as the page loads
+  me().then(w => { WHO = w; });
+  document.addEventListener('click', e => {
+    if (WHO && WHO.staff) return;
+    for (const sel in ACCOUNT_LINKS) {
+      if (e.target.closest(sel)) { e.preventDefault(); e.stopImmediatePropagation(); go(ACCOUNT_LINKS[sel]); return; }
+    }
+    const book = e.target.closest('[data-book]');
+    if (book) { e.preventDefault(); e.stopImmediatePropagation(); go('/account/visit/' + encodeURIComponent(book.dataset.book) + '/'); }
+  }, true);
+  function accountButton() {
+    const post = document.getElementById('postBtn');
+    if (!post || document.getElementById('accountBtn')) return;
+    me().then(who => {
+      if (who.staff) return;
+      const a = document.createElement('a');
+      a.id = 'accountBtn';
+      a.className = 'btn ghost';
+      a.style.cssText = 'color:#fff;min-height:40px;padding:6px 14px';
+      a.href = who.member ? '/account/' : '/account/login/';
+      a.textContent = who.member ? 'My account' : 'Log in';
+      post.before(a);
+      post.textContent = 'Sell with us';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', accountButton);
+  else accountButton();
 })();

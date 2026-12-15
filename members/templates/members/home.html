@@ -1,0 +1,44 @@
+{% extends "members/base.html" %}{% load humanize %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker">My account</p><h1>Hello, {{ user.get_short_name|default:phone }}</h1><p class="soft" style="margin:6px 0 0">{{ phone }}{% if profile %} · {{ profile.get_role_display }}{% endif %} · <a href="/account/password/">Change password</a></p></div><span class="sp"></span>
+  <a class="btn" href="/account/sell/land/">Post land</a><a class="btn light" href="/account/sell/produce/">Post produce</a></div>
+
+<section class="card pad" style="display:grid;gap:12px">
+  <div class="head"><h2>My posts</h2><span class="sp"></span><span class="badge {% if posting.can %}ok{% else %}wait{% endif %}">{{ posting.why }}</span></div>
+  {% if posts %}<div class="list">{% for p in posts %}
+    <div class="card item">{% if p.photo %}<img src="{{ p.photo }}" alt="">{% else %}<div class="ph"></div>{% endif %}
+      <div><b>{{ p.title }}</b><div class="meta">{% if p.live %}<span class="badge ok">Live</span>{% else %}<span class="badge wait">{% if p.kind == "land" %}Waiting for our four checks{% else %}Waiting for approval{% endif %}</span>{% endif %}<span>{{ p.ref }}</span><span>Sent {{ p.created|date:"j M Y" }}</span></div></div>
+      <div class="side-actions">{% if p.live %}<a class="btn light sm" href="{{ p.link }}">View</a>{% endif %}
+        <form method="post" action="/account/posts/{{ p.kind }}/{{ p.id }}/remove/" onsubmit="return confirm('Remove this post from the site?')">{% csrf_token %}<button class="btn ghost sm">Remove</button></form></div>
+    </div>{% endfor %}</div>
+  {% else %}<p class="soft" style="margin:0">You haven't posted anything yet.{% if posting.free %} Your first {{ posting.free }} posts are free.{% endif %}</p>{% endif %}
+  {% if posting.plan %}<p style="margin:0"><b>Your plan: {{ posting.plan.name }}</b>, until {{ posting.plan.until|date:"j M" }}</p>{% endif %}
+  {% if not posting.can %}<div><h3 style="margin-bottom:8px">Choose a posting plan</h3>{% include "members/_plans.html" %}</div>{% endif %}
+</section>
+
+<div class="split">
+<section class="card pad" style="display:grid;gap:12px;align-content:start">
+  <h2>My site visits</h2>
+  {% for v in visits %}<div class="card item nophoto"><div><b>{{ v.x.title|default:"Site visit" }}</b>
+    <div class="meta"><span>{{ v.x.date }} {{ v.x.time }}</span>{% if v.x.fee %}<span>KES {{ v.x.fee|intcomma }}</span>{% endif %}{% if v.x.code %}<span>M-Pesa {{ v.x.code }}</span>{% endif %}</div>
+    <div class="meta"><span class="badge {% if v.x.status == 'confirmed' or v.x.status == 'done' %}ok{% elif v.x.status == 'cancelled' %}red{% else %}wait{% endif %}">{{ v.status }}</span></div></div>
+    <div class="side-actions">{% if v.pay %}<a class="btn sun sm" href="{{ v.pay }}">Pay now</a>{% endif %}</div></div>
+  {% empty %}<p class="soft" style="margin:0">No visits yet. Open any plot on the site and press <b>Book a site visit</b>.</p>{% endfor %}
+</section>
+<section class="card pad" style="display:grid;gap:12px;align-content:start">
+  <h2>My orders</h2>
+  {% for o in orders %}<div class="card item nophoto"><div><b>{% if o.x.kind == "basket" %}Basket order{% if o.x.total %}, KES {{ o.x.total|intcomma }}{% endif %}{% else %}Lorry share: {{ o.x.qty }} units{% endif %}</b>
+    <div class="meta"><span>{{ o.created|date:"j M Y" }}</span>{% if o.x.drop %}<span>Drop-off {{ o.x.drop }}</span>{% endif %}</div>
+    <div class="meta"><span class="badge {% if o.x.status == 'delivered' or o.x.status == 'collected' or o.x.status == 'paid' %}ok{% elif o.x.status == 'cancelled' %}red{% else %}wait{% endif %}">{{ o.status }}</span></div></div></div>
+  {% empty %}<p class="soft" style="margin:0">No orders yet. Orders placed with your phone number show here.</p>{% endfor %}
+</section>
+</div>
+
+<section class="card pad" style="display:grid;gap:12px">
+  <h2>My M-Pesa payments</h2>
+  {% if payments %}<div class="tablewrap"><table><thead><tr><th>When</th><th>For</th><th>Amount</th><th>Status</th><th>M-Pesa code</th></tr></thead><tbody>
+  {% for p in payments %}<tr><td>{{ p.created|date:"j M Y, H:i" }}</td><td>{{ p.purpose }}</td><td>KES {{ p.amount|intcomma }}</td><td>{% if p.status == "PAID" %}<span class="badge ok">Paid</span>{% elif p.status == "FAILED" %}<span class="badge red">Not paid</span>{% else %}<span class="badge wait">Waiting</span>{% endif %}</td><td><b>{{ p.receipt }}</b></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<p class="soft" style="margin:0">No payments from {{ phone }} yet.</p>{% endif %}
+</section>
+{% endblock %}

@@ -46,8 +46,9 @@ def _check(request, coll, key=None):
 
 
 def me(request):
-    return JsonResponse({"staff": _staff(request),
-                         "name": request.user.get_username() if request.user.is_authenticated else ""})
+    u = request.user
+    return JsonResponse({"staff": _staff(request), "member": u.is_authenticated and not _staff(request),
+                         "name": (u.get_short_name() or u.get_username()) if u.is_authenticated else ""})
 
 
 def collection(request, coll):

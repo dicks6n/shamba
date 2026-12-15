@@ -1,0 +1,19 @@
+{% extends "members/base.html" %}{% load humanize %}
+{% block title %}Book a {% if kind == "verify" %}verification visit{% else %}site visit{% endif %}{% endblock %}
+{% block content %}
+<form method="post" class="card pad narrow" style="display:grid;gap:14px">
+  {% csrf_token %}
+  <div><p class="kicker">{% if kind == "verify" %}For sellers{% else %}See it for yourself{% endif %}</p><h1>{% if kind == "verify" %}Book a verification visit{% else %}Book a site visit{% endif %}</h1>
+    {% if listing %}<p style="margin:8px 0 0"><b>{{ listing.title }}</b><br><span class="soft">{{ listing.area }}{% if listing.county %}, {{ listing.county }}{% endif %}</span></p>{% endif %}</div>
+  {% if errors %}<div class="errors">{% for e in errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <label class="f">Date<input name="date" type="date" min="{{ today }}" required value="{{ form.date }}"></label>
+    <label class="f">Time<input name="time" type="time" value="{{ form.time }}"></label>
+  </div>
+  <label class="f">{% if kind == "verify" %}Where is the land?{% else %}Where should we meet you?{% endif %}<input name="meet" value="{{ form.meet }}" placeholder="{% if kind == 'verify' %}County, area and a landmark{% else %}e.g. at the plot, or the nearest town{% endif %}"></label>
+  <label class="f">How many people are coming?<input name="people" type="number" min="1" max="20" value="{{ form.people }}"></label>
+  <label class="f">Anything else?<textarea name="note" style="min-height:80px">{{ form.note }}</textarea></label>
+  <div class="card pad" style="background:var(--tint);box-shadow:none">{% if fee %}<b>Fee: KES {{ fee|intcomma }}</b><br><span class="soft small">Next you pay with the M-Pesa prompt on your phone. Your visit is confirmed as soon as the payment goes through.</span>{% else %}<b>Free</b><br><span class="soft small">Our team will call you to confirm the time.</span>{% endif %}</div>
+  <button class="btn" type="submit">{% if fee %}Book and pay KES {{ fee|intcomma }}{% else %}Book the visit{% endif %}</button>
+</form>
+{% endblock %}

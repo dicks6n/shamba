@@ -493,3 +493,40 @@ def team(request):
         return redirect("/control/team/")
     return render(request, "control/team.html", _ctx(
         request, "team", users=User.objects.filter(Q(is_staff=True) | Q(is_superuser=True)).order_by("username")))
+
+
+# --- Members (sellers, farmers, buyers) ------------------------------------------------------
+@team_only
+def members(request):
+    from members.models import Profile
+    User = get_user_model()
+    if request.method == "POST":
+        u = User.objects.filter(pk=request.POST.get("id"), is_staff=False, is_superuser=False).first()
+        what = request.POST.get("do")
+        if u and what in ("block", "unblock"):
+            u.is_active = what == "unblock"
+            u.save(update_fields=["is_active"])
+            messages.success(request, f"{u.get_full_name() or u.username} {'can log in again' if u.is_active else 'can no longer log in'}.")
+        elif u and what == "reset":
+            pw = request.POST.get("password", "")
+            if len(pw) < 8:
+                messages.error(request, "The new password must have at least 8 characters.")
+            else:
+                u.set_password(pw)
+                u.save()
+                messages.success(request, f"Password reset for {u.get_full_name() or u.username}. Tell them the new one.")
+        return redirect(request.get_full_path())
+    q, role = request.GET.get("q", "").strip(), request.GET.get("role", "")
+    qs = Profile.objects.select_related("user").order_by("-created")
+    if role:
+        qs = qs.filter(role=role)
+    if q:
+        qs = qs.filter(Q(phone__icontains=q.lstrip("0")) | Q(user__first_name__icontains=q))
+    owners = {}
+    for d in Doc.objects.filter(coll__in=["listings", "produce"]):
+        o = (d.data or {}).get("owner")
+        if o:
+            owners[o] = owners.get(o, 0) + 1
+    rows = [{"p": p, "posts": owners.get(p.user_id, 0), "local": "0" + p.phone[3:]} for p in qs[:500]]
+    return render(request, "control/members.html", _ctx(request, "members", rows=rows, q=q, role=role,
+                                                         roles=Profile.ROLES))

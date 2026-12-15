@@ -1,0 +1,25 @@
+{% extends "control/base.html" %}
+{% block title %}Sellers and buyers{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker">People</p><h1>Sellers and buyers</h1><p class="soft" style="margin:6px 0 0">Everyone with an account. They log in at /account/ with their phone number.</p></div></div>
+<div class="toolbar">
+  <div class="pills"><a href="?" {% if not role %}aria-current="page"{% endif %}>All</a>{% for v, label in roles %}<a href="?role={{ v }}" {% if role == v %}aria-current="page"{% endif %}>{{ label }}s</a>{% endfor %}</div>
+  <form class="search" method="get">{% if role %}<input type="hidden" name="role" value="{{ role }}">{% endif %}<input name="q" value="{{ q }}" placeholder="Name or phone" aria-label="Search"><button class="btn light" type="submit">Search</button></form>
+</div>
+<div class="rows">
+{% for r in rows %}
+  <article class="card row noimg">
+    <div><h3>{{ r.p.user.get_full_name|default:r.local }}</h3>
+      <div class="meta"><a href="tel:{{ r.local }}">{{ r.local }}</a><span class="badge">{{ r.p.get_role_display }}</span>{% if not r.p.user.is_active %}<span class="badge red">Blocked</span>{% endif %}<span>{{ r.posts }} post{{ r.posts|pluralize }}</span><span>Joined {{ r.p.created|date:"j M Y" }}</span><span>Last login {{ r.p.user.last_login|date:"j M Y"|default:"never" }}</span></div>
+      <details class="checks"><summary>Reset password</summary>
+        <form method="post" class="inline" style="margin-top:8px">{% csrf_token %}<input type="hidden" name="id" value="{{ r.p.user_id }}"><input type="hidden" name="do" value="reset"><input name="password" type="text" minlength="8" required placeholder="New password" autocomplete="off" style="max-width:240px;min-height:36px"><button class="btn dark sm">Set password</button></form>
+      </details>
+    </div>
+    <div class="side-actions">
+      <a class="btn light sm" href="https://wa.me/{{ r.p.phone }}" target="_blank" rel="noopener">WhatsApp</a>
+      <form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ r.p.user_id }}">{% if r.p.user.is_active %}<button class="btn ghost sm" name="do" value="block">Block</button>{% else %}<button class="btn light sm" name="do" value="unblock">Unblock</button>{% endif %}</form>
+    </div>
+  </article>
+{% empty %}<div class="card empty">{% if q or role %}Nobody matches. <a href="?">Show all</a>{% else %}No accounts yet. People sign up at /account/signup/.{% endif %}</div>{% endfor %}
+</div>
+{% endblock %}

@@ -12,6 +12,7 @@ urlpatterns = [
     path("payments/", views.payments),
     path("site/", views.site),
     path("team/", views.team),
+    path("members/", views.members),
     path("<str:section>/", views.section_list),
     path("<str:section>/new/", views.edit),
     path("<str:section>/<str:key>/", views.edit),

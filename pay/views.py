@@ -38,6 +38,26 @@ def _names():
     return payee, label
 
 
+def _allowed_amounts():
+    """PAY_AMOUNTS plus the fees and plan prices set in Business details."""
+    from store.models import Doc
+    d = Doc.objects.filter(coll="site", key="info").first()
+    info = (d.data if d else None) or {}
+    extra = set()
+    for k in ("vfee", "kfee", "p1", "p2", "p3"):
+        try:
+            v = int(float(info.get(k) or 0))
+        except (TypeError, ValueError):
+            v = 0
+        if 0 < v <= 150000:
+            extra.add(v)
+    return set(settings.PAY_AMOUNTS) | extra
+
+
+def _return_url(request):
+    return "/account/" if request.user.is_authenticated and not request.user.is_staff else settings.PAY_RETURN_URL
+
+
 def _key(pk):
     return salted_hmac("pay.wait", str(pk)).hexdigest()[:16]
 
@@ -58,7 +78,7 @@ def _clean(request):
         amount = int(str(src.get("amount", "")).strip())
     except ValueError:
         amount = 0
-    if amount not in settings.PAY_AMOUNTS:
+    if amount not in _allowed_amounts():
         return amount, ref, "This payment link is not valid. Go back and use the Pay now button again."
     if not ref:
         return amount, ref, "This payment link has no reference. Go back and use the Pay now button again."
@@ -74,7 +94,7 @@ def start(request):
     amount, ref, error = _clean(request)
     payee, label = _names()
     ctx = {"amount": amount, "ref": ref, "purpose": _purpose(ref), "error": error,
-           "label": label, "payee": payee, "return_url": settings.PAY_RETURN_URL,
+           "label": label, "payee": payee, "return_url": _return_url(request),
            "phone": request.POST.get("phone", "")}
     if error or request.method != "POST":
         return render(request, "pay/start.html", ctx, status=400 if error else 200)
@@ -120,7 +140,7 @@ def wait(request, pk, key):
     qp = _get(pk, key)
     payee, label = _names()
     return render(request, "pay/wait.html", {
-        "qp": qp, "label": label, "payee": payee, "return_url": settings.PAY_RETURN_URL,
+        "qp": qp, "label": label, "payee": payee, "return_url": _return_url(request),
         "status_url": request.path + "status/",
     })
 
@@ -179,5 +199,18 @@ def handle_callback(cb):
         qp.status = "FAILED"
         qp.result_desc = str(cb.get("ResultDesc", "Payment failed"))[:255]
     qp.save()
+    if qp.status == "PAID":
+        _mark_booking_paid(qp)
     logger.info("Payment %s → %s %s", qp.pk, qp.status, qp.receipt)
     return True
+
+
+def _mark_booking_paid(qp):
+    """A site visit booked from an account is confirmed as soon as its fee is paid."""
+    from store.models import Doc
+    for d in Doc.objects.filter(coll="orders"):
+        x = d.data or {}
+        if x.get("payRef") == qp.reference and not x.get("paid"):
+            d.data = {**x, "paid": True, "code": qp.receipt, "status": "confirmed" if x.get("status") == "pending"
+                      else x.get("status")}
+            d.save(update_fields=["data", "updated"])

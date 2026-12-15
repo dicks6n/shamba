@@ -1,0 +1,54 @@
+{% extends "members/base.html" %}
+{% block title %}{% if what == "land" %}Post land{% else %}Post produce{% endif %}{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker"><a href="/account/">My account</a></p><h1>{% if what == "land" %}Sell or lease your land{% else %}Sell your harvest{% endif %}</h1>
+  <p class="soft" style="margin:6px 0 0">{% if what == "land" %}Our team checks every plot in four steps before it goes live, so buyers know it is genuine.{% else %}Our team approves each listing before buyers see it.{% endif %}</p></div><span class="sp"></span>
+  <div class="pills"><a href="/account/sell/land/" {% if what == "land" %}aria-current="page"{% endif %}>Land</a><a href="/account/sell/produce/" {% if what == "produce" %}aria-current="page"{% endif %}>Produce</a></div></div>
+{% if not status.can %}<section class="card pad" style="display:grid;gap:10px"><h2>{{ status.why }}</h2><p class="soft" style="margin:0">Choose a plan to keep posting.</p>{% include "members/_plans.html" %}</section>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card pad" style="display:grid;gap:18px">
+  {% csrf_token %}
+  {% if errors %}<div class="errors">{% for e in errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  {% if status.can %}<span class="badge ok" style="justify-self:start">{{ status.why }}</span>{% endif %}
+  {% if what == "land" %}
+  <div class="grid">
+    <label class="f wide">Title<input name="title" required maxlength="120" value="{{ data.title }}" placeholder="e.g. 2 acres with a borehole near Kitengela"></label>
+    <label class="f">For<select name="kind"><option value="sale" {% if data.kind != "lease" %}selected{% endif %}>Sale</option><option value="lease" {% if data.kind == "lease" %}selected{% endif %}>Lease</option></select></label>
+    <label class="f">Price (KES)<input name="price" type="number" min="0" step="any" required value="{{ data.price }}"></label>
+    <label class="f">Price basis<select name="basis"><option {% if data.basis == "total price" %}selected{% endif %}>total price</option><option {% if data.basis == "per acre" %}selected{% endif %}>per acre</option><option {% if data.basis == "per plot" %}selected{% endif %}>per plot</option><option {% if data.basis == "per acre per year" %}selected{% endif %}>per acre per year</option></select></label>
+    <label class="f">Size<input name="size" type="number" min="0" step="any" value="{{ data.size }}"></label>
+    <label class="f">Unit<select name="unit"><option {% if data.unit == "acres" %}selected{% endif %}>acres</option><option {% if data.unit == "plots" %}selected{% endif %}>plots</option><option {% if data.unit == "hectares" %}selected{% endif %}>hectares</option></select></label>
+    <label class="f">County<input name="county" list="counties" required value="{{ data.county }}" autocomplete="off"></label>
+    <label class="f">Constituency<input name="constituency" value="{{ data.constituency }}"></label>
+    <label class="f">Ward<input name="ward" value="{{ data.ward }}"></label>
+    <label class="f">Town or area<input name="area" value="{{ data.area }}"></label>
+    <label class="f">Landmark<input name="landmark" value="{{ data.landmark }}" placeholder="e.g. 2 km off the Namanga road"></label>
+    <label class="f">Title deed<select name="deed"><option>Ready title deed</option><option {% if data.deed == "Title in process" %}selected{% endif %}>Title in process</option><option {% if data.deed == "Lease title" %}selected{% endif %}>Lease title</option><option {% if data.deed == "No title yet" %}selected{% endif %}>No title yet</option></select></label>
+    <label class="f">Tenure<select name="tenure"><option>Freehold</option><option {% if data.tenure == "Leasehold" %}selected{% endif %}>Leasehold</option></select></label>
+    <label class="f">Best use<input name="use" value="{{ data.use }}" placeholder="e.g. Farming, residential"></label>
+    <label class="f wide">Features (one per line)<textarea name="feats" placeholder="Water on site&#10;Electricity nearby&#10;Beacons in place"></textarea></label>
+    <label class="f wide">Description<textarea name="desc">{{ data.desc }}</textarea></label>
+    <label class="f">You are the<select name="role"><option value="owner">Registered owner</option><option value="agent">Agent with the owner's authority</option><option value="family">Family member with authority</option></select></label>
+  </div>
+  {% else %}
+  <div class="grid">
+    <label class="f">Crop<input name="crop" required value="{{ data.crop }}" placeholder="e.g. Potatoes"></label>
+    <label class="f">Variety<input name="variety" value="{{ data.variety }}" placeholder="e.g. Shangi"></label>
+    <label class="f">Grade<input name="grade" value="{{ data.grade }}"></label>
+    <label class="f">Price per unit (KES)<input name="price" type="number" min="0" step="any" required value="{{ data.price }}"></label>
+    <label class="f">Unit<input name="unit" required value="{{ data.unit }}" placeholder="e.g. bag (90 kg), crate, kg"></label>
+    <label class="f">Quantity available<input name="qty" type="number" min="0" step="any" value="{{ data.qty }}"></label>
+    <label class="f">Smallest order<input name="min" type="number" min="0" step="any" value="{{ data.min }}"></label>
+    <label class="f">Ready from<input name="ready" type="date" value="{{ data.ready }}"></label>
+    <label class="f">County<input name="county" list="counties" required value="{{ data.county }}" autocomplete="off"></label>
+    <label class="f">Constituency<input name="constituency" value="{{ data.constituency }}"></label>
+    <label class="f">Ward<input name="ward" value="{{ data.ward }}"></label>
+    <label class="f">Town or area<input name="area" value="{{ data.area }}"></label>
+    <label class="f wide">Description<textarea name="desc">{{ data.desc }}</textarea></label>
+  </div>
+  {% endif %}
+  <datalist id="counties">{% for c in counties %}<option value="{{ c }}">{% endfor %}</datalist>
+  <label class="f">Photos<input type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/gif" multiple><small class="soft" style="font-weight:500">Up to 12 clear photos, each under 10 MB. The first one shows on the card.</small></label>
+  <label class="check"><input type="checkbox" name="agree" required> The details are true{% if what == "land" %} and I may sell or lease this land. I will show the documents during the checks{% endif %}.</label>
+  <div class="toolbar"><button class="btn" type="submit" {% if not status.can %}disabled{% endif %}>Send for approval</button><a class="btn light" href="/account/">Cancel</a></div>
+</form>
+{% endblock %}

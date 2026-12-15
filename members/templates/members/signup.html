@@ -1,0 +1,19 @@
+{% extends "members/base.html" %}
+{% block title %}Create an account{% endblock %}
+{% block content %}
+<form method="post" class="card pad narrow" style="display:grid;gap:14px">
+  {% csrf_token %}
+  <div><p class="kicker">Free to join</p><h1>Create an account</h1><p class="soft" style="margin:8px 0 0">Sell or lease land, sell your harvest, or book site visits and track your orders.</p></div>
+  {% if errors %}<div class="errors">{% for e in errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  <label class="f">Your name<input name="name" required maxlength="150" autocomplete="name" value="{{ form.name }}"></label>
+  <label class="f">Phone number (M-Pesa)<input name="phone" type="tel" required autocomplete="tel" placeholder="0712 345 678" value="{{ form.phone }}"></label>
+  <fieldset><legend>What brings you here?</legend><div class="roles">
+    {% for v, label in roles %}<label><input type="radio" name="role" value="{{ v }}" {% if form.role == v %}checked{% endif %}> {{ label }}</label>{% endfor %}
+  </div><p class="soft small" style="margin:8px 0 0">You can still do everything else later.</p></fieldset>
+  <label class="f">Password (at least 8 characters)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+  <label class="f">Password again<input name="password2" type="password" minlength="8" required autocomplete="new-password"></label>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn" type="submit">Create account</button>
+  <p class="soft small" style="margin:0">Already have an account? <a href="/account/login/{% if next %}?next={{ next|urlencode }}{% endif %}"><b>Log in</b></a></p>
+</form>
+{% endblock %}

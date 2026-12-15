@@ -1,0 +1,3 @@
+{% load humanize %}
+<div class="plans">{% for p in plans %}<a class="card plan" href="{{ p.link }}"><span class="soft small" style="font-weight:700">{{ p.name }}</span><b>KES {{ p.price|intcomma }}</b><span>{{ p.posts }} a month</span><span class="btn sun sm" style="margin-top:6px">Pay with M-Pesa</span></a>{% endfor %}</div>
+<p class="soft small" style="margin:8px 0 0">Pay with the M-Pesa prompt on your phone. Your plan starts as soon as the payment goes through and lasts 30 days.</p>

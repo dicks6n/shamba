@@ -1,0 +1,14 @@
+{% extends "members/base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<form method="post" class="card pad narrow" style="display:grid;gap:14px">
+  {% csrf_token %}
+  <div><p class="kicker">Welcome back</p><h1>Log in</h1></div>
+  {% if error %}<div class="errors"><p>{{ error }}</p></div>{% endif %}
+  <label class="f">Phone number<input name="phone" type="tel" autocomplete="username" required autofocus value="{{ phone }}" placeholder="0712 345 678"></label>
+  <label class="f">Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn" type="submit">Log in</button>
+  <p class="soft small" style="margin:0">New here? <a href="/account/signup/{% if next %}?next={{ next|urlencode }}{% endif %}"><b>Create an account</b></a>. Forgot your password? Call or WhatsApp us{% if site_info.phone %} on {{ site_info.phone }}{% endif %} and we will reset it.</p>
+</form>
+{% endblock %}

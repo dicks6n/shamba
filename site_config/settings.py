@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "pay",
     "store",
     "control",
+    "members",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -56,6 +57,7 @@ TEMPLATES = [{
         "django.template.context_processors.request",
         "django.contrib.auth.context_processors.auth",
         "django.contrib.messages.context_processors.messages",
+        "store.context.brand",
     ]},
 }]
 WSGI_APPLICATION = "site_config.wsgi.application"
@@ -74,6 +76,7 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 12 * 1024 * 1024
 
 LOGGING = {
     "version": 1,
+    "disable_existing_loggers": False,
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "loggers": {"pay": {"handlers": ["console"], "level": "INFO"}},
 }

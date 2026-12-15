@@ -14,6 +14,7 @@ payments to Till 4977609.
 | `data/` | Starting listings (`seed.json`) and the sample data the tests load |
 | `tests/` | Playwright smoke tests that take screenshots |
 | `store/` | The site's data store and the bridge script for the page |
+| `members/` | Seller, farmer and buyer accounts at `/account/` |
 | `control/` | The team control panel at `/control/` (`templates/control/base.html` and the pages that extend it) |
 | `pay/`, `site_config/`, `manage.py` | The M-Pesa pay page and the Django project |
 | `deploy/pythonanywhere.sh` | Sets up or updates the pay page on PythonAnywhere |
@@ -52,7 +53,17 @@ that same small API, backed by the Django app in `store/`:
   produce, lorries, orders, site visits, transporters, M-Pesa payments,
   business details and team members. Once signed in, the land page also shows
   **Post** and the team desk.
-- Sellers and farmers still send their posts by WhatsApp, and the team imports them.
+- Sellers, farmers and buyers have accounts (`members/`, at `/account/`).
+  They sign up and log in with their phone number:
+  - sellers and farmers post land or produce with photos; posts wait for the
+    team's approval (land after the four checks);
+  - after the free posts (Business details, default 3), a posting plan is paid
+    by M-Pesa (`SUB-<PLAN>-U<id>`) and lasts 30 days;
+  - buyers book site visits and pay the fee by M-Pesa; the visit is confirmed
+    as soon as Safaricom confirms the payment;
+  - everyone sees their posts, visits, orders and M-Pesa payments.
+  The team sees everyone under **Sellers and buyers** in the control panel and
+  can reset passwords or block accounts.
 - `python manage.py load_seed` loads the starting listings and photos from
   `data/seed.json` on an empty site, and sets the **Pay now** link to this
   server's `/pay/` page.

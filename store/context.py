@@ -1,0 +1,9 @@
+from .models import Doc
+
+
+def brand(request):
+    """Business name and logo for every page that uses the site look."""
+    d = Doc.objects.filter(coll="site", key="info").first()
+    info = (d.data if d else None) or {}
+    return {"site_name": info.get("name") or "Shamba Yetu Lands",
+            "logo": f"/_blob/{info['logo']}" if info.get("logo") else "", "site_info": info}

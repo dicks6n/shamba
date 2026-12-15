@@ -105,5 +105,6 @@ Then press Reload.
 
 Your site:     https://$HOST/
 Control panel: https://$HOST/control/
+Accounts:      https://$HOST/account/   (sellers and buyers sign up here)
 Pay page test: https://$HOST/pay/?amount=1000&ref=TEST
 DONE
