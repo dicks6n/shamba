@@ -1,0 +1,349 @@
+{
+ "sample-kitengela": {
+  "status": "available",
+  "neg": "yes",
+  "tenure": "Freehold",
+  "locality": "",
+  "area": "Kitengela",
+  "landmark": "About 1.5 km off Namanga Road",
+  "tarmac": 1.5,
+  "desc": "Residential plots in a growing neighbourhood, with homes already built nearby. Water and power lines run along the access road. Individual title deeds ready for transfer.",
+  "feats": [
+   "Electricity nearby",
+   "Murram road access",
+   "Beacons in place",
+   "Flat terrain",
+   "Near town"
+  ],
+  "featured": true,
+  "rep": true,
+  "sample": true,
+  "name": "Sales desk",
+  "phone": "0700 000 000",
+  "kind": "sale",
+  "title": "50 \u00d7 100 plots off Namanga Road, Kitengela",
+  "price": 850000,
+  "basis": "per plot",
+  "county": "Kajiado",
+  "constituency": "Kajiado East",
+  "ward": "Kitengela",
+  "size": 1,
+  "unit": "plots",
+  "deed": "Ready title deed",
+  "use": "Residential",
+  "ref": "S034-SMP01",
+  "photos": [
+   "e51f5fd2f538601a6a3072bd1d6ca97e"
+  ],
+  "credits": [
+   {
+    "by": "Rotsee",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Kitengela_plains,_view_towards_Nairobi.jpg"
+   }
+  ],
+  "created": 1797030569288
+ },
+ "sample-limuru": {
+  "status": "available",
+  "neg": "yes",
+  "tenure": "Freehold",
+  "locality": "",
+  "area": "Ngecha",
+  "landmark": "10 minutes from Limuru town",
+  "tarmac": 0.8,
+  "desc": "Mature tea bushes on deep red soil, cool highland climate. Suitable for continued tea farming or a country home with a view.",
+  "feats": [
+   "Red soil",
+   "Water on site",
+   "Electricity nearby",
+   "Sloping / view",
+   "Fenced"
+  ],
+  "featured": true,
+  "rep": true,
+  "sample": true,
+  "name": "Sales desk",
+  "phone": "0700 000 000",
+  "kind": "sale",
+  "title": "2 acres of tea in Ngecha, Limuru",
+  "price": 18000000,
+  "basis": "per acre",
+  "county": "Kiambu",
+  "constituency": "Limuru",
+  "ward": "Ngecha tigoni",
+  "size": 2,
+  "unit": "acres",
+  "deed": "Ready title deed",
+  "use": "Agricultural",
+  "ref": "S022-SMP02",
+  "photos": [
+   "3835220f3bcead6c6fef320b580be3bf"
+  ],
+  "credits": [
+   {
+    "by": "Cmwaura",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Tea_Plantation_in_Kiambu_County_in_Kenya.jpg"
+   }
+  ],
+  "created": 1797005369288
+ },
+ "sample-maaimahiu": {
+  "status": "available",
+  "neg": "yes",
+  "tenure": "Freehold",
+  "locality": "",
+  "area": "Mai Mahiu",
+  "landmark": "Short drive from Mai Mahiu town",
+  "tarmac": 0.3,
+  "desc": "Road-facing land with escarpment views. Suits a commercial frontage with a home or farm behind.",
+  "feats": [
+   "Tarmac frontage",
+   "Electricity nearby",
+   "Sloping / view"
+  ],
+  "featured": true,
+  "rep": true,
+  "sample": true,
+  "name": "Sales desk",
+  "phone": "0700 000 000",
+  "kind": "sale",
+  "title": "5 acres along the Mai Mahiu\u2013Naivasha road",
+  "price": 1200000,
+  "basis": "per acre",
+  "county": "Nakuru",
+  "constituency": "Naivasha",
+  "ward": "Maai-mahiu",
+  "size": 5,
+  "unit": "acres",
+  "deed": "Ready title deed",
+  "use": "Mixed use",
+  "ref": "S032-SMP03",
+  "photos": [
+   "b1be7c35e85b0e2f3db7455de32e4857"
+  ],
+  "credits": [
+   {
+    "by": "Roma Neus",
+    "lic": "CC BY 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Kenya_2013._The_road_Naivasha-Nairobi_near_Mai_Mahiu_-_panoramio.jpg"
+   }
+  ],
+  "created": 1796980169288
+ },
+ "sample-mavoko": {
+  "status": "available",
+  "neg": "yes",
+  "tenure": "Freehold",
+  "locality": "",
+  "area": "Kinanie",
+  "landmark": "Near the Namanga Road and Mombasa Road junction",
+  "tarmac": 2,
+  "desc": "Flat plots in a fast-growing satellite area of Nairobi. Individual titles to be issued once subdivision is complete.",
+  "feats": [
+   "Flat terrain",
+   "Murram road access",
+   "Beacons in place",
+   "Near school"
+  ],
+  "featured": false,
+  "rep": true,
+  "sample": true,
+  "name": "Sales desk",
+  "phone": "0700 000 000",
+  "kind": "sale",
+  "title": "1/8 acre plots in Kinanie, Athi River",
+  "price": 1350000,
+  "basis": "per plot",
+  "county": "Machakos",
+  "constituency": "Mavoko",
+  "ward": "Kinanie",
+  "size": 1,
+  "unit": "plots",
+  "deed": "Mother title, subdivision ongoing",
+  "use": "Residential",
+  "ref": "S016-SMP04",
+  "photos": [
+   "627bbeddd0b563a75439541ef312051c"
+  ],
+  "credits": [
+   {
+    "by": "Consolata Ndunda",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Plain_view.jpg"
+   }
+  ],
+  "created": 1796954969288
+ },
+ "sample-kimana": {
+  "status": "available",
+  "neg": "yes",
+  "tenure": "Freehold",
+  "locality": "",
+  "area": "Kimana",
+  "landmark": "Views of Kilimanjaro",
+  "tarmac": 6,
+  "desc": "Open grazing land in the Amboseli ecosystem. Suits livestock, a conservancy partnership or a lodge.",
+  "feats": [
+   "Flat terrain",
+   "Murram road access",
+   "Borehole"
+  ],
+  "featured": true,
+  "rep": true,
+  "sample": true,
+  "name": "Sales desk",
+  "phone": "0700 000 000",
+  "kind": "sale",
+  "title": "40 acres of ranch land near Kimana",
+  "price": 220000,
+  "basis": "per acre",
+  "county": "Kajiado",
+  "constituency": "Kajiado South",
+  "ward": "Kimana",
+  "size": 40,
+  "unit": "acres",
+  "deed": "Ready title deed",
+  "use": "Ranch / grazing",
+  "ref": "S034-SMP05",
+  "photos": [
+   "28e2340d74d73040cfadc574c617f28e"
+  ],
+  "credits": [
+   {
+    "by": "flightlog",
+    "lic": "CC BY 2.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Kajiado_2017_01.jpg"
+   }
+  ],
+  "created": 1796929769288
+ },
+ "sample-kericho": {
+  "status": "available",
+  "neg": "yes",
+  "tenure": "Freehold",
+  "locality": "",
+  "area": "Kipchimchim",
+  "landmark": "Near a tea buying centre",
+  "tarmac": 3,
+  "desc": "Established tea available on a multi-year lease. The owner can show green leaf delivery records.",
+  "feats": [
+   "Red soil",
+   "Murram road access"
+  ],
+  "featured": false,
+  "rep": true,
+  "sample": true,
+  "name": "Sales desk",
+  "phone": "0700 000 000",
+  "kind": "lease",
+  "title": "5 acres of tea for lease, Kipchimchim",
+  "price": 30000,
+  "basis": "per acre per year",
+  "county": "Kericho",
+  "constituency": "Ainamoi",
+  "ward": "Kipchimchim",
+  "size": 5,
+  "unit": "acres",
+  "deed": "Lease agreement",
+  "use": "Agricultural",
+  "ref": "L035-SMP06",
+  "photos": [
+   "556351a2cb4770377f108e0ce22c2e1f"
+  ],
+  "credits": [
+   {
+    "by": "SeanTwice",
+    "lic": "CC0",
+    "src": "https://commons.wikimedia.org/wiki/File:Tea_Farm_in_Kenya.jpg"
+   }
+  ],
+  "created": 1796904569288
+ },
+ "sample-kitale": {
+  "status": "available",
+  "neg": "yes",
+  "tenure": "Freehold",
+  "locality": "",
+  "area": "Kiminini",
+  "landmark": "Off the Kitale\u2013Webuye road",
+  "tarmac": 2.5,
+  "desc": "Ready-to-plant farmland for the long rains season. Tractor access along the boundary.",
+  "feats": [
+   "Red soil",
+   "Flat terrain",
+   "Murram road access"
+  ],
+  "featured": false,
+  "rep": true,
+  "sample": true,
+  "name": "Sales desk",
+  "phone": "0700 000 000",
+  "kind": "lease",
+  "title": "10 acres for maize and beans, Kiminini",
+  "price": 12000,
+  "basis": "per acre per season",
+  "county": "Trans Nzoia",
+  "constituency": "Kiminini",
+  "ward": "Kiminini",
+  "size": 10,
+  "unit": "acres",
+  "deed": "Lease agreement",
+  "use": "Agricultural",
+  "ref": "L026-SMP07",
+  "photos": [
+   "86941620a4a904ab4b95b71bf525e42a"
+  ],
+  "credits": [
+   {
+    "by": "Cut angles",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Maize_and_beans_farm.jpg"
+   }
+  ],
+  "created": 1796879369288
+ },
+ "sample-mara": {
+  "status": "available",
+  "neg": "yes",
+  "tenure": "Freehold",
+  "locality": "",
+  "area": "Mara",
+  "landmark": "Bordering conservancy land",
+  "tarmac": 25,
+  "desc": "Open savanna for grazing or a conservancy-linked project. Long-term lease preferred.",
+  "feats": [
+   "River frontage",
+   "Flat terrain"
+  ],
+  "featured": false,
+  "rep": true,
+  "sample": true,
+  "name": "Sales desk",
+  "phone": "0700 000 000",
+  "kind": "lease",
+  "title": "100 acres grazing land near the Mara",
+  "price": 4000,
+  "basis": "per acre per year",
+  "county": "Narok",
+  "constituency": "Narok West",
+  "ward": "Mara",
+  "size": 100,
+  "unit": "acres",
+  "deed": "Lease agreement",
+  "use": "Ranch / grazing",
+  "ref": "L033-SMP08",
+  "photos": [
+   "57ce442ddd3e2baedbde56c3828a6cdd"
+  ],
+  "credits": [
+   {
+    "by": "Daniel Case",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Savanna_landscape_with_trees,_Northern_Mara,_Kenya.jpg"
+   }
+  ],
+  "created": 1796854169288
+ }
+}

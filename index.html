@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shamba Yetu Lands</title>
+<meta name="claude:search" content="A Kenyan land and farm produce marketplace. Buyers search plots for sale and lease across all 47 counties, 290 constituencies and 1,450 wards, and see which plots the company has verified by site visit, official search, document check and seller KYC. Farmers list harvests, and buyers share lorries, reserving from one bag to a full load at starter, trader or wholesale prices, then collect at drop-off points. Looks like a property portal with farm photos in deep green, murram red and sun yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1712);--ink:light-dark(#14201a,#e8efe9);--soft:light-dark(#56635c,#a3b2a9);
+--green:#0f3a2a;--green2:light-dark(#1d5a41,#3a8a65);--red:light-dark(#b8461f,#e8724a);--sun:#f2b705;
+--card:light-dark(#ffffff,#14231b);--line:light-dark(#e2e7e3,#25382d);--tint:light-dark(#f3f5f1,#122019);--field:light-dark(#fff,#0d1712);
+--shadow:0 1px 2px rgba(10,30,20,.06),0 8px 24px rgba(10,30,20,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Figtree,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.soft{color:var(--soft)}
+.kicker{font-weight:700;color:var(--red);margin:0 0 8px;font-size:15px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;font-weight:700;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn.sun{background:var(--sun);color:#1a1300}
+.btn.dark{background:var(--green);color:#fff}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.light{background:var(--tint);color:var(--ink)}
+.btn.wa{background:#1f8f4e}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:18px;height:18px;flex:none}
+
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--green) 94%,transparent);backdrop-filter:blur(8px);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.brand svg,.brand img{width:36px;height:36px;border-radius:10px;flex:none}.brand img{object-fit:contain;background:#fff}
+.logorow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.logorow .lp{width:64px;height:64px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;background:#fff}.logorow .lp img,.logorow .lp svg{width:100%;height:100%;object-fit:contain}.logorow input{flex:1;min-width:180px}
+nav .links{display:flex;gap:22px;margin-left:auto;align-items:center}
+nav .links a{text-decoration:none;font-weight:600;opacity:.88}
+nav .links a:hover{opacity:1}
+.savedlink{display:inline-flex;align-items:center;gap:6px;flex:none}.savedlink svg{flex:none}
+.savedlink b{background:var(--sun);color:#1a1300;border-radius:99px;font-size:12px;padding:1px 7px}
+@media(max-width:760px){nav .links a.hide-s{display:none}nav .links{gap:14px}.brand span{font-size:18px}}
+
+.hero{position:relative;color:#fff;background-color:#0f3a2a;background-position:center;background-size:cover;background-repeat:no-repeat;background-image:linear-gradient(100deg,rgba(8,30,20,.92) 0%,rgba(8,30,20,.72) 42%,rgba(8,30,20,.15) 100%),var(--heroimg,none);padding-top:clamp(48px,8vw,110px);padding-bottom:clamp(96px,10vw,140px)}
+.hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:800;max-width:13em}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);opacity:.92;max-width:34em;margin:16px 0 28px}
+.credit{position:absolute;right:max(5vw,16px);bottom:84px;font-size:12px;opacity:.75;text-decoration:none}
+.credit:hover{opacity:1;text-decoration:underline}
+@media(max-width:600px){.credit{display:none}}
+.search{background:var(--bg);color:var(--ink);border-radius:18px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:1000px}
+.tabs{display:flex;gap:4px;padding:4px 4px 10px}
+.tabs button{min-height:40px;padding:6px 16px;border-radius:99px;border:0;background:transparent;color:var(--soft);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--green);color:#fff}
+.srow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end}
+@media(max-width:900px){.srow{grid-template-columns:repeat(2,minmax(0,1fr))}.srow .go{grid-column:1/-1}}
+@media(max-width:440px){.srow{grid-template-columns:minmax(0,1fr)}}
+label.f,div.f{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}div.f small{font-weight:500}
+select,input,textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink)}
+select:hover,input:hover{border-color:var(--green2)}
+textarea{min-height:110px;resize:vertical}
+.srow .go{min-height:46px;padding-inline:26px;font-size:17px}
+.pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.pop span{font-weight:600;opacity:.85;margin-right:4px}
+.pop button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:6px 14px;min-height:36px;font-weight:600}
+.pop button:hover{background:#fff;color:var(--green)}
+
+.stats{position:relative;margin:-64px auto 0;max-width:1240px;padding:0 max(5vw,16px);z-index:2}
+.stats .in{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stats .in div{padding:20px 22px;border-left:1px solid var(--line)}
+.stats .in div:first-child{border-left:0}
+.stats b{font-family:Archivo,sans-serif;font-size:clamp(26px,3vw,34px);font-weight:800;display:block;line-height:1}
+.stats span{font-size:14px;color:var(--soft);font-weight:600}
+.stats div.live b{color:var(--red)}
+@media(max-width:820px){.stats .in{grid-template-columns:repeat(3,minmax(0,1fr))}.stats .in div:nth-child(4){border-left:0}.stats .in div:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:480px){.stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .in div{border-left:0!important;border-top:1px solid var(--line)}.stats .in div:nth-child(-n+2){border-top:0}.stats .in div:nth-child(even){border-left:1px solid var(--line)!important}}
+
+.head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.head p{margin:8px 0 0;max-width:60ch}
+
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.rail>.card{flex:0 0 min(86%,360px);scroll-snap-align:start}
+.railnav{display:flex;gap:8px}
+.railnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;display:grid;place-items:center}
+.railnav button:hover{border-color:var(--ink)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(10,30,20,.06),0 18px 40px rgba(10,30,20,.14)}
+.card .open{all:unset;cursor:pointer;display:flex;flex-direction:column;flex:1}
+.card .open:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.ph{aspect-ratio:3/2;background:var(--tint);position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.05)}
+.ph svg{width:100%;height:100%}
+.ph::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.tags{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:1;right:60px}
+.tag{background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:7px}
+.tag.lease{background:var(--red)}
+.tag.st{background:#1a1300;color:var(--sun)}
+.tag.sample{background:var(--sun);color:#1a1300}
+.onph{position:absolute;left:14px;bottom:10px;z-index:1;color:#fff;font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center}
+.onph .rep{opacity:.85;font-weight:500}
+.heart{position:absolute;top:10px;right:10px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#14201a}
+.heart svg{width:20px;height:20px}
+.heart[aria-pressed=true]{color:var(--red)}
+.heart[aria-pressed=true] path{fill:currentColor}
+.cb{padding:16px 18px 18px;display:grid;gap:6px;align-content:start}
+.price{font-family:Archivo,sans-serif;font-weight:800;font-size:24px;line-height:1.1}
+.price small{font-family:Figtree,sans-serif;font-weight:600;font-size:14px;color:var(--soft)}
+.cb h3{font-size:18px;line-height:1.25;font-weight:700}
+.loc{font-size:14px;color:var(--soft);display:flex;gap:6px;align-items:flex-start}
+.loc svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--red)}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.facts span{font-size:13px;font-weight:600;padding:4px 9px;border-radius:6px;background:var(--tint)}
+.facts .deed{background:light-dark(#e2f1e7,#1b3a2a);color:light-dark(#145233,#9fe0b8)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--tint);border-radius:14px;padding:10px;margin-bottom:14px}
+.toolbar select{width:auto;flex:1 1 170px;min-height:44px}
+.toolbar .count{margin-left:auto;font-weight:600;color:var(--soft);padding:0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 6px 4px 12px;border-radius:99px;background:var(--green);color:#fff;font-size:14px;font-weight:600}
+.chip button{border:0;background:rgba(255,255,255,.18);color:inherit;width:26px;height:26px;border-radius:50%;padding:0;font-size:15px;line-height:1}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.empty svg{width:120px}
+@media(max-width:560px){.empty{grid-template-columns:minmax(0,1fr)}}
+
+.areas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:220px;gap:14px}
+.area{position:relative;border-radius:16px;overflow:hidden;border:0;padding:0;color:#fff;text-align:left;background-color:var(--green);background-position:center;background-size:cover}
+.area:nth-child(1){grid-column:span 3;grid-row:span 2}
+.area:nth-child(2),.area:nth-child(3){grid-column:span 3}
+.area:nth-child(n+4){grid-column:span 2}
+.area::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
+.area div{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.area b{font-family:Archivo,sans-serif;font-size:clamp(22px,2.4vw,30px);display:block;line-height:1.05}
+.area span{font-size:14px;opacity:.92}
+.area:hover b{text-decoration:underline}
+@media(max-width:820px){.areas{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.area:nth-child(n){grid-column:span 1;grid-row:span 1}.area:nth-child(1){grid-column:span 2}}
+
+.dir{background:var(--tint)}
+.regions{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:22px 0 18px}
+.regions button{flex:none;min-height:42px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.regions button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.cc{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;text-align:left;display:grid;gap:4px;min-height:96px;align-content:start}
+.cc:hover{border-color:var(--green2)}
+.cc[aria-current=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.cc b{font-family:Archivo,sans-serif;font-size:19px}
+.cc span{font-size:13px;color:var(--soft)}
+.cc em{font-style:normal;font-size:13px;font-weight:700;color:var(--red)}
+.dsearch input{max-width:420px}
+.hits{display:grid;gap:6px;margin-top:10px;max-width:640px}
+.hits button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px}
+.hits small{color:var(--soft)}
+.cpanel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:22px;box-shadow:var(--shadow)}
+.cphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:start}
+.cfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 22px}
+.cfacts div{font-size:13px;color:var(--soft);background:var(--tint);border-radius:12px;padding:12px 14px}
+.cfacts b{display:block;color:var(--ink);font-size:22px;font-family:Archivo,sans-serif;line-height:1.1}
+.cons{columns:2 340px;column-gap:28px}
+details.con{break-inside:avoid;border-top:1px solid var(--line)}
+details.con summary{cursor:pointer;padding:12px 0;font-weight:700;display:flex;gap:10px;align-items:center;list-style:none}
+details.con summary::-webkit-details-marker{display:none}
+details.con summary .n{margin-left:auto;color:var(--soft);font-weight:500;font-size:14px}
+details.con summary::after{content:"+";font-size:22px;line-height:1;color:var(--red);width:18px;text-align:center}
+details.con[open] summary::after{content:"−"}
+.wards{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 14px}
+.wards button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px;min-height:36px}
+.wards button:hover{border-color:var(--red);color:var(--red)}
+.wards button b{color:#fff;background:var(--red);border-radius:99px;padding:0 6px;font-size:12px;margin-left:4px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.step i{grid-row:span 2;width:44px;height:44px;border-radius:12px;background:var(--green);display:grid;place-items:center}
+.step i svg{width:22px;height:22px;color:var(--sun)}
+.step p{margin:0;font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+.two>div{background:var(--tint);border-radius:16px;padding:22px}
+.two ul{padding-left:20px;margin:10px 0 0}
+.two li{margin-bottom:6px}
+
+.cta{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;position:relative}
+.cta svg.bg{position:absolute;right:-40px;top:-30px;width:420px;opacity:.14}
+footer{background:var(--green);color:#cfe0d6;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+@media(max-width:860px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer h3{color:#fff;margin-bottom:10px;font-size:17px}
+footer p{margin:4px 0}
+footer a{color:#fff}
+footer .fl a{display:block;text-decoration:none;padding:3px 0;opacity:.85}
+footer .fl a:hover{opacity:1;text-decoration:underline}
+footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding-top:18px;font-size:13px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer .linkbtn{background:none;border:0;color:#fff;text-decoration:underline;padding:0;font-size:14px;min-height:32px}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(1000px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog.narrow{width:min(760px,calc(100% - 24px))}
+dialog::backdrop{background:rgba(6,18,12,.66)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.dh h2{font-size:22px}
+.x{border:0;background:var(--tint);color:var(--ink);width:44px;height:44px;border-radius:10px;font-size:22px;flex:none}
+.db{padding:22px;display:grid;gap:14px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;padding:22px}
+@media(max-width:820px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.vside{display:grid;gap:14px;align-content:start}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0;display:grid;gap:12px}
+legend{font-weight:800;padding:0 6px;font-family:Archivo,sans-serif}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;min-height:40px}
+.checks input{width:18px;height:18px;min-height:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs div{position:relative;width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--tint)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:6px;border:0;background:rgba(0,0,0,.65);color:#fff;padding:0}
+.df{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}
+.msg{font-size:14px;font-weight:600;color:var(--red);margin-right:auto;align-self:center}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;background:var(--tint)}
+.gal>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:3/2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.galnav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px}
+.galnav button{min-height:40px}
+.pcredit{font-size:13px;color:var(--soft);margin:8px 0 0}
+.pcredit a{color:inherit}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kv div{font-size:13px;color:var(--soft);background:var(--card);padding:10px 12px}
+.kv b{display:block;color:var(--ink);font-size:15px;font-weight:700}
+.contact{background:var(--green);color:#fff;border-radius:14px;padding:16px;display:grid;gap:10px}
+.contact .row{display:flex;flex-wrap:wrap;gap:8px}
+.duty{background:var(--tint);border-radius:12px;padding:14px;font-size:14px}
+.duty b{font-size:16px}
+.notice{background:light-dark(#fff5d6,#2d2508);border:1px solid light-dark(#f0d27a,#5c4a10);border-radius:12px;padding:12px 14px;font-size:14px}
+.admin{display:flex;flex-wrap:wrap;gap:8px;border-top:1px dashed var(--line);padding-top:14px}
+.admin .btn{min-height:40px;padding:8px 14px;font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14201a;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;font-weight:600;display:none;box-shadow:var(--shadow)}
+.credits li{margin-bottom:8px;font-size:14px}
+.vtabs{display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:99px;padding:3px}
+.vtabs a{padding:7px 14px;border-radius:99px;text-decoration:none;font-weight:700;opacity:1!important}
+.vtabs a[aria-current=page]{background:#fff;color:var(--green)}
+.bbar{display:none}
+@media(max-width:760px){
+ .bbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ .bbar a,.bbar button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;color:var(--soft);background:none;border:0;min-height:56px;padding:2px}
+ .bbar svg{width:24px;height:24px}
+ .bbar [aria-current=page]{color:var(--red)}
+ .bbar .postb svg{background:var(--sun);color:#1a1300;border-radius:10px;padding:3px;width:30px;height:30px}
+ body{padding-bottom:78px}
+ nav .vtabs,nav #postBtn{display:none!important}
+ .toast{bottom:92px}
+}
+.vbadge{display:inline-flex;align-items:center;gap:4px;background:#1f8f4e;color:#fff;font-size:13px;font-weight:700;padding:4px 9px;border-radius:7px}
+.vbadge svg{width:14px;height:14px}
+.tag.pend{background:#5a4a10;color:#ffe08a}
+.vpanel{border:1.5px solid light-dark(#9fd3b3,#2c6b47);background:light-dark(#eef8f1,#12281c);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.vpanel.pending{border-color:light-dark(#f0d27a,#5c4a10);background:light-dark(#fff8e1,#2a230b)}
+.vpanel h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.vpanel h3 svg{width:22px;height:22px;color:#1f8f4e}
+.vlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.vlist li{display:flex;gap:8px;align-items:flex-start}
+.vlist svg{width:18px;height:18px;flex:none;margin-top:1px}
+.vlist .ok svg{color:#1f8f4e}.vlist .no{color:var(--soft)}
+.vsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:860px){.vsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.vsteps{grid-template-columns:minmax(0,1fr)}}
+.vsteps div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px}
+.vsteps b{display:block;font-size:16px;margin-bottom:2px}
+.vsteps span{font-size:14px;opacity:.9}
+.vchk{display:grid;gap:10px}
+.vchk label.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.vchk input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:#1f8f4e}
+.vchk input[type=date]{width:auto;min-height:40px}
+.vchk small{display:block;color:var(--soft);font-size:13px}
+.phero{position:relative;color:#fff;background-color:#0f3a2a;background-position:center;background-size:cover;background-image:linear-gradient(100deg,rgba(8,30,20,.93),rgba(8,30,20,.6) 60%,rgba(8,30,20,.25)),var(--pimg,none);padding-top:clamp(40px,6vw,88px)}
+.phero h1{font-size:clamp(34px,5vw,56px);font-weight:800;max-width:12em}
+.phero .lead{font-size:clamp(17px,1.6vw,20px);opacity:.92;max-width:36em;margin:14px 0 24px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:960px}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center}
+.how svg{width:30px;height:30px;grid-row:span 2;color:var(--sun)}
+.how b{font-size:16px}.how span{font-size:14px;opacity:.88}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:14px}
+.pills button{flex:none;min-height:42px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.pills button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.pools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.pool .ph{aspect-ratio:16/9}
+.route{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--soft);flex-wrap:wrap}
+.route i{font-style:normal;color:var(--red);font-weight:800}
+.route svg{width:16px;height:16px;flex:none;color:var(--red)}
+.bar{height:12px;border-radius:99px;background:var(--tint);overflow:hidden;border:1px solid var(--line)}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--green2),#3fa36b);border-radius:99px}
+.bar.full span{background:var(--red)}
+.fill{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;margin-top:4px}
+.leaves{font-size:14px;font-weight:700;color:var(--red)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tiers div{background:var(--tint);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--soft);line-height:1.3}
+.tiers b{display:block;font-size:15px;color:var(--ink)}
+.pool .go{margin-top:8px;width:100%;font-size:17px;min-height:50px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:60px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;display:grid;align-content:center;line-height:1.25;padding:6px}
+.seg button small{font-weight:500;color:var(--soft);font-size:12px}
+.seg button[aria-pressed=true]{border-color:var(--green);background:light-dark(#e2f1e7,#1b3a2a)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:56px;height:56px;border-radius:14px;border:0;background:var(--green);color:#fff;font-size:28px;font-weight:700;flex:none}
+.stepper input{text-align:center;font-size:24px;font-weight:800;height:56px}
+.stepper span{flex:none;font-weight:700;color:var(--soft);font-size:14px;max-width:7em}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.drops{display:grid;gap:8px}
+.drops label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
+.drops input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--green)}
+.drops label:has(input:checked){border-color:var(--green);background:light-dark(#eef7f1,#16301f)}
+.drops small{display:block;color:var(--soft);font-size:13px}
+.total{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--green);color:#fff;border-radius:14px;padding:14px 16px}
+.total b{font-family:Archivo,sans-serif;font-size:26px}
+.total small{display:block;opacity:.85;font-size:13px}
+.orders{display:grid;gap:8px}
+.orow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;align-items:center}
+.orow select{min-height:40px;width:auto}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:4px}
+.dcard b{font-family:Archivo,sans-serif;font-size:18px}
+.dcard span{font-size:14px;color:var(--soft)}
+.dcard em{font-style:normal;font-size:14px;font-weight:700;color:var(--red)}
+.tierx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.tierx{grid-template-columns:minmax(0,1fr)}}
+.tierc{border-radius:16px;padding:22px;background:var(--card);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.tierc:nth-child(2){background:var(--green);color:#fff;border-color:var(--green)}
+.tierc:nth-child(2) .soft{color:#cfe0d6}
+.tierc h3{font-size:22px}
+.tierc .big{font-family:Archivo,sans-serif;font-size:15px;font-weight:700;color:var(--red)}
+.tierc:nth-child(2) .big{color:var(--sun)}
+.choose{display:grid;gap:10px}
+.choose button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:16px;min-height:72px}
+.choose button svg{width:30px;height:30px;grid-row:span 2;color:var(--red)}
+.choose button b{font-size:17px}
+.choose button span{font-size:14px;color:var(--soft)}
+@media(max-width:600px){dialog,dialog.narrow{width:100%;max-width:100%;max-height:94%;margin:auto 0 0;border-radius:20px 20px 0 0}.vgrid{padding:16px}.db{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.shopbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;margin:-6px 0 18px}
+@media(max-width:520px){.shopbar{grid-template-columns:minmax(0,1fr)}}
+.addq{position:absolute;right:12px;top:12px;z-index:3;display:flex;align-items:center;gap:4px;background:var(--card);border-radius:99px;box-shadow:0 4px 16px rgba(0,0,0,.25);padding:4px}
+.addq button{width:40px;height:40px;border-radius:99px;border:0;background:var(--green);color:#fff;font-size:24px;font-weight:700;display:grid;place-items:center;line-height:1}
+.addq b{min-width:28px;text-align:center;font-size:17px}
+.addq.zero{padding:0;background:none;box-shadow:none}
+.addq.zero button{width:48px;height:48px;background:var(--card);color:var(--green);box-shadow:0 4px 16px rgba(0,0,0,.28);font-size:30px}
+.dprice{font-size:13px;font-weight:700;color:#1f8f4e}
+.cartbar{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:20px;width:min(520px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--green);color:#fff;border:0;border-radius:16px;padding:12px 16px;font:700 16px Figtree,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}
+.cartbar .cb1{display:flex;align-items:center;gap:6px;background:var(--sun);color:#1a1300;border-radius:10px;padding:4px 10px}
+.cartbar svg{width:20px;height:20px}
+.cartbar>b{font-family:Archivo,sans-serif;font-size:18px}
+
+.kitems{display:grid;gap:8px}
+.kitem{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px}
+.kitem .th{width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--tint)}
+.kitem .th img,.kitem .th svg{width:100%;height:100%;object-fit:cover}
+.kitem b{display:block;font-size:15px}.kitem small{display:block;color:var(--soft);font-size:13px}
+.kitem .addq{position:static;box-shadow:none;border:1px solid var(--line)}
+.kitem .addq button{width:34px;height:34px;font-size:20px}
+.kblock{display:grid;gap:8px}
+.lbl{font-size:13px;color:var(--soft)}
+.pills.wrapp{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.pills.wrapp button{min-height:40px;padding:6px 14px;font-size:14px}
+[hidden]{display:none!important}
+.tierx{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.tierx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tierx{grid-template-columns:minmax(0,1fr)}}
+body:has(.cartbar:not([hidden])) .toast{bottom:96px}
+.tierc .btn{margin-top:auto;justify-self:start}
+.tierc.school{background:var(--sun);color:#1a1300;border-color:var(--sun)}
+.tierc.school .big{color:#7a2a0c}
+.bt4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto}.bt4 .btn{justify-self:stretch;margin:0;min-height:46px;padding:8px 10px}
+.tierc.school{grid-column:span 2}@media(max-width:600px){.tierc.school{grid-column:auto}}
+.ticks{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.ticks li::before{content:"✓ ";font-weight:800;color:var(--green)}
+.haul{background:var(--green)}
+.desk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.desk2{grid-template-columns:minmax(0,1fr)}}
+.desk2 h3{margin:0 0 10px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plans button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px;text-align:left;display:grid;gap:2px;min-height:96px}
+.plans button b{font-family:Archivo,sans-serif;font-size:22px}.plans button span{font-weight:800}.plans button small{color:var(--soft);font-size:13px}
+.plans button[aria-pressed=true]{border-color:var(--green);background:light-dark(#e2f1e7,#1b3a2a);box-shadow:0 0 0 2px var(--green) inset}
+.paybox{background:var(--green);color:#fff;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5}.paybox b{color:var(--sun)}.paybox .btn.light{background:rgba(255,255,255,.14);color:#fff}.desk2 .span2{grid-column:1/-1}.choose em{font-style:normal;color:var(--red)}
+.tline{font-size:13px;font-weight:700;color:var(--soft);display:flex;gap:6px;align-items:center}
+.tline svg{width:16px;height:16px;color:var(--green2)}
+.sfind{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:10px;margin-top:18px;align-items:end}
+@media(max-width:700px){.sfind{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cartbar{bottom:calc(80px + env(safe-area-inset-bottom,0px))}body:has(.cartbar:not([hidden])) .toast{bottom:156px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 2.5h8l4 4v15H6z M14 2.5v4h4 M9 12h6 M9 16h6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10 M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9 M18 12v3 M15 12v2" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2 6h12v10H2z M14 9h4l3 3.5V16h-7z"/><circle cx="6" cy="17.5" r="2" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17.5" r="2" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 10h18l-2 10H5z M8 10l3-6 M16 10l-3-6 M9 14v3 M12 14v3 M15 14v3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 20h18 M5 20v-6l7-6 7 6v6 M10 20v-4h4v4"/><path d="M2 14c4-3 7-4 10-4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.4"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21v-9 M12 12c0-4 3-7 8-7 0 4-3 7-8 7z M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z M6 21h12"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg id="brandSvg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f2b705"/><circle cx="27.5" cy="12.5" r="5" fill="#b8461f"/><path d="M0 24.5C9 19 18 17.5 40 21.5V40H0z" fill="#0f3a2a"/><path d="M3 32.5c8-4.6 17-6.2 34-3.6M9 39c6-3.2 13-4.4 31-2.6M2 27.6c9-4.9 18-6 36-3" fill="none" stroke="#f2b705" stroke-width="1.8" stroke-linecap="round"/></svg><img id="brandImg" alt="" hidden>
+      <span id="brandName">Shamba Yetu Lands</span>
+    </a>
+    <div class="vtabs"><a href="#top" data-v="land" aria-current="page">Land</a><a href="#produce" data-v="produce">Farm produce</a></div>
+    <div class="links">
+      <a href="#locations" class="hide-s">Counties</a>
+      <a href="#listings" class="savedlink" id="savedLink" aria-label="Saved plots"><svg width="18" height="18" aria-hidden="true"><use href="#i-heart"/></svg><b id="savedN">0</b></a>
+      <button class="btn sun" id="postBtn" type="button">Post</button>
+    </div>
+  </div>
+</nav>
+
+<div id="landView">
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1>Own a piece of Kenya. Title deed ready.</h1>
+    <p class="lead">Shambas, plots and ranches for sale and lease, searchable down to the county, constituency, ward and village.</p>
+    <form class="search" id="searchForm">
+      <div class="tabs" role="group" aria-label="Buy or lease">
+        <button type="button" data-k="all" aria-pressed="true">All land</button>
+        <button type="button" data-k="sale" aria-pressed="false">For sale</button>
+        <button type="button" data-k="lease" aria-pressed="false">For lease</button>
+      </div>
+      <div class="srow">
+        <label class="f">County<select id="sCounty"><option value="">All 47 counties</option></select></label>
+        <label class="f">Constituency<select id="sCon" disabled><option value="">Any constituency</option></select></label>
+        <label class="f">Ward<select id="sWard" disabled><option value="">Any ward</option></select></label>
+        <label class="f">Town, locality or area<input id="sText" type="search" placeholder="e.g. Kitengela"></label>
+        <button class="btn go" type="submit"><svg aria-hidden="true"><use href="#i-search"/></svg>Search</button>
+      </div>
+    </form>
+    <div class="pop" id="pop"><span>Popular:</span></div>
+  </div>
+  <a class="credit" href="https://commons.wikimedia.org/wiki/File:Tea_Plantation_in_Tigoni,_Kenya.jpg">Tea farms, Tigoni. Photo: Cmwaura, CC BY-SA 4.0</a>
+</header>
+
+<section class="stats" aria-label="Coverage">
+  <div class="in">
+    <div><b>47</b><span>Counties</span></div>
+    <div><b>290</b><span>Constituencies</span></div>
+    <div><b>1,450</b><span>Wards</span></div>
+    <div><b id="nLocal">2,746</b><span>Localities and areas</span></div>
+    <div class="live"><b id="nLive">0</b><span>Plots available now</span></div>
+  </div>
+</section>
+
+<section class="band" id="featured">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Hand-picked this week</p><h2>Featured land</h2></div>
+      <div class="railnav"><button type="button" id="rPrev" aria-label="Previous">‹</button><button type="button" id="rNext" aria-label="Next">›</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Featured listings"></div>
+  </div>
+</section>
+
+<section class="band" id="areasBand" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker">Where buyers are looking</p><h2>Popular areas</h2></div></div>
+    <div class="areas" id="areas"></div>
+  </div>
+</section>
+
+<section class="band" id="listings" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker" id="lKick">All listings</p><h2 id="lTitle">Land on the market</h2></div>
+    </div>
+    <div class="toolbar">
+      <select id="fDeed" aria-label="Title status"><option value="">Any title status</option></select>
+      <select id="fUse" aria-label="Land use"><option value="">Any land use</option></select>
+      <select id="fMax" aria-label="Maximum price">
+        <option value="">Any price</option><option value="500000">Up to KES 500K</option><option value="1000000">Up to KES 1M</option><option value="3000000">Up to KES 3M</option><option value="10000000">Up to KES 10M</option><option value="50000000">Up to KES 50M</option>
+      </select>
+      <select id="fSort" aria-label="Sort">
+        <option value="new">Newest first</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="big">Largest first</option>
+      </select>
+      <select id="fVer" aria-label="Verification"><option value="">All plots</option><option value="1">Verified only</option></select>
+      <span class="count" id="lCount"></span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="cards" id="cards"></div>
+    <div id="emptyBox"></div>
+  </div>
+</section>
+
+<section class="band dir" id="locations">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Every county, constituency and ward</p><h2>Explore Kenya by location</h2>
+      <p class="soft">Choose a region, then a county, to see each constituency and its wards. Tap a ward for the land there.</p></div>
+    </div>
+    <div class="dsearch"><input id="dFind" type="search" placeholder="Jump to a county, ward, locality or area" aria-label="Find a place"></div>
+    <div class="hits" id="dHits"></div>
+    <div class="regions" id="regions" role="group" aria-label="Region"></div>
+    <div class="ccards" id="ccards"></div>
+    <div class="cpanel" id="cPanel" hidden></div>
+  </div>
+</section>
+
+<section class="band" id="guide">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Buy safely</p><h2>How buying land works with us</h2>
+      <p class="soft">The same six checks on every plot. Never pay a deposit before the official search comes back clean.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><i><svg><use href="#i-eye"/></svg></i><h3>Visit the land</h3><p>We take you to the plot, show the beacons on the ground and match them to the survey map.</p></div>
+      <div class="step"><i><svg><use href="#i-search"/></svg></i><h3>Official search</h3><p>A search at the Lands Registry or on Ardhisasa confirms the owner and any charges, cautions or disputes.</p></div>
+      <div class="step"><i><svg><use href="#i-pen"/></svg></i><h3>Sale agreement</h3><p>Your advocate drafts the agreement. The deposit, usually 10%, is paid to the advocate, never in cash.</p></div>
+      <div class="step"><i><svg><use href="#i-doc"/></svg></i><h3>Consents and rates</h3><p>Agricultural land needs Land Control Board consent. Rates and rent clearance come from the county.</p></div>
+      <div class="step"><i><svg><use href="#i-coin"/></svg></i><h3>Valuation and stamp duty</h3><p>Stamp duty is 4% of value in municipalities and 2% in rural areas, paid through KRA.</p></div>
+      <div class="step"><i><svg><use href="#i-key"/></svg></i><h3>Transfer and new title</h3><p>The transfer is registered and a title deed is issued in your name.</p></div>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Leasing a shamba</h3>
+        <ul>
+          <li>Leases run from one season to many years, priced per acre per year or per season.</li>
+          <li>Leases over two years should be in writing and registered against the title.</li>
+          <li>See a copy of the title and the owner's ID before paying rent.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What the title labels mean</h3>
+        <ul>
+          <li><b>Ready title deed</b>: an individual title exists and can be transferred now.</li>
+          <li><b>Mother title</b>: the larger parcel has a title and subdivision is ongoing.</li>
+          <li><b>Leasehold</b>: held for a fixed term, often 99 years. Non-citizens may only hold leasehold land.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="sell">
+  <div class="wrap" style="display:block">
+    <div class="head" style="margin:0"><div><h2>Sell or lease your land through us</h2><p style="margin:10px 0 0;max-width:56ch;font-size:18px">Anyone can bring land to us. Before a plot goes live, our team checks it in four steps, so buyers know it is genuine.</p></div><div class="row"><button class="btn sun" type="button" id="sellBtn">List your land</button><button class="btn light" type="button" id="kBook">Book a verification visit</button></div></div>
+    <div class="vsteps"><div><b>Site visit</b><span>We walk the land with you and find the beacons.</span></div><div><b>Official search</b><span>We confirm the owner and any charges at the registry.</span></div><div><b>Document check</b><span>We see the original title, survey map and rates clearance.</span></div><div><b>Seller KYC</b><span>We confirm your ID and KRA PIN match the title or your authority.</span></div></div>
+  </div>
+</section>
+
+</div>
+<main id="produceView" hidden>
+<header class="band phero" id="produce">
+  <div class="wrap">
+    <h1>Fresh from the farm, by the lorry.</h1>
+    <p class="lead">Buy straight from farmers. Share a lorry with other buyers, from one bag to a full load, and collect at a drop-off point near you.</p>
+    <div class="how">
+      <div><svg aria-hidden="true"><use href="#i-truck"/></svg><b>Pick a lorry</b><span>See where it loads, when it leaves and how full it is.</span></div>
+      <div><svg aria-hidden="true"><use href="#i-basket"/></svg><b>Reserve your bags</b><span>One bag or fifty. The more you take, the lower the price.</span></div>
+      <div><svg aria-hidden="true"><use href="#i-pin"/></svg><b>Collect at the drop-off</b><span>Pick up at the market or stage you chose, on the day.</span></div>
+    </div>
+    <div class="pbtns"><a class="btn sun" href="#lorries">See lorries filling now</a><a class="btn ghost" href="#farmproduce" style="color:#fff">Browse farm produce</a></div>
+  </div>
+  <a class="credit" id="pCredit" href="https://commons.wikimedia.org/wiki/File:Maize_and_beans_farm.jpg" style="bottom:12px">Photo: Cut angles, CC BY-SA 4.0</a>
+</header>
+
+<section class="band" id="lorries">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker">Group buying</p><h2>Lorries filling now</h2><p class="soft">Join a lorry with other buyers. Pay only for your share, and the lorry leaves when it is full or on its date.</p></div></div>
+    <div class="pills" id="cropPills" role="group" aria-label="Crop"></div>
+    <div class="pools" id="pools"></div>
+    <div id="poolsEmpty"></div>
+  </div>
+</section>
+
+<section class="band" id="farmproduce" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker">Order straight from the farm</p><h2>Order farm produce</h2><p class="soft" style="margin:6px 0 0;max-width:60ch">Tap + to add to your basket, then send the order. For homes, kiosks, hotels, schools, supermarkets and institutions. We deliver to your gate or to a stage near you.</p></div></div>
+    <div class="shopbar"><input id="xFind" type="search" placeholder="Search potatoes, maize, onions…" aria-label="Search produce"><select id="xCounty" aria-label="County"><option value="">All counties</option></select></div>
+    <div class="cards" id="produceCards"></div>
+    <div id="produceEmpty"></div>
+  </div>
+</section>
+
+<section class="band dir" id="dropoffs">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker">Where to collect</p><h2>Drop-off points</h2><p class="soft">Each lorry stops at the points listed on it. Choose yours when you reserve.</p></div></div>
+    <div class="dcards" id="dcards"></div>
+    <div class="sfind">
+      <label class="f">Your county<select id="gCounty"><option value="">Choose county</option></select></label>
+      <label class="f">Your stage or market<input id="gStage" list="gStages" maxlength="80" placeholder="Type your stage, market or town"><datalist id="gStages"></datalist></label>
+      <a class="btn wa" id="gSend" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask for a drop-off here</a>
+    </div>
+    <p class="soft" id="gNote" style="font-size:13px;margin:8px 0 0"></p>
+  </div>
+</section>
+
+<section class="band" id="buyers">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker">For every size of buyer</p><h2>From one bag to supermarkets and schools</h2><p class="soft" style="margin:6px 0 0;max-width:60ch">Order like you order food on your phone: choose, add to the basket, send. The bigger the order, the better the price.</p></div></div>
+    <div class="tierx">
+      <div class="tierc"><h3>Starter</h3><p class="big">From 1 bag</p><p class="soft" style="margin:0">Mama mboga, kiosks, small hotels and home buyers. Share the lorry and pay only for your bags.</p><button class="btn light" type="button" data-btype="kiosk">Order as a starter</button></div>
+      <div class="tierc"><h3>Trader</h3><p class="big">10 bags and up</p><p class="soft" style="margin:0">Market stalls, groceries and restaurants. A better price for every bag.</p><button class="btn sun" type="button" data-btype="shop">Order as a trader</button></div>
+      <div class="tierc school"><h3>Supermarkets, schools, institutions and big traders</h3><p class="big">Delivered to your gate, on your schedule</p><ul class="ticks"><li>Weekly, monthly or termly supply, set once</li><li>Invoice or LPO accepted</li><li>Graded produce, weighed on delivery</li><li>The best price, first at the drop-off</li></ul><div class="bt4"><button class="btn" type="button" data-btype="super">Supermarket</button><button class="btn" type="button" data-btype="school">School</button><button class="btn" type="button" data-btype="inst">Institution</button><button class="btn" type="button" data-btype="trader">Big trader</button></div></div>
+      <div class="tierc"><h3>Wholesale</h3><p class="big">50 bags to a full lorry</p><p class="soft" style="margin:0">Hotels, caterers, exporters and anyone buying in bulk. Join a lorry or book a whole one.</p><button class="btn light" type="button" data-btype="hotel">Order wholesale</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta haul" id="haul">
+  <div class="wrap" style="display:block">
+    <div class="head" style="margin:0"><div><p class="kicker" style="color:var(--sun)">For lorry owners and drivers</p><h2>Own a lorry? Deliver with us</h2><p style="margin:10px 0 0;max-width:56ch;font-size:18px">Carry loads from farms to markets, stages, schools and supermarkets. Register once. We check your papers, then call you when a load fits your route.</p></div><button class="btn sun" type="button" id="truckBtn">Register your lorry</button></div>
+    <div class="vsteps"><div><b>Register</b><span>Tell us your lorry, its capacity and the routes you run.</span></div><div><b>Papers checked</b><span>We see the logbook, driving licence, insurance and inspection in person.</span></div><div><b>Get loads</b><span>We match you to lorries filling on your route and pay per trip.</span></div><div><b>Build your rating</b><span>On-time drivers with clean deliveries get loads first.</span></div></div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <div>
+      <h2>Are you a farmer with a harvest?</h2>
+      <p style="margin:10px 0 0;max-width:52ch;font-size:18px">Tell us the crop, the quantity and when it is ready. We find buyers and fill a lorry from your farm.</p>
+    </div>
+    <button class="btn sun" type="button" id="farmerBtn">Sell your harvest</button>
+  </div>
+</section>
+
+<section class="band" id="desk" hidden>
+  <div class="wrap">
+    <div class="head"><div><p class="kicker">Team only</p><h2>Orders and transporters</h2><p class="soft" style="margin:6px 0 0">Only you and your editors see this part.</p></div><button class="btn" type="button" id="deskTruck">Add a transporter</button></div>
+    <div class="desk2">
+      <div class="span2"><h3>Waiting for approval</h3><div class="orders" id="deskWait"></div></div>
+      <div class="span2"><h3>Appointments</h3><div class="orders" id="deskVisits"></div></div>
+      <div><h3>Basket orders</h3><div class="orders" id="deskOrders"></div></div>
+      <div><h3>Transporters</h3><div class="orders" id="deskTrucks"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h3 id="fName" style="font-size:22px">Shamba Yetu Lands</h3>
+      <p id="fTag">Land for sale and lease across Kenya.</p>
+    </div>
+    <div class="fl">
+      <h3>Explore</h3>
+      <a href="#listings" data-quick="sale">Land for sale</a>
+      <a href="#listings" data-quick="lease">Land for lease</a>
+      <a href="#locations">All 47 counties</a>
+      <a href="#guide">Buying guide</a>
+    </div>
+    <div>
+      <h3>Reach us</h3>
+      <p id="fPhone">Phone: not set yet</p>
+      <p id="fEmail"></p>
+      <p id="fOffice"></p>
+      <p><button class="btn ghost" id="siteBtn" type="button" style="min-height:40px;padding:6px 14px;margin-top:8px;display:none;color:#fff">Edit business details</button></p>
+    </div>
+    <div>
+      <h3>Data and photos</h3>
+      <p>Counties, constituencies and wards follow IEBC 2012 boundaries. Data: <a href="https://github.com/DavidAmunga/kenya-locations">kenya-locations</a>, CC BY 4.0, from IEBC and KNBS.</p>
+      <p><button class="linkbtn" type="button" id="creditsBtn">Photo credits</button></p>
+    </div>
+  </div>
+  <div class="wrap base"><span>Do an official land search before paying any money.</span><span id="fCopy"></span></div>
+</footer>
+
+<dialog id="dView">
+  <div class="dh"><h2 id="vTitle">Listing</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="vgrid" id="vBody"></div>
+</dialog>
+
+<dialog id="dPost" class="narrow">
+  <form id="pForm" novalidate>
+    <div class="dh"><h2 id="pHead">Post land</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <fieldset>
+        <legend>The deal</legend>
+        <div class="grid2">
+          <label class="f">Listing type<select id="pKind"><option value="sale">For sale</option><option value="lease">For lease</option></select></label>
+          <label class="f">Headline<input id="pTitle" required maxlength="90" placeholder="e.g. 1/8 acre plot near Isinya town"></label>
+          <label class="f">Price (KES)<input id="pPrice" type="number" min="0" step="1000" required placeholder="1500000"></label>
+          <label class="f">Price is<select id="pBasis"></select></label>
+          <label class="f">Status<select id="pStatus"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option><option value="leased">Leased out</option></select></label>
+          <label class="f">Negotiable<select id="pNeg"><option value="yes">Yes</option><option value="no">No, fixed price</option></select></label>
+        </div>
+        <div class="checks"><label><input type="checkbox" id="pFeatured"> Show in Featured land</label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Where it is</legend>
+        <div class="grid2">
+          <label class="f">County<select id="pCounty" required><option value="">Choose county</option></select></label>
+          <label class="f">Constituency<select id="pCon" required disabled><option value="">Choose constituency</option></select></label>
+          <label class="f">Ward<select id="pWard" required disabled><option value="">Choose ward</option></select></label>
+          <label class="f">Locality<input id="pLocality" list="locList" placeholder="Type or pick"></label>
+          <label class="f">Area, estate or village<input id="pArea" list="areaList" placeholder="Type or pick"></label>
+          <label class="f">Nearest landmark<input id="pLandmark" maxlength="120" placeholder="e.g. 2 km from Kiserian shopping centre"></label>
+        </div>
+        <datalist id="locList"></datalist><datalist id="areaList"></datalist>
+      </fieldset>
+      <fieldset>
+        <legend>The land</legend>
+        <div class="grid2">
+          <label class="f">Size<input id="pSize" type="number" min="0" step="any" required placeholder="0.125"></label>
+          <label class="f">Unit<select id="pUnit"><option value="acres">Acres</option><option value="hectares">Hectares</option><option value="plots">Plots of 50 × 100 ft</option><option value="sqft">Square feet</option></select></label>
+          <label class="f">Title status<select id="pDeed"></select></label>
+          <label class="f">Tenure<select id="pTenure"><option>Freehold</option><option>Leasehold</option></select></label>
+          <label class="f">Land use<select id="pUse"></select></label>
+          <label class="f">Distance to tarmac (km)<input id="pTarmac" type="number" min="0" step="0.1" placeholder="1.5"></label>
+        </div>
+        <div class="checks" id="pFeat"></div>
+        <label class="f">Description<textarea id="pDesc" maxlength="2000" placeholder="Soil, terrain, neighbours, what it suits, how to view it…"></textarea></label>
+      </fieldset>
+      <fieldset id="photoSet">
+        <legend>Photos</legend>
+        <input id="pPhotos" type="file" accept="image/*" multiple>
+        <div class="thumbs" id="pThumbs"></div>
+        <p class="soft" id="photoNote" style="margin:0;font-size:14px">Up to 8 photos. Large photos are resized before upload. The first photo is the cover.</p>
+        <div class="checks"><label><input type="checkbox" id="pRep"> Photos are representative, not of this plot</label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Contact for this plot</legend>
+        <div class="grid2">
+          <label class="f">Name<input id="pName" required maxlength="60"></label>
+          <label class="f">Phone / WhatsApp<input id="pPhone" type="tel" required placeholder="0712 345 678"></label>
+        </div>
+        <div class="checks"><label><input type="checkbox" id="pSample"> Sample listing (shows a Sample badge, hides the WhatsApp button)</label></div>
+      </fieldset>
+    </div>
+    <div class="df"><span class="msg" id="pMsg"></span><button class="btn light" type="button" data-close>Cancel</button><button class="btn" type="submit" id="pSave">Publish listing</button></div>
+  </form>
+</dialog>
+
+<dialog id="dSite" class="narrow">
+  <form id="sForm">
+    <div class="dh"><h2>Business details</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <div class="f"><span>Logo</span><div class="logorow"><span class="lp" id="sLogoPrev"></span><input id="sLogo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="Upload logo"><button class="btn light" type="button" id="sLogoRm">Use the default logo</button></div><small class="soft">A square logo works best. PNG with a clear or white background.</small></div>
+      <label class="f">Business name<input id="sName" maxlength="50"></label>
+      <label class="f">One line about you<input id="sTag" maxlength="120"></label>
+      <label class="f">Phone / WhatsApp<input id="sPhone" type="tel"></label>
+      <label class="f">Email<input id="sEmail" type="email"></label>
+      <label class="f">Office location<input id="sOffice" maxlength="120"></label>
+      <fieldset><legend>M-Pesa payments</legend>
+        <p class="soft" style="margin:0 0 8px;font-size:13px">One till receives both site viewing fees and posting subscriptions.</p>
+        <div class="grid2">
+          <label class="f">Pay to (name M-Pesa shows)<input id="sTillName" maxlength="60" placeholder="Delight Care Plus"></label>
+          <label class="f">M-Pesa Till or Paybill number<input id="sTill" maxlength="40" placeholder="e.g. Till 123456"></label>
+          <label class="f" style="grid-column:1/-1">Online payment link (optional)<input id="sPayLink" maxlength="300" placeholder="https://…/pay/?amount={amount}&amp;ref={ref}"><small class="soft" style="font-weight:500">With a link, people get a Pay now button that opens it. {amount} and {ref} are filled in for them.</small></label>
+          <label class="f">Site viewing fee (KES)<input id="sVfee" type="number" min="0" step="50" placeholder="1000"></label>
+          <label class="f">Verification visit fee (KES, empty = free)<input id="sKfee" type="number" min="0" step="50" placeholder="Free"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Paid posting</legend>
+        <div class="grid2">
+          <label class="f">Free posts per seller<input id="sFree" type="number" min="0" step="1" placeholder="3"></label>
+          <label class="f">Starter plan, KES a month<input id="sP1" type="number" min="0" step="50" placeholder="500"></label>
+          <label class="f">Starter plan, posts a month<input id="sN1" type="number" min="1" step="1" placeholder="5"></label>
+          <label class="f">Business plan, KES a month<input id="sP2" type="number" min="0" step="50" placeholder="1500"></label>
+          <label class="f">Business plan, posts a month<input id="sN2" type="number" min="1" step="1" placeholder="20"></label>
+          <label class="f">Unlimited plan, KES a month<input id="sP3" type="number" min="0" step="50" placeholder="3000"></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="df"><span class="msg" id="sMsg"></span><button class="btn light" type="button" data-close>Cancel</button><button class="btn" type="submit">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="dCredits" class="narrow">
+  <div class="dh"><h2>Photo credits</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db"><p class="soft" style="margin:0">Photos from Wikimedia Commons, used under their licences. Photos marked representative show the kind of land in the area, not the plot itself.</p><ul class="credits" id="creditList"></ul></div>
+</dialog>
+
+<dialog id="dPool">
+  <div class="dh"><h2 id="poTitle">Lorry</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="vgrid" id="poBody"></div>
+</dialog>
+
+<dialog id="dFarm">
+  <div class="dh"><h2 id="faTitle">Produce</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="vgrid" id="faBody"></div>
+</dialog>
+
+<dialog id="dChoose" class="narrow">
+  <div class="dh"><h2>What would you like to post?</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db choose">
+    <button type="button" data-new="land"><svg aria-hidden="true"><use href="#i-home"/></svg><b>Land for sale or lease</b><span>A plot, farm or ranch, posted as awaiting verification</span></button>
+    <button type="button" data-new="produce"><svg aria-hidden="true"><use href="#i-sprout"/></svg><b>Farm produce</b><span>A harvest for sale, with quantity and ready date</span></button>
+    <button type="button" data-new="lorry"><svg aria-hidden="true"><use href="#i-truck"/></svg><b>A shared lorry</b><span>Buyers reserve bags and collect at drop-off points</span></button>
+    <button type="button" data-new="import"><svg aria-hidden="true"><use href="#i-wa"/></svg><b>Import a WhatsApp submission</b><span>Paste a seller's or farmer's message. It is saved as waiting for approval</span></button>
+    <button type="button" data-new="waiting"><svg aria-hidden="true"><use href="#i-shield"/></svg><b>Waiting for approval <em id="waitN"></em></b><span>Posts your team has not approved yet</span></button>
+  </div>
+</dialog>
+
+<dialog id="dProd" class="narrow">
+  <form id="qForm" novalidate>
+    <div class="dh"><h2 id="qHead">Post farm produce</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <fieldset>
+        <legend>The produce</legend>
+        <div class="grid2">
+          <label class="f">Crop<select id="qCrop"></select></label>
+          <label class="f">Variety<input id="qVariety" maxlength="40" placeholder="e.g. Shangi, Hass, Anna F1"></label>
+          <label class="f">Sold by<select id="qUnit"></select></label>
+          <label class="f">Price per unit at the farm (KES)<input id="qPrice" type="number" min="0" step="10" placeholder="2600"></label>
+          <label class="f">Delivered price per unit (KES, optional)<input id="qDPrice" type="number" min="0" step="10" placeholder="Shown to buyers if set"></label>
+          <label class="f">Quantity available<input id="qQty" type="number" min="0" step="1" placeholder="400"></label>
+          <label class="f">Smallest order<input id="qMin" type="number" min="1" step="1" value="1"></label>
+          <label class="f">Ready from<input id="qReady" type="date"></label>
+          <label class="f">Grade<select id="qGrade"><option>Grade 1</option><option>Grade 2</option><option>Mixed grades</option><option>Export grade</option></select></label>
+          <label class="f">Status<select id="qStatus"><option value="available">Available</option><option value="soldout">Sold out</option></select></label>
+          <label class="f">Visibility<select id="qReview"><option value="approved">Approved, live now</option><option value="pending">Waiting for approval (hidden)</option></select></label>
+        </div>
+        <label class="f">Description<textarea id="qDesc" maxlength="1500" placeholder="How it was grown, storage, packing, how to view…"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Farm location</legend>
+        <div class="grid2">
+          <label class="f">County<select id="qCounty"><option value="">Choose county</option></select></label>
+          <label class="f">Constituency<select id="qCon" disabled><option value="">Choose constituency</option></select></label>
+          <label class="f">Ward<select id="qWard" disabled><option value="">Choose ward</option></select></label>
+          <label class="f">Village or area<input id="qArea" maxlength="60"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Photos</legend>
+        <input id="qPhotos" type="file" accept="image/*" multiple>
+        <div class="thumbs" id="qThumbs"></div>
+        <div class="checks"><label><input type="checkbox" id="qRep"> Photos are representative, not of this harvest</label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Farmer contact</legend>
+        <div class="grid2">
+          <label class="f">Name<input id="qName" maxlength="60"></label>
+          <label class="f">Phone / WhatsApp<input id="qPhone" type="tel" placeholder="0712 345 678"></label>
+        </div>
+        <div class="checks"><label><input type="checkbox" id="qSample"> Sample (shows a Sample badge, hides the WhatsApp button)</label></div>
+      </fieldset>
+    </div>
+    <div class="df"><span class="msg" id="qMsg"></span><button class="btn light" type="button" data-close>Cancel</button><button class="btn" type="submit" id="qSave">Publish produce</button></div>
+  </form>
+</dialog>
+
+<dialog id="dLorry" class="narrow">
+  <form id="tForm" novalidate>
+    <div class="dh"><h2 id="tHead">Start a shared lorry</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <fieldset>
+        <legend>What it carries</legend>
+        <div class="grid2">
+          <label class="f">Crop<select id="tCrop"></select></label>
+          <label class="f">Variety<input id="tVariety" maxlength="40"></label>
+          <label class="f">From this farm listing<select id="tProd"><option value="">None</option></select></label>
+          <label class="f">Sold by<select id="tUnit"></select></label>
+          <label class="f">Lorry holds (units)<input id="tCap" type="number" min="1" step="1" placeholder="200"></label>
+          <label class="f">Already reserved (confirmed)<input id="tRes" type="number" min="0" step="1" value="0"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Price per unit, delivered</legend>
+        <div class="grid2">
+          <label class="f">Starter price (KES)<input id="tP1" type="number" min="0" step="10" placeholder="3200"></label>
+          <label class="f">Trader price (KES)<input id="tP2" type="number" min="0" step="10" placeholder="3000"></label>
+          <label class="f">Wholesale price (KES)<input id="tP3" type="number" min="0" step="10" placeholder="2800"></label>
+          <label class="f">Trader from (units)<input id="tT2" type="number" min="2" step="1" value="10"></label>
+          <label class="f">Wholesale from (units)<input id="tT3" type="number" min="3" step="1" value="50"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Route and date</legend>
+        <div class="grid2">
+          <label class="f">Loads in county<select id="tCounty"><option value="">Choose county</option></select></label>
+          <label class="f">Constituency<select id="tCon" disabled><option value="">Choose constituency</option></select></label>
+          <label class="f">Ward<select id="tWard" disabled><option value="">Choose ward</option></select></label>
+          <label class="f">Village or area<input id="tArea" maxlength="60"></label>
+          <label class="f">Leaves on<input id="tLeaves" type="date"></label>
+          <label class="f">Transporter<select id="tTruck"><option value="">Not assigned yet</option></select></label>
+          <label class="f">Status<select id="tStatus"><option value="open">Open, filling</option><option value="full">Full</option><option value="road">On the road</option><option value="delivered">Delivered</option></select></label>
+        </div>
+        <label class="f">Drop-off points, one per line: place | where | pick-up time<textarea id="tDrops" placeholder="Wakulima Market | Nairobi CBD | Sat 6am to 10am&#10;Githurai 45 | Thika Road stage | Sat 9am to 12pm"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Coordinator</legend>
+        <div class="grid2">
+          <label class="f">Name<input id="tName" maxlength="60"></label>
+          <label class="f">Phone / WhatsApp<input id="tPhone" type="tel" placeholder="0712 345 678"></label>
+        </div>
+        <input id="tPhotos" type="file" accept="image/*">
+        <div class="thumbs" id="tThumbs"></div>
+        <p class="soft" style="margin:0;font-size:14px">A photo is optional. Without one, the lorry shows the photo of the farm listing.</p>
+        <div class="checks"><label><input type="checkbox" id="tSample"> Sample (shows a Sample badge, turns off joining)</label></div>
+      </fieldset>
+    </div>
+    <div class="df"><span class="msg" id="tMsg"></span><button class="btn light" type="button" data-close>Cancel</button><button class="btn" type="submit" id="tSave">Publish lorry</button></div>
+  </form>
+</dialog>
+
+<dialog id="dSell" class="narrow">
+  <form id="eForm" novalidate>
+    <div class="dh"><h2>Post your land</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <div class="notice"><b>How it works:</b> fill this in and press Submit. It comes to our team on WhatsApp and waits for approval. Before it goes live we visit the land, do an official search, check the documents and confirm who you are. Show us the documents in person. Do not send copies of your ID or title by WhatsApp.</div>
+      <fieldset><legend>The land</legend>
+      <div class="grid2">
+        <label class="f">Sell or lease<select id="eKind"><option value="sale">Sell</option><option value="lease">Lease out</option></select></label>
+        <label class="f">Headline<input id="eTitle" maxlength="90" placeholder="e.g. 1/8 acre plot near Isinya town"></label>
+        <label class="f">Price (KES)<input id="ePrice" type="number" min="0" step="1000"></label>
+        <label class="f">Price is<select id="eBasis"></select></label>
+        <label class="f">Size<input id="eSize" type="number" min="0" step="any" placeholder="0.125"></label>
+        <label class="f">Unit<select id="eUnit"><option value="acres">Acres</option><option value="hectares">Hectares</option><option value="plots">Plots of 50 × 100 ft</option><option value="sqft">Square feet</option></select></label>
+        <label class="f">Title status<select id="eDeed"></select></label>
+        <label class="f">Tenure<select id="eTenure"><option>Freehold</option><option>Leasehold</option></select></label>
+        <label class="f">Land use<select id="eUse"></select></label>
+        <label class="f">Distance to tarmac (km)<input id="eTarmac" type="number" min="0" step="0.1"></label>
+      </div>
+      <label class="f">Describe the land<textarea id="eDesc" maxlength="1500" placeholder="Soil, water, fencing, electricity, neighbours, how to get there…"></textarea></label>
+      </fieldset>
+      <fieldset><legend>Where it is</legend>
+      <div class="grid2">
+        <label class="f">County<select id="eCounty"><option value="">Choose county</option></select></label>
+        <label class="f">Constituency<select id="eCon" disabled><option value="">Choose constituency</option></select></label>
+        <label class="f">Ward<select id="eWard" disabled><option value="">Choose ward</option></select></label>
+        <label class="f">Village, estate or landmark<input id="eArea" maxlength="80"></label>
+      </div></fieldset>
+      <fieldset><legend>You</legend>
+      <div class="grid2">
+        <label class="f">You are<select id="eRole"><option>The registered owner</option><option>A co-owner</option><option>An agent with written authority</option><option>Family member (succession in progress)</option></select></label>
+        <label class="f">Your full name<input id="eName" maxlength="60"></label>
+        <label class="f">Your phone<input id="ePhone" type="tel" placeholder="0712 345 678"></label>
+      </div></fieldset>
+      <div class="checks"><label><input type="checkbox" id="eAgree"> I agree to a site visit, an official search and an identity check before the plot goes live</label></div>
+      <p class="soft" style="margin:0;font-size:14px">Photos: send them in the same WhatsApp chat right after this message. Bring to the visit: national ID or passport, KRA PIN, the original title deed or lease, and the survey map if you have it.</p>
+    </div>
+    <div class="df"><span class="msg" id="eMsg"></span><button class="btn light" type="button" data-close>Cancel</button><a class="btn wa" id="eSend" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Submit for approval</a></div>
+  </form>
+</dialog>
+
+<dialog id="dHarvest" class="narrow">
+  <form id="hForm" novalidate>
+    <div class="dh"><h2>Post your harvest</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <div class="notice"><b>How it works:</b> fill this in and press Submit. It comes to our team on WhatsApp and waits for approval. We confirm the quantity and quality with you, then it goes live and buyers can order.</div>
+      <div class="grid2">
+        <label class="f">Crop<select id="hCrop"></select></label>
+        <label class="f">Variety<input id="hVariety" maxlength="40" placeholder="e.g. Shangi, Hass, Anna F1"></label>
+        <label class="f">Sold by<select id="hUnit"></select></label>
+        <label class="f">Your price per unit at the farm (KES)<input id="hPrice" type="number" min="0" step="10"></label>
+        <label class="f">Quantity available<input id="hQty" type="number" min="0" step="1"></label>
+        <label class="f">Ready from<input id="hReady" type="date"></label>
+        <label class="f">County<select id="hCounty"><option value="">Choose county</option></select></label>
+        <label class="f">Constituency<select id="hCon" disabled><option value="">Choose constituency</option></select></label>
+        <label class="f">Ward<select id="hWard" disabled><option value="">Choose ward</option></select></label>
+        <label class="f">Village or area<input id="hArea" maxlength="60"></label>
+        <label class="f">Your name<input id="hName" maxlength="60"></label>
+        <label class="f">Your phone<input id="hPhone" type="tel" placeholder="0712 345 678"></label>
+      </div>
+      <label class="f">About the harvest (optional)<textarea id="hDesc" maxlength="1000" placeholder="How it was grown, storage, packing…"></textarea></label>
+      <p class="soft" style="margin:0;font-size:14px">Photos: send them in the same WhatsApp chat right after this message.</p>
+    </div>
+    <div class="df"><span class="msg" id="hMsg"></span><button class="btn light" type="button" data-close>Cancel</button><a class="btn wa" id="hSend" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Submit for approval</a></div>
+  </form>
+</dialog>
+
+<dialog id="dSub" class="narrow">
+  <form id="uForm" novalidate>
+    <div class="dh"><h2>Keep posting with a plan</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <p style="margin:0" id="uLead"></p>
+      <div class="plans" id="uPlans"></div>
+      <div class="paybox" id="uPay"></div>
+      <label class="f">M-Pesa confirmation code<input id="uCode" maxlength="12" autocomplete="off" placeholder="e.g. SLK4ABC123" style="text-transform:uppercase;letter-spacing:.06em"></label>
+      <p class="soft" style="margin:0;font-size:13px">Our team matches the code to the payment before your post goes live. Your plan runs for 30 days from today.</p>
+    </div>
+    <div class="df"><span class="msg" id="uMsg"></span><button class="btn light" type="button" data-close>Not now</button><button class="btn" type="submit">Continue and submit</button></div>
+  </form>
+</dialog>
+
+<dialog id="dBook" class="narrow">
+  <form id="bForm" novalidate>
+    <div class="dh"><h2 id="bHead">Book a site visit</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <p class="soft" style="margin:0" id="bFor"></p>
+      <div class="grid2">
+        <label class="f">Day<input id="bDate" type="date"></label>
+        <label class="f">Time<select id="bTime"><option>9:00 am</option><option>11:00 am</option><option>2:00 pm</option><option>4:00 pm</option></select></label>
+        <label class="f">Meet at<select id="bMeet"><option>At the plot</option><option>Our office, we drive together</option><option>The nearest stage or town</option></select></label>
+        <label class="f">How many people<select id="bPeople"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></label>
+        <label class="f">Your name<input id="bName" maxlength="60"></label>
+        <label class="f">Your phone<input id="bPhone" type="tel" placeholder="0712 345 678"></label>
+      </div>
+      <div class="paybox" id="bPay"></div>
+      <label class="f">M-Pesa confirmation code<input id="bCode" maxlength="12" autocomplete="off" placeholder="e.g. SLK4ABC123" style="text-transform:uppercase;letter-spacing:.06em"></label>
+      <p class="soft" style="margin:0;font-size:13px" id="bNote"></p>
+    </div>
+    <div class="df"><span class="msg" id="bMsg"></span><button class="btn light" type="button" data-close>Cancel</button><button class="btn" type="button" id="bSave" hidden>Save appointment</button><a class="btn wa" id="bSend" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book on WhatsApp</a></div>
+  </form>
+</dialog>
+
+<dialog id="dImport" class="narrow">
+  <form id="iForm" novalidate>
+    <div class="dh"><h2>Import a WhatsApp submission</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <p class="soft" style="margin:0">In WhatsApp, long-press the seller's or farmer's message, copy it, and paste it here. The form fills in by itself and the post is saved as waiting for approval.</p>
+      <label class="f">The WhatsApp message<textarea id="iText" style="min-height:180px" placeholder="Paste the whole message, including the line that starts with SYL1."></textarea></label>
+    </div>
+    <div class="df"><span class="msg" id="iMsg"></span><button class="btn light" type="button" data-close>Cancel</button><button class="btn" type="submit">Fill in the form</button></div>
+  </form>
+</dialog>
+
+<dialog id="dVerify" class="narrow">
+  <form id="vForm">
+    <div class="dh"><h2>Verification checklist</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <p class="soft" style="margin:0" id="vfFor"></p>
+      <div class="vchk" id="vfRows"></div>
+      <label class="f">Checked by (staff name)<input id="vfBy" maxlength="60"></label>
+      <div class="notice">Record only that a check was done and when. Keep ID numbers, KRA PINs and document copies in your office files, not on this page: everyone who can open the page can read what is saved here.</div>
+    </div>
+    <div class="df"><span class="msg" id="vfMsg"></span><button class="btn light" type="button" data-close>Cancel</button><button class="btn" type="submit">Save checklist</button></div>
+  </form>
+</dialog>
+
+
+<dialog id="dCart" class="narrow">
+  <form id="kForm" novalidate>
+    <div class="dh"><h2>Your basket</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <div id="kItems" class="kitems"></div>
+      <div class="kblock"><b class="lbl">Who is ordering?</b><div class="pills wrapp" id="kTypes"></div></div>
+      <div class="grid2" id="kOrgRow">
+        <label class="f" id="kOrgL">School or business name<input id="kOrg" maxlength="80"></label>
+        <label class="f">LPO or order number (optional)<input id="kLpo" maxlength="40"></label>
+      </div>
+      <div class="kblock"><b class="lbl">How do you get it?</b>
+        <div class="drops">
+          <label><input type="radio" name="kMode" value="gate" checked><span><b>Deliver to my gate</b><small>School, shop, hotel or home. Fee confirmed before dispatch.</small></span></label>
+          <label><input type="radio" name="kMode" value="stage"><span><b>Collect at a stage or drop-off</b><small>Cheapest. Pick up when the lorry arrives.</small></span></label>
+        </div>
+      </div>
+      <div class="grid2">
+        <label class="f">County<select id="kCounty"><option value="">Choose county</option></select></label>
+        <label class="f" id="kAddrL">Delivery address or directions<input id="kAddr" maxlength="120" placeholder="e.g. Kitengela Boys, main gate off Namanga Rd"></label>
+        <label class="f" id="kStageL" hidden>Stage or drop-off point<input id="kStage" maxlength="80" list="kStages" placeholder="Type your stage, market or town"><datalist id="kStages"></datalist></label>
+        <label class="f">Delivery date<input id="kDate" type="date"></label>
+        <label class="f">How often<select id="kFreq"><option>Just this once</option><option>Every week</option><option>Every 2 weeks</option><option>Every month</option><option>Every school term</option></select></label>
+        <label class="f">Payment<select id="kPay"><option>M-Pesa on delivery</option><option>M-Pesa before dispatch</option><option>Invoice or LPO</option><option>Cash on delivery</option></select></label>
+        <label class="f">Your name<input id="kName" maxlength="60"></label>
+        <label class="f">Your phone<input id="kPhone" type="tel" placeholder="0712 345 678"></label>
+      </div>
+      <label class="f">Anything else? (optional)<textarea id="kNote" maxlength="400" placeholder="e.g. deliver before 10am, call the bursar on arrival"></textarea></label>
+      <div class="total" id="kTotal"></div>
+    </div>
+    <div class="df"><span class="msg" id="kMsg"></span><button class="btn light" type="button" id="kClear">Empty basket</button><button class="btn" type="button" id="kSave" hidden>Save as order</button><a class="btn wa" id="kSend" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send order on WhatsApp</a></div>
+  </form>
+</dialog>
+
+<dialog id="dTruck" class="narrow">
+  <form id="rForm" novalidate>
+    <div class="dh"><h2 id="rHead">Register your lorry</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <div class="notice">We check your logbook (or lease), driving licence, insurance and inspection sticker in person before your first load. Do not send copies of these by WhatsApp.</div>
+      <div class="grid2">
+        <label class="f">Your name or company<input id="rName" maxlength="60"></label>
+        <label class="f">Phone<input id="rPhone" type="tel" placeholder="0712 345 678"></label>
+        <label class="f">Type of vehicle<select id="rType"><option>Pickup (1 to 2 tonnes)</option><option>Canter (3 to 5 tonnes)</option><option>Medium lorry (7 to 10 tonnes)</option><option>Lorry (10 to 20 tonnes)</option><option>Trailer (28 tonnes and up)</option><option>Refrigerated truck</option></select></label>
+        <label class="f">Load it carries (tonnes)<input id="rCap" type="number" min="0" step="0.5" placeholder="5"></label>
+        <label class="f">Based in (county)<select id="rCounty"><option value="">Choose county</option></select></label>
+        <label class="f">Town or stage you work from<input id="rTown" maxlength="60"></label>
+        <label class="f">Number plate (optional)<input id="rPlate" maxlength="12" placeholder="KDA 123A"></label>
+        <label class="f">Days available<input id="rDays" maxlength="60" placeholder="e.g. Mon to Sat"></label>
+      </div>
+      <label class="f">Routes you run<input id="rRoutes" maxlength="160" placeholder="e.g. Nyandarua to Nairobi, Nakuru, Kajiado"></label>
+      <div class="checks"><label><input type="checkbox" id="rIns"> The vehicle is insured, including goods in transit</label><label><input type="checkbox" id="rAgree"> I agree to a papers check before my first load</label></div>
+      <fieldset id="rTeam" hidden>
+        <legend>Team checks</legend>
+        <div class="vchk" id="rChecks"></div>
+        <label class="f">Status<select id="rStatus"><option value="pending">Waiting for checks</option><option value="approved">Approved for loads</option><option value="paused">Paused</option></select></label>
+      </fieldset>
+    </div>
+    <div class="df"><span class="msg" id="rMsg"></span><button class="btn light" type="button" data-close>Cancel</button><button class="btn" type="submit" id="rSave" hidden>Save transporter</button><a class="btn wa" id="rSend" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send to us on WhatsApp</a></div>
+  </form>
+</dialog>
+
+<button type="button" class="cartbar" id="cartBar" hidden><span class="cb1"><svg aria-hidden="true"><use href="#i-basket"/></svg><b id="cbN">0</b></span><span>View basket</span><b id="cbT">KES 0</b></button>
+
+<div class="bbar" role="navigation" aria-label="Sections">
+  <a href="#top" data-tab="land"><svg aria-hidden="true"><use href="#i-home"/></svg>Land</a>
+  <a href="#farmproduce" data-tab="produce"><svg aria-hidden="true"><use href="#i-basket"/></svg>Order</a>
+  <a href="#lorries" data-tab="lorries"><svg aria-hidden="true"><use href="#i-truck"/></svg>Lorries</a>
+  <a href="#listings" id="bSaved"><svg aria-hidden="true"><use href="#i-heart"/></svg>Saved</a>
+  <button type="button" class="postb" id="bPost"><svg aria-hidden="true"><use href="#i-plus"/></svg>Post</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=id=>'/_blob/'+encodeURIComponent(id);
+const HERO='5746c7416f21ec880ce047c22eb4caa4';
+$('.hero').style.setProperty('--heroimg',`url("${B(HERO)}")`);
+
+const PHOTOS={
+  kitengela:{id:'e51f5fd2f538601a6a3072bd1d6ca97e',by:'Rotsee',lic:'CC BY-SA 4.0',src:'https://commons.wikimedia.org/wiki/File:Kitengela_plains,_view_towards_Nairobi.jpg',what:'Kitengela plains'},
+  kajiado:{id:'28e2340d74d73040cfadc574c617f28e',by:'flightlog',lic:'CC BY 2.0',src:'https://commons.wikimedia.org/wiki/File:Kajiado_2017_01.jpg',what:'Kajiado plains below Kilimanjaro'},
+  kiambu:{id:'3835220f3bcead6c6fef320b580be3bf',by:'Cmwaura',lic:'CC BY-SA 4.0',src:'https://commons.wikimedia.org/wiki/File:Tea_Plantation_in_Kiambu_County_in_Kenya.jpg',what:'Tea in Kiambu County'},
+  tea:{id:'556351a2cb4770377f108e0ce22c2e1f',by:'SeanTwice',lic:'CC0',src:'https://commons.wikimedia.org/wiki/File:Tea_Farm_in_Kenya.jpg',what:'Tea farm'},
+  maimahiu:{id:'b1be7c35e85b0e2f3db7455de32e4857',by:'Roma Neus',lic:'CC BY 3.0',src:'https://commons.wikimedia.org/wiki/File:Kenya_2013._The_road_Naivasha-Nairobi_near_Mai_Mahiu_-_panoramio.jpg',what:'Naivasha–Nairobi road near Mai Mahiu'},
+  maize:{id:'86941620a4a904ab4b95b71bf525e42a',by:'Cut angles',lic:'CC BY-SA 4.0',src:'https://commons.wikimedia.org/wiki/File:Maize_and_beans_farm.jpg',what:'Maize and beans farm'},
+  machakos:{id:'627bbeddd0b563a75439541ef312051c',by:'Consolata Ndunda',lic:'CC BY-SA 4.0',src:'https://commons.wikimedia.org/wiki/File:Plain_view.jpg',what:'Plains in Machakos'},
+  mara:{id:'57ce442ddd3e2baedbde56c3828a6cdd',by:'Daniel Case',lic:'CC BY-SA 4.0',src:'https://commons.wikimedia.org/wiki/File:Savanna_landscape_with_trees,_Northern_Mara,_Kenya.jpg',what:'Savanna, northern Mara'},
+  tigoni:{id:HERO,by:'Cmwaura',lic:'CC BY-SA 4.0',src:'https://commons.wikimedia.org/wiki/File:Tea_Plantation_in_Tigoni,_Kenya.jpg',what:'Tea farms, Tigoni (top of page)'}
+};
+const AREAS=[
+  {n:'Kitengela',c:'Kajiado',s:'Plots off Namanga Road',p:'kitengela',q:'Kitengela'},
+  {n:'Limuru and Tigoni',c:'Kiambu',s:'Tea country, cool and green',p:'kiambu',q:'Limuru'},
+  {n:'Naivasha',c:'Nakuru',s:'Lake, flower farms, Mai Mahiu',p:'maimahiu',q:'Naivasha'},
+  {n:'Athi River and Mavoko',c:'Machakos',s:'Fast-growing satellite town',p:'machakos',q:'Mavoko'},
+  {n:'Kimana and Amboseli',c:'Kajiado',s:'Ranch land under Kilimanjaro',p:'kajiado',q:'Kimana'},
+  {n:'Narok and the Mara',c:'Narok',s:'Grazing and conservancy land',p:'mara',q:'Narok'}
+];
+const POP=['Kitengela','Juja','Ruiru','Syokimau','Nanyuki','Naivasha','Kitale','Malindi'];
+const DEEDS=['Ready title deed','Title deed, transfer in process','Mother title, subdivision ongoing','Allotment letter','Share certificate','Lease agreement'];
+const USES=['Agricultural','Residential','Commercial','Mixed use','Ranch / grazing','Industrial','Beach / tourism','Institutional'];
+const FEATS=['Water on site','Electricity nearby','Borehole','River frontage','Tarmac frontage','Murram road access','Fenced','Beacons in place','Gated community','Red soil','Black cotton soil','Flat terrain','Sloping / view','Near school','Near town'];
+const BASIS={sale:['total','per acre','per plot'],lease:['per acre per year','per acre per season','per month','per year','total for lease term']};
+const UNIT={acres:['acre','acres'],hectares:['hectare','hectares'],plots:['plot (50×100)','plots (50×100)'],sqft:['sq ft','sq ft']};
+const STATUS={available:'Available',reserved:'Reserved',sold:'Sold',leased:'Leased out'};
+
+function safeGet(k){try{return localStorage.getItem(k)}catch{return null}}
+function safeSet(k,v){try{localStorage.setItem(k,v)}catch{}}
+let LOC=null,rows=[],db=null,assets=null,canWrite=null,site={},region='Nairobi',dirCounty='';
+const st={kind:'all',county:'',con:'',ward:'',text:'',deed:'',use:'',max:'',sort:'new',saved:false,ver:''};
+let saved=new Set();try{saved=new Set(JSON.parse(safeGet('savedPlots')||'[]'))}catch{}
+
+const fill=(sel,arr,first)=>{sel.innerHTML=(first?`<option value="">${esc(first)}</option>`:'')+arr.map(v=>`<option>${esc(v)}</option>`).join('')};
+fill($('#fDeed'),DEEDS,'Any title status');fill($('#fUse'),USES,'Any land use');
+fill($('#pDeed'),DEEDS);fill($('#pUse'),USES);
+$('#pFeat').innerHTML=FEATS.map((f,i)=>`<label><input type="checkbox" id="pf${i}" value="${esc(f)}"> ${esc(f)}</label>`).join('');
+const setBasis=()=>fill($('#pBasis'),BASIS[$('#pKind').value]);setBasis();
+$('#pKind').onchange=setBasis;
+$('#pop').insertAdjacentHTML('beforeend',POP.map(p=>`<button type="button" data-q="${esc(p)}">${esc(p)}</button>`).join(''));
+$('#areas').innerHTML=AREAS.map(a=>`<button class="area" type="button" data-q="${esc(a.q)}" style="background-image:url('${B(PHOTOS[a.p].id)}')"><div><b>${esc(a.n)}</b><span>${esc(a.c)} County · ${esc(a.s)}</span></div></button>`).join('');
+$('#creditList').innerHTML=Object.values(PHOTOS).map(p=>`<li>${esc(p.what)}: ${esc(p.by)}, ${esc(p.lic)}. <a href="${esc(p.src)}">Source</a></li>`).join('');
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)};
+const kes=n=>'KES '+Math.round(+n||0).toLocaleString('en-KE');
+const county=n=>LOC?.c.find(c=>c[0]===n);
+const acres=r=>(+r.size||0)*({hectares:2.471,plots:.1148,sqft:1/43560}[r.unit]||1);
+
+function cascade(cSel,kSel,wSel,firstK,firstW){
+  const onC=()=>{const c=county(cSel.value);fill(kSel,c?c[6].map(k=>k[0]):[],firstK);kSel.disabled=!c;fill(wSel,[],firstW);wSel.disabled=true};
+  const onK=()=>{const c=county(cSel.value);const k=c?.[6].find(k=>k[0]===kSel.value);fill(wSel,k?k[1]:[],firstW);wSel.disabled=!k};
+  cSel.addEventListener('change',onC);kSel.addEventListener('change',onK);return{onC,onK};
+}
+const sCas=cascade($('#sCounty'),$('#sCon'),$('#sWard'),'Any constituency','Any ward');
+const pCas=cascade($('#pCounty'),$('#pCon'),$('#pWard'),'Choose constituency','Choose ward');
+const setAreas=()=>{const c=county($('#pCounty').value);const l=c?.[7].find(l=>l[0].toLowerCase()===$('#pLocality').value.trim().toLowerCase());const list=l?l[1]:(c?c[7].flatMap(l=>l[1]):[]);$('#areaList').innerHTML=list.slice(0,400).map(a=>`<option value="${esc(a)}">`).join('')};
+$('#pCounty').addEventListener('change',()=>{const c=county($('#pCounty').value);$('#locList').innerHTML=(c?c[7]:[]).map(l=>`<option value="${esc(l[0])}">`).join('');setAreas()});
+$('#pLocality').addEventListener('input',setAreas);
+
+const setKind=k=>{st.kind=k;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{setKind(b.dataset.k);render()});
+$('#searchForm').onsubmit=e=>{e.preventDefault();Object.assign(st,{county:$('#sCounty').value,con:$('#sCon').value,ward:$('#sWard').value,text:$('#sText').value.trim(),saved:false});render();$('#listings').scrollIntoView()};
+[['fDeed','deed'],['fUse','use'],['fMax','max'],['fSort','sort'],['fVer','ver']].forEach(([id,k])=>$('#'+id).onchange=()=>{st[k]=$('#'+id).value;render()});
+const resetSearch=()=>{Object.assign(st,{county:'',con:'',ward:'',text:'',deed:'',use:'',max:'',saved:false,ver:''});setKind('all');$('#searchForm').reset();sCas.onC();['fDeed','fUse','fMax','fVer'].forEach(i=>$('#'+i).value='')};
+function searchText(q){resetSearch();st.text=q;$('#sText').value=q;render();$('#listings').scrollIntoView()}
+function goWard(c,k,w){
+  resetSearch();st.county=c;st.con=k;st.ward=w;
+  $('#sCounty').value=c;sCas.onC();$('#sCon').value=k;sCas.onK();$('#sWard').value=w;
+  render();$('#listings').scrollIntoView();
+}
+
+const noPhoto=r=>`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="${r.kind==='lease'?'#e9d8a6':'#cfe3d3'}"/><path d="M0 110 C70 90 150 98 300 76 V200 H0Z" fill="${r.kind==='lease'?'#c9a95a':'#6fa47f'}"/><path d="M0 150 C90 126 190 134 300 114 V200 H0Z" fill="${r.kind==='lease'?'#a8833a':'#3f7a55'}"/><path d="M50 176 L160 152 L220 176 L100 198Z" fill="none" stroke="#f2b705" stroke-width="3" stroke-dasharray="8 6"/><text x="150" y="58" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="18" fill="#0f3a2a">${esc(r.ward||'')}</text><text x="150" y="80" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" fill="#0f3a2a">Photos coming soon</text></svg>`;
+const size=r=>{const u=UNIT[r.unit]||UNIT.acres;const n=+r.size;return `${n.toLocaleString('en-KE',{maximumFractionDigits:3})} ${n===1?u[0]:u[1]}`};
+const where=r=>[r.area,r.locality,r.ward&&r.ward+' ward',r.constituency,r.county&&r.county+' County'].filter(Boolean).join(', ');
+const short=r=>[r.area||r.locality,r.ward,r.county].filter(Boolean).join(', ');
+const pin='<svg aria-hidden="true"><use href="#i-pin"/></svg>';
+
+function cardHTML(r){
+  const tags=[`<span class="tag ${r.kind==='lease'?'lease':''}">${r.kind==='lease'?'For lease':'For sale'}</span>`];
+  if(isVerified(r))tags.push(vBadge);else if(r.review==='pending')tags.push('<span class="tag pend">Awaiting verification</span>');
+  if(r.sample)tags.push('<span class="tag sample">Sample listing</span>');
+  if(r.status&&r.status!=='available')tags.push(`<span class="tag st">${esc(STATUS[r.status]||'')}</span>`);
+  const n=r.photos?.length||0;
+  return `<article class="card"><button class="heart" type="button" data-save="${esc(r.id)}" aria-pressed="${saved.has(r.id)}" aria-label="Save this plot"><svg><use href="#i-heart"/></svg></button>
+    <button class="open" type="button" data-id="${esc(r.id)}">
+    <div class="ph">${n?`<img src="${esc(B(r.photos[0]))}" alt="" loading="lazy">`:noPhoto(r)}<div class="tags">${tags.join('')}</div>
+      <div class="onph">${n>1?`<span>${n} photos</span>`:''}${r.rep&&n?'<span class="rep">Representative photo</span>':''}</div></div>
+    <div class="cb"><div class="price">${esc(kes(r.price))} <small>${esc(r.basis||'')}</small></div><h3>${esc(r.title)}</h3><div class="loc">${pin}<span>${esc(short(r))}</span></div>
+    <div class="facts"><span>${esc(size(r))}</span><span class="deed">${esc(r.deed)}</span>${r.use?`<span>${esc(r.use)}</span>`:''}</div></div></button></article>`;
+}
+
+function filtered(){
+  const t=st.text.toLowerCase();
+  const out=rows.filter(r=>(!st.ver||isVerified(r))&&(!st.saved||saved.has(r.id))&&(st.kind==='all'||r.kind===st.kind)&&(!st.county||r.county===st.county)&&(!st.con||r.constituency===st.con)&&(!st.ward||r.ward===st.ward)&&(!st.deed||r.deed===st.deed)&&(!st.use||r.use===st.use)&&(!st.max||+r.price<=+st.max)&&(!t||[r.title,r.area,r.locality,r.landmark,r.ward,r.constituency,r.county,r.ref,r.desc].join(' ').toLowerCase().includes(t)));
+  const s={new:(a,b)=>(b.created||0)-(a.created||0),lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price,big:(a,b)=>acres(b)-acres(a)}[st.sort];
+  out.sort((a,b)=>((a.status==='available'?0:1)-(b.status==='available'?0:1))||s(a,b));
+  return out;
+}
+
+function render(){
+  const list=filtered();
+  const chips=[['saved',st.saved&&'Saved plots'],['kind',st.kind!=='all'&&(st.kind==='sale'?'For sale':'For lease')],['county',st.county&&st.county+' County'],['con',st.con],['ward',st.ward&&st.ward+' ward'],['text',st.text&&'“'+st.text+'”'],['deed',st.deed],['use',st.use],['max',st.max&&'Up to '+kes(st.max)],['ver',st.ver&&'Verified only']].filter(c=>c[1]);
+  $('#chips').innerHTML=chips.map(c=>`<span class="chip">${esc(c[1])}<button type="button" data-clear="${c[0]}" aria-label="Remove filter">×</button></span>`).join('')+(chips.length>1?'<button class="btn light" type="button" data-clearall style="min-height:36px;padding:4px 12px;font-size:14px">Clear all</button>':'');
+  $('#lTitle').textContent=st.saved?'Your saved plots':st.ward?`Land in ${st.ward} ward`:st.con?`Land in ${st.con}`:st.county?`Land in ${st.county} County`:st.text?`Land matching “${st.text}”`:'Land on the market';
+  $('#lKick').textContent=st.kind==='sale'?'For sale':st.kind==='lease'?'For lease':'All listings';
+  $('#lCount').textContent=rows.length?`${list.length} of ${rows.length} plots`:$('#lCount').textContent;
+  $('#nLive').textContent=rows.filter(r=>r.status==='available').length;
+  $('#savedN').textContent=[...saved].filter(id=>rows.some(r=>r.id===id)).length;
+  $('#cards').innerHTML=list.map(cardHTML).join('');
+  const feat=rows.filter(r=>r.featured&&r.status==='available').sort((a,b)=>(b.created||0)-(a.created||0));
+  const fl=feat.length?feat:rows.filter(r=>r.status==='available').slice(0,8);
+  $('#rail').innerHTML=fl.map(cardHTML).join('');
+  $('#featured').hidden=!fl.length;
+  const eb=$('#emptyBox');
+  if(list.length)eb.innerHTML='';
+  else{
+    const none=!rows.length;
+    eb.innerHTML=`<div class="empty"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M8 80 L60 60 L112 80 L60 98Z" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 5"/><rect x="56" y="18" width="5" height="46" fill="#5a3a22"/><rect x="30" y="12" width="58" height="30" rx="3" fill="var(--sun)"/><text x="59" y="32" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="11" fill="#0f3a2a">${none?'COMING':'NOT YET'}</text></svg>
+      <div><h3 style="font-size:24px">${none?'No land posted yet':st.saved?'No saved plots yet':'Nothing here yet'}</h3><p class="soft" style="margin:8px 0 14px">${none?'Plots appear here as soon as the team posts them.':st.saved?'Tap the heart on any plot to keep it here.':'No listing matches these filters. Try the whole constituency or county, or clear the filters.'}</p>
+      ${none?`<button class="btn" type="button" data-post>Post the first plot</button>`:`<button class="btn light" type="button" data-clearall>Clear filters</button>`}</div></div>`;
+  }
+  if(LOC){renderCounties();renderPanel()}
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-clear],[data-clearall],[data-post],[data-id],[data-close],[data-ward],[data-save],[data-q],[data-quick],[data-loc]');if(!t)return;
+  if(t.dataset.save){const id=t.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);safeSet('savedPlots',JSON.stringify([...saved]));toast(saved.has(id)?'Saved. Find it under the heart at the top.':'Removed from saved');render();if($('#dView').open)openView(id);return}
+  if(t.dataset.clear){const k=t.dataset.clear;
+    if(k==='kind')setKind('all');else if(k==='saved')st.saved=false;else st[k]='';
+    if(k==='county'){st.con='';st.ward='';$('#sCounty').value='';sCas.onC()}
+    if(k==='con'){st.ward='';$('#sCon').value='';sCas.onK()}
+    if(k==='ward')$('#sWard').value='';if(k==='text')$('#sText').value='';
+    if(k==='deed')$('#fDeed').value='';if(k==='use')$('#fUse').value='';if(k==='max')$('#fMax').value='';if(k==='ver')$('#fVer').value='';render()}
+  else if(t.hasAttribute('data-clearall')){resetSearch();render()}
+  else if(t.hasAttribute('data-post'))openPost();
+  else if(t.dataset.id)openView(t.dataset.id);
+  else if(t.hasAttribute('data-close'))t.closest('dialog').close();
+  else if(t.dataset.ward){const[c,k,w]=JSON.parse(t.dataset.ward);goWard(c,k,w)}
+  else if(t.dataset.q)searchText(t.dataset.q);
+  else if(t.dataset.quick){resetSearch();setKind(t.dataset.quick);render()}
+  else if(t.dataset.loc){const[c,q]=JSON.parse(t.dataset.loc);resetSearch();st.county=c;st.text=q;$('#sCounty').value=c;sCas.onC();$('#sText').value=q;render();$('#listings').scrollIntoView()}
+});
+$('#savedLink').addEventListener('click',()=>{resetSearch();st.saved=true;render()});
+const railStep=d=>{const r=$('#rail');const c=r.querySelector('.card');r.scrollBy({left:d*((c?.offsetWidth||300)+20),behavior:'smooth'})};
+$('#rPrev').onclick=()=>railStep(-1);$('#rNext').onclick=()=>railStep(1);
+$('#rail').onkeydown=e=>{if(e.key==='ArrowLeft')railStep(-1);if(e.key==='ArrowRight')railStep(1)};
+
+function renderRegions(){
+  const regs=[...new Set(LOC.c.map(c=>c[3]))].sort();
+  $('#regions').innerHTML=regs.map(r=>{const n=LOC.c.filter(c=>c[3]===r).length;return `<button type="button" data-region="${esc(r)}" aria-pressed="${r===region}">${esc(r)} · ${n}</button>`}).join('');
+}
+$('#regions').addEventListener('click',e=>{const b=e.target.closest('[data-region]');if(!b)return;region=b.dataset.region;renderRegions();renderCounties()});
+function renderCounties(){
+  $('#ccards').innerHTML=LOC.c.filter(c=>c[3]===region).sort((a,b)=>a[0].localeCompare(b[0])).map(c=>{
+    const wn=c[6].reduce((s,k)=>s+k[1].length,0);const n=rows.filter(r=>r.county===c[0]&&r.status==='available').length;
+    return `<button class="cc" type="button" data-county="${esc(c[0])}" aria-current="${c[0]===dirCounty}"><b>${esc(c[0])}</b><span>${c[6].length} constituencies · ${wn} wards</span>${n?`<em>${n} plot${n>1?'s':''} listed</em>`:`<span>HQ ${esc(c[2])}</span>`}</button>`}).join('');
+}
+$('#ccards').addEventListener('click',e=>{const b=e.target.closest('[data-county]');if(!b)return;dirCounty=b.dataset.county;renderCounties();renderPanel();$('#cPanel').scrollIntoView({block:'start'})});
+const wardCount=(c,w)=>rows.filter(r=>r.county===c&&r.ward===w&&r.status==='available').length;
+function renderPanel(){
+  const c=county(dirCounty);const p=$('#cPanel');if(!c){p.hidden=true;return}
+  p.hidden=false;
+  const open=[...p.querySelectorAll('details[open]')].map(d=>d.dataset.k);
+  const wn=c[6].reduce((s,k)=>s+k[1].length,0);
+  const live=rows.filter(r=>r.county===c[0]&&r.status==='available').length;
+  p.innerHTML=`<div class="cphead"><div><p class="kicker">${esc(c[3])} region · County ${esc(c[1])}</p><h2>${esc(c[0])} County</h2></div><button class="btn dark" type="button" data-loc="${esc(JSON.stringify([c[0],'']))}">See all land in ${esc(c[0])}</button></div>
+    <div class="cfacts"><div><b>${esc(c[2])}</b>Headquarters</div><div><b>${c[6].length}</b>Constituencies</div><div><b>${wn}</b>Wards</div><div><b>${Math.round(c[4]).toLocaleString('en-KE')}</b>People, 2019 census</div><div><b>${Math.round(c[5]).toLocaleString('en-KE')} km²</b>Area</div><div><b style="color:var(--red)">${live}</b>Plots listed</div></div>
+    <div class="cons">${c[6].map(k=>`<details class="con" data-k="${esc(k[0])}" ${open.includes(k[0])?'open':''}><summary>${esc(k[0])}<span class="n">${k[1].length} wards</span></summary><div class="wards">${k[1].map(w=>{const n=wardCount(c[0],w);return `<button type="button" data-ward="${esc(JSON.stringify([c[0],k[0],w]))}">${esc(w)}${n?`<b>${n}</b>`:''}</button>`}).join('')}</div></details>`).join('')}</div>
+    ${c[7].length?`<details class="con" data-k="__loc" ${open.includes('__loc')?'open':''} style="margin-top:8px"><summary>Localities and areas in ${esc(c[0])}<span class="n">${c[7].length} localities</span></summary><div style="padding-bottom:12px;font-size:15px;columns:2 300px;column-gap:28px">${c[7].map(l=>`<p style="margin:0 0 8px;break-inside:avoid"><b>${esc(l[0])}</b>${l[1].length?`<span class="soft">: ${esc(l[1].join(', '))}</span>`:''}</p>`).join('')}</div></details>`:''}`;
+}
+$('#dFind').addEventListener('input',()=>{
+  const q=$('#dFind').value.trim().toLowerCase();const out=[];
+  if(q.length>1&&LOC)for(const c of LOC.c){
+    if(c[0].toLowerCase().includes(q))out.push(['c',c]);
+    for(const k of c[6]){if(k[0].toLowerCase().includes(q))out.push(['k',c,k[0]]);for(const w of k[1])if(w.toLowerCase().includes(q))out.push(['w',c,k[0],w])}
+    for(const l of c[7]){if(l[0].toLowerCase().includes(q))out.push(['l',c,l[0]]);for(const a of l[1])if(a.toLowerCase().includes(q))out.push(['a',c,l[0],a])}
+    if(out.length>40)break;
+  }
+  $('#dHits').innerHTML=out.slice(0,10).map(h=>{
+    if(h[0]==='c')return `<button type="button" data-cty="${esc(h[1][0])}">${esc(h[1][0])} County <small>· ${esc(h[1][3])}</small></button>`;
+    if(h[0]==='k')return `<button type="button" data-cty="${esc(h[1][0])}">${esc(h[2])} constituency <small>· ${esc(h[1][0])} County</small></button>`;
+    if(h[0]==='w')return `<button type="button" data-ward="${esc(JSON.stringify([h[1][0],h[2],h[3]]))}">${esc(h[3])} ward <small>· ${esc(h[2])}, ${esc(h[1][0])}</small></button>`;
+    return `<button type="button" data-loc="${esc(JSON.stringify([h[1][0],h[3]||h[2]]))}">${esc(h[3]||h[2])} <small>· ${h[3]?esc(h[2])+', ':''}${esc(h[1][0])} County</small></button>`}).join('')||(q.length>1?'<p class="soft" style="margin:0">No match. Check the spelling, or pick the county below.</p>':'');
+});
+$('#dHits').addEventListener('click',e=>{const b=e.target.closest('[data-cty]');if(!b)return;const c=county(b.dataset.cty);region=c[3];dirCounty=c[0];renderRegions();renderCounties();renderPanel();$('#cPanel').scrollIntoView({block:'start'})});
+
+function openView(id){
+  const r=rows.find(x=>x.id===id);if(!r)return;
+  $('#vTitle').textContent=r.title;
+  const ph=r.photos||[];const cr=r.credits||[];
+  const digits=String(r.phone||'').replace(/\D/g,'');const intl=digits.startsWith('0')?'254'+digits.slice(1):digits;
+  const sp=+r.price||0;const isTotal=r.kind==='sale'&&r.basis==='total';
+  const credit=i=>{const c=cr[i];return c?`Photo: ${esc(c.by)}, ${esc(c.lic)}. <a href="${esc(String(c.src||'').startsWith('https://')?c.src:'#')}">Source</a>`:''};
+  $('#vBody').innerHTML=`<div>
+      <div class="gal" id="gal" tabindex="0" aria-label="Photos">${ph.length?ph.map(p=>`<img src="${esc(B(p))}" alt="Photo of the land">`).join(''):`<div>${noPhoto(r)}</div>`}</div>
+      ${ph.length>1?`<div class="galnav"><button class="btn light" type="button" id="gp">Previous</button><span class="soft" id="gi">1 of ${ph.length}</span><button class="btn light" type="button" id="gn">Next</button></div>`:''}
+      ${r.rep&&ph.length?`<p class="pcredit"><b>Representative photo</b>, not of this plot. <span id="gc">${credit(0)}</span></p>`:cr.some(Boolean)?`<p class="pcredit" id="gc">${credit(0)}</p>`:''}
+      ${r.desc?`<h3 style="margin:18px 0 6px">About this land</h3><p style="margin:0;white-space:pre-line">${esc(r.desc)}</p>`:''}
+      ${r.feats?.length?`<div class="facts" style="border:0;padding-top:12px">${r.feats.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+    </div>
+    <div class="vside">
+      ${r.sample?'<div class="notice"><b>Sample listing.</b> This shows how a plot looks on the site. It is not land on offer.</div>':''}
+      ${vPanel(r)}
+      <div><div class="price" style="font-size:32px">${esc(kes(r.price))}</div><div class="soft">${esc(r.basis||'')}${r.neg==='yes'?' · negotiable':''}</div></div>
+      <div class="loc" style="font-size:15px">${pin}<span>${esc(where(r))}${r.landmark?'<br>'+esc(r.landmark):''}</span></div>
+      <div class="kv"><div><b>${esc(r.kind==='lease'?'For lease':'For sale')}</b>Listing</div><div><b>${esc(size(r))}</b>Size</div><div><b>${esc(r.deed)}</b>Title status</div><div><b>${esc(r.tenure||'')}</b>Tenure</div><div><b>${esc(r.use||'')}</b>Land use</div>${r.tarmac!=null&&r.tarmac!==''?`<div><b>${esc(r.tarmac)} km</b>To tarmac</div>`:`<div><b>${esc(STATUS[r.status]||'')}</b>Status</div>`}<div><b>${esc(r.ref||'')}</b>Reference</div><div><b>${esc(new Date(r.created||Date.now()).toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'}))}</b>Posted</div></div>
+      ${isTotal&&sp?`<div class="duty"><b>Stamp duty estimate</b><br>${esc(kes(sp*.04))} at 4% (municipality) or ${esc(kes(sp*.02))} at 2% (rural). KRA charges on the assessed value, which can differ.</div>`:''}
+      ${r.status!=='sold'&&r.status!=='leased'?`<button class="btn" type="button" data-book="${esc(r.id)}"><svg aria-hidden="true"><use href="#i-pin"/></svg>Book a site visit${fee('vfee',1000)?' · '+esc(kes(fee('vfee',1000))):''}</button>`:''}
+      <div class="contact"><div><b>${esc(r.name)}</b><br>${esc(r.phone)}</div>
+        <div class="row">${!r.sample&&intl.length>=11?`<a class="btn wa" href="https://wa.me/${esc(intl)}?text=${encodeURIComponent('Hello, I am interested in '+r.title+' ('+(r.ref||'')+'). Is it still available?')}"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>`:''}
+        <button class="btn sun" type="button" id="vCopy"><svg aria-hidden="true"><use href="#i-link"/></svg>Copy link</button>
+        <button class="btn light" type="button" data-save="${esc(r.id)}" aria-pressed="${saved.has(r.id)}">${saved.has(r.id)?'Saved':'Save'}</button></div></div>
+      <p class="soft" style="margin:0;font-size:14px">Do an official search before paying anything.</p>
+      ${canWrite!==false&&db?`<div class="admin"><button class="btn light" type="button" id="aVer">Verification checklist</button><button class="btn light" type="button" id="aEdit">Edit</button>${Object.keys(STATUS).filter(s=>s!==r.status).map(s=>`<button class="btn light" type="button" data-st="${s}">Mark ${esc(STATUS[s].toLowerCase())}</button>`).join('')}<button class="btn" type="button" id="aDel">Delete</button></div>`:''}
+    </div>`;
+  const g=$('#gal');const step=d=>g.scrollTo({left:g.scrollLeft+d*g.clientWidth,behavior:'smooth'});
+  if($('#gp')){$('#gp').onclick=()=>step(-1);$('#gn').onclick=()=>step(1)}
+  g.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+  g.onscroll=()=>{const i=Math.round(g.scrollLeft/g.clientWidth);if($('#gi'))$('#gi').textContent=`${i+1} of ${ph.length}`;if($('#gc'))$('#gc').innerHTML=credit(i)};
+  $('#vCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#l-'+r.id);toast('Link copied')}catch{toast('Copy the address bar to share this plot')}};
+  if($('#aEdit'))$('#aEdit').onclick=()=>{$('#dView').close();openPost(r)};
+  if($('#aVer'))$('#aVer').onclick=()=>openVerify(r);
+  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{try{await db.doc('listings/'+r.id).update({status:b.dataset.st});toast('Status updated');$('#dView').close()}catch(e){writeFail(e)}});
+  if($('#aDel'))$('#aDel').onclick=async function(){if(this.dataset.sure){try{await db.doc('listings/'+r.id).delete();toast('Listing deleted');$('#dView').close()}catch(e){writeFail(e)}}else{this.dataset.sure=1;this.textContent='Tap again to delete'}};
+  if(location.hash!=='#l-'+id)history.replaceState(null,'','#l-'+id);
+  if(!$('#dView').open)$('#dView').showModal();
+}
+$('#dView').addEventListener('close',()=>{if(location.hash.startsWith('#l-'))history.replaceState(null,'','#listings')});
+const writeFail=e=>{if(e?.code==='invalid_argument'){canWrite=false;applyRole()}toast(e?.code==='invalid_argument'?'Only the team can change listings.':e?.code==='quota_exceeded'?'Storage is full. Delete old listings first.':'Could not save. Try again.')};
+
+let editing=null,photos=[];
+const drawThumbs=()=>{$('#pThumbs').innerHTML=photos.map((p,i)=>`<div><img src="${esc(p.url)}" alt=""><button type="button" data-rm="${i}" aria-label="Remove photo">×</button></div>`).join('')};
+$('#pThumbs').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){photos.splice(+b.dataset.rm,1);drawThumbs()}};
+function openPost(r){
+  if(!db){toast('Posting opens once the listings store connects. Sign in to Claude and reload.');return}
+  if(canWrite===false){toast('Only the team can post land here.');return}
+  editing=r||null;$('#pForm').reset();setBasis();$('#pMsg').textContent='';
+  $('#pHead').textContent=r?'Edit listing':'Post land';$('#pSave').textContent=r?'Save changes':'Publish listing';
+  photos=(r?.photos||[]).map((id,i)=>({id,url:B(id),credit:r.credits?.[i]||null}));drawThumbs();
+  $('#pPhotos').hidden=!assets;
+  if(r){
+    $('#pKind').value=r.kind;setBasis();
+    const v={pTitle:r.title,pPrice:r.price,pBasis:r.basis,pStatus:r.status,pNeg:r.neg,pSize:r.size,pUnit:r.unit,pDeed:r.deed,pTenure:r.tenure,pUse:r.use,pTarmac:r.tarmac??'',pDesc:r.desc,pName:r.name,pPhone:r.phone,pLocality:r.locality,pArea:r.area,pLandmark:r.landmark};
+    for(const k in v)if(v[k]!=null)$('#'+k).value=v[k];
+    $('#pCounty').value=r.county;$('#pCounty').dispatchEvent(new Event('change'));$('#pCon').value=r.constituency;pCas.onK();$('#pWard').value=r.ward;
+    FEATS.forEach((f,i)=>$('#pf'+i).checked=(r.feats||[]).includes(f));
+    $('#pFeatured').checked=!!r.featured;$('#pRep').checked=!!r.rep;$('#pSample').checked=!!r.sample;
+  }else{pCas.onC();let last={};try{last=JSON.parse(safeGet('lastContact')||'{}')}catch{}if(last.name){$('#pName').value=last.name;$('#pPhone').value=last.phone}}
+  $('#dPost').showModal();
+}
+$('#postBtn').onclick=()=>postMenu();
+async function shrink(file){
+  const img=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return await new Promise(res=>c.toBlob(res,'image/jpeg',.82));
+}
+$('#pPhotos').onchange=async e=>{
+  const files=[...e.target.files].slice(0,8-photos.length);e.target.value='';
+  for(const f of files){
+    $('#photoNote').textContent=`Uploading ${f.name}…`;
+    try{let b=f;try{b=await shrink(f)}catch{}const a=await assets.upload(b);photos.push({id:a.id,url:a.url,credit:null});drawThumbs()}
+    catch(err){toast(err?.message||'A photo could not be uploaded.')}
+  }
+  $('#photoNote').textContent='Up to 8 photos. Large photos are resized before upload. The first photo is the cover.';
+};
+$('#pForm').onsubmit=async e=>{
+  e.preventDefault();
+  const need=['pTitle','pPrice','pCounty','pCon','pWard','pSize','pName','pPhone'].find(id=>!$('#'+id).value.trim());
+  if(need){$('#pMsg').textContent='Fill in '+$('#'+need).closest('label').firstChild.textContent.trim().toLowerCase()+'.';$('#'+need).focus();return}
+  const data={kind:$('#pKind').value,title:$('#pTitle').value.trim(),price:+$('#pPrice').value,basis:$('#pBasis').value,status:$('#pStatus').value,neg:$('#pNeg').value,
+    county:$('#pCounty').value,constituency:$('#pCon').value,ward:$('#pWard').value,locality:$('#pLocality').value.trim(),area:$('#pArea').value.trim(),landmark:$('#pLandmark').value.trim(),
+    size:+$('#pSize').value,unit:$('#pUnit').value,deed:$('#pDeed').value,tenure:$('#pTenure').value,use:$('#pUse').value,tarmac:$('#pTarmac').value===''?null:+$('#pTarmac').value,
+    feats:FEATS.filter((f,i)=>$('#pf'+i).checked),desc:$('#pDesc').value.trim(),photos:photos.map(p=>p.id),credits:photos.map(p=>p.credit),
+    rep:$('#pRep').checked,sample:$('#pSample').checked,featured:$('#pFeatured').checked,name:$('#pName').value.trim(),phone:$('#pPhone').value.trim()};
+  if(!data.credits.some(Boolean))data.credits=[];
+  const cc=county(data.county)?.[1]||'000';
+  data.created=editing?.created||Date.now();
+  if(editing){if(editing.review)data.review=editing.review;if(editing.checks)data.checks=editing.checks;if(editing.verifiedBy)data.verifiedBy=editing.verifiedBy}
+  else if(!data.sample){data.review='pending';data.checks={}}
+  data.ref=editing?.ref||`${data.kind==='lease'?'L':'S'}${cc}-${Date.now().toString(36).slice(-5).toUpperCase()}`;
+  $('#pSave').disabled=true;$('#pMsg').textContent='Saving…';
+  try{
+    const ref=editing?db.doc('listings/'+editing.id):db.collection('listings').doc();
+    await ref.set(data);safeSet('lastContact',JSON.stringify({name:data.name,phone:data.phone}));
+    $('#dPost').close();toast(editing?'Listing updated':data.review==='pending'?'Saved as awaiting verification. Complete the checklist to make it live.':'Listing published');
+  }catch(err){$('#pMsg').textContent='';writeFail(err)}
+  finally{$('#pSave').disabled=false}
+};
+
+function showSite(){
+  const n=site.name||'Shamba Yetu Lands';
+  $('#brandName').textContent=n;
+  const lg=site.logo?B(site.logo):'';$('#brandImg').hidden=!lg;$('#brandSvg').style.display=lg?'none':'';if(lg)$('#brandImg').src=lg;
+  let fav=document.querySelector('link[rel=icon]');if(lg){if(!fav){fav=document.createElement('link');fav.rel='icon';document.head.append(fav)}fav.href=lg}$('#fName').textContent=n;$('#fCopy').textContent='© '+new Date().getFullYear()+' '+n;
+  $('#fTag').textContent=site.tag||'Land for sale and lease across Kenya.';
+  $('#fPhone').textContent='Phone / WhatsApp: '+(site.phone||'not set yet');
+  $('#fEmail').textContent=site.email?'Email: '+site.email:'';$('#fOffice').textContent=site.office?'Office: '+site.office:'';
+}
+showSite();
+const SKEYS=['name','tag','phone','email','office','tillName','till','payLink','vfee','kfee','free','p1','n1','p2','n2','p3'];let sLogo='';const drawLogo=()=>{$('#sLogoPrev').innerHTML=sLogo?`<img src="${esc(B(sLogo))}" alt="Your logo">`:$('#brandSvg').outerHTML.replace('id="brandSvg"','').replace(/style="[^"]*"/,'');$('#sLogoRm').hidden=!sLogo};
+$('#siteBtn').onclick=()=>{for(const k of SKEYS)$('#s'+k[0].toUpperCase()+k.slice(1)).value=site[k]??'';sLogo=site.logo||'';drawLogo();$('#sLogo').hidden=!assets;$('#sMsg').textContent='';$('#dSite').showModal()};
+$('#sLogo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!assets)return;$('#sMsg').textContent='Uploading logo…';
+  try{let b=f;if(!/svg/.test(f.type)&&f.size>600e3){try{const im=await createImageBitmap(f);const k=Math.min(1,512/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/png'))}catch{}}const a=await assets.upload(b);sLogo=a.id;drawLogo();$('#sMsg').textContent='Logo ready. Press Save.'}catch(err){$('#sMsg').textContent=err?.message||'The logo could not be uploaded.'}};
+$('#sLogoRm').onclick=()=>{sLogo='';drawLogo()};
+$('#sForm').onsubmit=async e=>{e.preventDefault();const d={};for(const k of SKEYS)d[k]=$('#s'+k[0].toUpperCase()+k.slice(1)).value.trim();d.logo=sLogo;
+  try{await db.doc('site/info').set(d);$('#dSite').close();toast('Details saved')}catch(err){$('#sMsg').textContent=err?.code==='invalid_argument'?'Only editors can change these.':'Could not save.'}};
+$('#creditsBtn').onclick=()=>$('#dCredits').showModal();
+function applyRole(){
+  $('#postBtn').textContent=db&&canWrite!==false?'Post':'Sell with us';
+  $('#siteBtn').style.display=db&&canWrite!==false?'':'none';
+}
+const fromHash=()=>{const h=location.hash;if(h.startsWith('#l-')&&rows.length&&!$('#dView').open)openView(h.slice(3))};
+addEventListener('hashchange',fromHash);
+
+/* ===== verification ===== */
+const VCHECKS=[['visit','Site visit','We walked the land and found the beacons'],['search','Official search','Registry or Ardhisasa search matches the seller'],['docs','Documents checked','Title, survey map and rates clearance seen in original'],['kyc','Seller identity (KYC)','ID and KRA PIN match the registered owner or authority']];
+const isVerified=r=>r.review==='verified';
+const vBadge='<span class="vbadge"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verified</span>';
+function vPanel(r){
+  if(r.sample&&!r.review)return '';
+  const ch=r.checks||{};const done=VCHECKS.filter(c=>ch[c[0]]).length;
+  const items=VCHECKS.map(c=>ch[c[0]]?`<li class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>${esc(c[1])}</b> · ${esc(fmtDay(ch[c[0]]))}</span></li>`:`<li class="no"><svg aria-hidden="true"><use href="#i-dot"/></svg><span>${esc(c[1])}: not done yet</span></li>`).join('');
+  if(isVerified(r))return `<div class="vpanel"><h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Verified by ${esc(site.name||'our team')}</h3><ul class="vlist">${items}</ul>${r.verifiedBy?`<p class="soft" style="margin:0;font-size:13px">Checked by ${esc(r.verifiedBy)}</p>`:''}</div>`;
+  return `<div class="vpanel pending"><h3>Awaiting verification · ${done} of 4 checks</h3><ul class="vlist">${items}</ul><p class="soft" style="margin:0;font-size:13px">Only your team sees this plot until all four checks are done.</p></div>`;
+}
+let vEditing=null;
+function openVerify(r){
+  vEditing=r;const ch=r.checks||{};
+  $('#vfFor').textContent=r.title+' · '+(r.ref||'');
+  $('#vfRows').innerHTML=VCHECKS.map(c=>`<label class="row"><input type="checkbox" id="vc_${c[0]}" ${ch[c[0]]?'checked':''}><span><b>${esc(c[1])}</b><small>${esc(c[2])}</small></span><input type="date" id="vd_${c[0]}" value="${esc(ch[c[0]]||todayStr())}" aria-label="Date of ${esc(c[1])}"></label>`).join('');
+  $('#vfBy').value=r.verifiedBy||'';$('#vfMsg').textContent='';
+  $('#dVerify').showModal();
+}
+$('#vForm').onsubmit=async e=>{
+  e.preventDefault();const r=vEditing;if(!r)return;
+  const checks={};VCHECKS.forEach(c=>{if($('#vc_'+c[0]).checked)checks[c[0]]=$('#vd_'+c[0]).value||todayStr()});
+  const all=VCHECKS.every(c=>checks[c[0]]);
+  try{await db.doc('listings/'+r.id).update({checks,review:all?'verified':'pending',verifiedBy:$('#vfBy').value.trim()});$('#dVerify').close();toast(all?'Verified. The plot is now live.':'Checklist saved. The plot stays hidden until all four checks are done.');if($('#dView').open)$('#dView').close()}
+  catch(err){$('#vfMsg').textContent=err?.code==='invalid_argument'?'Only the team can verify plots.':'Could not save.'}
+};
+
+/* sellers send land to the company */
+const e164=p=>{const d=String(p||'').replace(/\D/g,'');return d.startsWith('0')?'254'+d.slice(1):d};
+const sCasE=cascade($('#eCounty'),$('#eCon'),$('#eWard'),'Choose constituency','Choose ward');
+fill($('#eDeed'),DEEDS);
+const SUB='SYL1.';
+const b64e=o=>{const u=new TextEncoder().encode(JSON.stringify(o));let t='';u.forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const eBasisFill=()=>fill($('#eBasis'),BASIS[$('#eKind').value]);
+fill($('#eUse'),USES);eBasisFill();$('#eKind').addEventListener('change',eBasisFill);
+function sellData(){const v=id=>$('#'+id).value.trim();
+  return {t:'land',kind:v('eKind'),title:v('eTitle'),price:+v('ePrice')||0,basis:v('eBasis'),size:+v('eSize')||0,unit:v('eUnit'),deed:v('eDeed'),tenure:v('eTenure'),use:v('eUse'),tarmac:v('eTarmac')===''?null:+v('eTarmac'),desc:v('eDesc'),
+    county:v('eCounty'),constituency:v('eCon'),ward:v('eWard'),area:v('eArea'),role:v('eRole'),name:v('eName'),phone:v('ePhone'),post:postInfo()}}
+const UNAME={acres:'acres',hectares:'hectares',plots:'plots (50 × 100 ft)',sqft:'square feet'};
+function sellMsg(){const d=sellData();
+  return `Hello ${site.name||''}, please approve my land post.\n${d.kind==='lease'?'LEASE':'FOR SALE'}: ${d.title}\nPrice: ${d.price?kes(d.price)+' '+d.basis:'to discuss'}\nSize: ${d.size||'?'} ${UNAME[d.unit]||d.unit}\nLocation: ${[d.area,d.ward&&d.ward+' ward',d.constituency,d.county&&d.county+' County'].filter(Boolean).join(', ')}\nTitle: ${d.deed} · ${d.tenure} · ${d.use}${d.tarmac!=null?' · '+d.tarmac+' km to tarmac':''}\n${d.desc?d.desc+'\n':''}I am: ${d.role}\nName: ${d.name}\nPhone: ${d.phone}\nI agree to a site visit, official search and identity check.\n${postLine(d.post)}\n\nCode for the team (do not edit):\n${SUB}${b64e(d)}`}
+const updSell=()=>{const n=e164(site.phone);$('#eSend').href=n.length>=11?`https://wa.me/${n}?text=${encodeURIComponent(sellMsg())}`:'#'};
+$('#eForm').addEventListener('input',updSell);$('#eForm').addEventListener('change',updSell);
+$('#eSend').addEventListener('click',e=>{
+  const need=['eTitle','ePrice','eSize','eCounty','eCon','eWard','eName','ePhone'].find(id=>!$('#'+id).value.trim());
+  if(need){e.preventDefault();$('#eMsg').textContent='Fill in '+$('#'+need).closest('label').firstChild.textContent.trim().toLowerCase()+'.';$('#'+need).focus();return}
+  if(!$('#eAgree').checked){e.preventDefault();$('#eMsg').textContent='Tick the box to agree to the checks.';return}
+  if(e164(site.phone).length<11){e.preventDefault();$('#eMsg').textContent='Our WhatsApp number is not set up yet. Please call or visit our office.';return}
+  if(!postGate(e,$('#eSend'),updSell))return;
+  $('#eMsg').textContent='';
+});
+function openSell(){$('#eForm').reset();eBasisFill();sCasE.onC();updSell();$('#eMsg').textContent='';$('#dSell').showModal()}
+
+/* ===== farm produce and shared lorries ===== */
+const CROPS=['Potatoes','Maize','Beans','Onions','Tomatoes','Cabbages','Carrots','Kale (sukuma wiki)','Avocados','Bananas','Mangoes','Oranges','Pineapples','Watermelons','Green grams','Sorghum','Rice','Other'];
+const PUNITS=['bag (50 kg)','bag (90 kg)','crate','net','kg','tonne','piece','bunch'];
+const PSTAT={open:'Filling',full:'Full',road:'On the road',delivered:'Delivered'};
+fill($('#qCrop'),CROPS);fill($('#tCrop'),CROPS);fill($('#qUnit'),PUNITS);fill($('#tUnit'),PUNITS);
+let produce=[],pools=[],orders=[],canAdmin=false;const pst={crop:'',county:''};
+const pad=n=>String(n).padStart(2,'0');
+function todayStr(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+const parseDay=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+function fmtDay(s){const d=parseDay(s);return d?d.toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short'}):''}
+function daysTo(s){const d=parseDay(s);if(!d)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)}
+const unitWord=(u,n)=>{const b=String(u||'unit').replace(/\s*\(.*\)/,'');return n===1?b:(/s$/.test(b)||b==='kg'?b:b==='piece'?'pieces':b==='bunch'?'bunches':b+'s')};
+const tierOf=(p,q)=>q>=(+p.t3||50)?3:q>=(+p.t2||10)?2:1;
+const tierName=['','Starter','Trader','Wholesale'];
+const priceAt=(p,t)=>+p['price'+t]||+p.price1||0;
+const pPhoto=p=>{if(p.photos?.length)return p.photos[0];const f=produce.find(x=>x.id===p.produceId);return f?.photos?.[0]||''};
+const pCredit=p=>{if(p.photos?.length)return p.credits?.[0];const f=produce.find(x=>x.id===p.produceId);return f?.credits?.[0]};
+const truckArt=`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#cfe3d3"/><path d="M0 130 C90 112 200 118 320 100 V180 H0Z" fill="#6fa47f"/><rect x="0" y="146" width="320" height="34" fill="#b8461f"/><rect x="70" y="70" width="130" height="64" rx="4" fill="#0f3a2a"/><path d="M200 88h36l22 24v22h-58z" fill="#f2b705"/><rect x="212" y="94" width="24" height="16" fill="#cfe3d3"/><circle cx="104" cy="140" r="12" fill="#14201a"/><circle cx="230" cy="140" r="12" fill="#14201a"/><text x="135" y="108" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#f2b705">SHARED LORRY</text></svg>`;
+const drops=p=>(p.drops||[]).filter(d=>d&&d.name);
+
+function poolCard(p){
+  const cap=+p.capacity||0,res=Math.min(+p.reserved||0,cap),pct=cap?Math.round(res/cap*100):0,left=Math.max(cap-res,0);
+  const dd=daysTo(p.leaves);const ph=pPhoto(p);
+  const when=p.status==='open'?(dd==null?'Date to be set':dd<0?'Leaving soon, date to confirm':dd===0?'Leaves today':dd===1?'Leaves tomorrow':`Leaves ${fmtDay(p.leaves)} · ${dd} days`):PSTAT[p.status]||'';
+  const tags=[`<span class="tag">${esc(PSTAT[p.status]||'Filling')}</span>`];if(p.sample)tags.push('<span class="tag sample">Sample lorry</span>');
+  return `<article class="card pool"><button class="open" type="button" data-pool="${esc(p.id)}">
+    <div class="ph">${ph?`<img src="${esc(B(ph))}" alt="" loading="lazy">`:truckArt}<div class="tags">${tags.join('')}</div><div class="onph"><span>${esc(p.ref||'')}</span></div></div>
+    <div class="cb"><div class="leaves">${esc(when)}</div><h3>${esc(p.crop)}${p.variety?', '+esc(p.variety):''} from ${esc(p.fromCounty||'')}</h3>
+    <div class="route">${pin}<span>${esc([p.fromArea,p.fromWard].filter(Boolean).join(', '))}</span><i>→</i><span>${esc(drops(p).map(d=>d.name).join(' · ')||'Drop-offs to be set')}</span></div>
+    <div style="margin-top:6px"><div class="bar ${pct>=100?'full':''}"><span style="width:${pct}%"></span></div><div class="fill"><span>${pct}% full</span><span>${left.toLocaleString('en-KE')} ${esc(unitWord(p.unit,left))} left of ${cap.toLocaleString('en-KE')}</span></div></div>
+    ${p.truck?`<div class="tline"><svg aria-hidden="true"><use href="#i-shield"/></svg>${esc(p.truck)} · checked transporter</div>`:''}
+    <div class="tiers"><div><b>${esc(kes(p.price1))}</b>Starter, 1+</div><div><b>${esc(kes(priceAt(p,2)))}</b>Trader, ${esc(p.t2||10)}+</div><div><b>${esc(kes(priceAt(p,3)))}</b>Wholesale, ${esc(p.t3||50)}+</div></div>
+    <span class="btn go">${p.status==='open'?'Join this lorry':'See details'}</span></div></button></article>`;
+}
+function prodCard(f){
+  const tags=[`<span class="tag">${esc(f.crop)}</span>`];if(f.sample)tags.push('<span class="tag sample">Sample</span>');if(f.status==='soldout')tags.push('<span class="tag st">Sold out</span>');if(f.review==='pending')tags.push('<span class="tag pend">Awaiting approval</span>');
+  const n=f.photos?.length||0;const dd=daysTo(f.ready);
+  return `<article class="card">${addCtl(f)}<button class="open" type="button" data-farm="${esc(f.id)}">
+    <div class="ph">${n?`<img src="${esc(B(f.photos[0]))}" alt="" loading="lazy">`:truckArt}<div class="tags">${tags.join('')}</div><div class="onph">${f.rep&&n?'<span class="rep">Representative photo</span>':''}</div></div>
+    <div class="cb"><div class="price">${esc(kes(uPrice(f)))} <small>per ${esc(unitWord(f.unit,1))}${+f.dprice?' delivered':' at the farm'}</small></div>${+f.min>1?`<div class="dprice">Smallest order ${esc(f.min)} ${esc(unitWord(f.unit,+f.min))}</div>`:''}<h3>${esc(f.crop)}${f.variety?', '+esc(f.variety):''}</h3>
+    <div class="loc">${pin}<span>${esc([f.area,f.ward,f.county].filter(Boolean).join(', '))}</span></div>
+    <div class="facts"><span>${esc((+f.qty||0).toLocaleString('en-KE'))} ${esc(unitWord(f.unit,+f.qty))}</span><span class="deed">${dd!=null&&dd<=0?'Ready now':'Ready '+esc(fmtDay(f.ready))}</span>${f.grade?`<span>${esc(f.grade)}</span>`:''}</div></div></button></article>`;
+}
+function renderProduce(){
+  const crops=[...new Set([...pools.map(p=>p.crop),...produce.map(f=>f.crop)])].filter(Boolean).sort();
+  $('#cropPills').innerHTML=['',...crops].map(c=>`<button type="button" data-crop="${esc(c)}" aria-pressed="${pst.crop===c}">${esc(c||'All crops')}</button>`).join('');
+  const order={open:0,full:1,road:2,delivered:3};
+  const pl=pools.filter(p=>!pst.crop||p.crop===pst.crop).sort((a,b)=>(order[a.status]??9)-(order[b.status]??9)||String(a.leaves).localeCompare(String(b.leaves)));
+  $('#pools').innerHTML=pl.map(poolCard).join('');
+  $('#poolsEmpty').innerHTML=pl.length?'':`<div class="empty"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="10" y="30" width="62" height="40" rx="4" fill="var(--green2)"/><path d="M72 42h22l14 14v14H72z" fill="var(--sun)"/><circle cx="30" cy="74" r="8" fill="var(--ink)"/><circle cx="92" cy="74" r="8" fill="var(--ink)"/></svg><div><h3 style="font-size:22px">No lorry filling${pst.crop?' for '+esc(pst.crop):''} right now</h3><p class="soft" style="margin:8px 0 0">New lorries appear here as soon as the team opens them.</p></div></div>`;
+  const fq=($('#xFind')?.value||'').trim().toLowerCase();const fl=produce.filter(f=>(!pst.crop||f.crop===pst.crop)&&(!pst.county||f.county===pst.county)&&(!fq||[f.crop,f.variety,f.county,f.area,f.ward].join(' ').toLowerCase().includes(fq))).sort((a,b)=>(a.status==='soldout')-(b.status==='soldout')||String(a.ready).localeCompare(String(b.ready)));
+  $('#produceCards').innerHTML=fl.map(prodCard).join('');
+  $('#produceEmpty').innerHTML=fl.length?'':'<p class="soft">No produce posted for this choice yet.</p>';
+  if(typeof drawCart==='function'){drawCart();renderDesk()}
+  const dmap=new Map();
+  for(const p of pools.filter(p=>p.status==='open'||p.status==='full'))for(const d of drops(p)){const k=d.name.toLowerCase();if(!dmap.has(k))dmap.set(k,{...d,arr:[]});dmap.get(k).arr.push(p)}
+  $('#dcards').innerHTML=[...dmap.values()].map(d=>`<div class="dcard"><b>${esc(d.name)}</b><span>${esc(d.where||'')}</span>${d.arr.map(p=>`<em>${esc(p.crop)} · ${esc(fmtDay(p.leaves)||'date to confirm')}${d.time?' · '+esc(d.time):''}</em>`).join('')}</div>`).join('')||'<p class="soft">Drop-off points appear here with the lorries that stop at them.</p>';
+}
+$('#cropPills').addEventListener('click',e=>{const b=e.target.closest('[data-crop]');if(!b)return;pst.crop=b.dataset.crop;renderProduce()});
+$('#xCounty').onchange=()=>{pst.county=$('#xCounty').value;renderProduce()};
+
+/* join a lorry */
+let joinQ=1;
+function openPool(id){
+  const p=pools.find(x=>x.id===id);if(!p)return;
+  const cap=+p.capacity||0,res=Math.min(+p.reserved||0,cap),left=Math.max(cap-res,0),pct=cap?Math.round(res/cap*100):0;
+  const ph=pPhoto(p),cr=pCredit(p),u=p.unit;
+  let last={};try{last=JSON.parse(safeGet('buyer')||'{}')}catch{}
+  joinQ=Math.min(Math.max(1,joinQ),Math.max(left,1));
+  const open=p.status==='open'&&left>0;
+  const mine=orders.filter(o=>o.poolId===p.id);
+  $('#poTitle').textContent=`${p.crop}${p.variety?', '+p.variety:''} lorry`;
+  $('#poBody').innerHTML=`<div>
+      <div class="gal"><div>${ph?`<img src="${esc(B(ph))}" alt="">`:truckArt}</div></div>
+      ${cr?`<p class="pcredit">${p.photos?.length?'':'<b>Representative photo</b>. '}Photo: ${esc(cr.by)}, ${esc(cr.lic)}. <a href="${esc(String(cr.src||'').startsWith('https://')?cr.src:'#')}">Source</a></p>`:''}
+      <div class="kv" style="margin-top:14px"><div><b>${esc([p.fromArea,p.fromWard].filter(Boolean).join(', '))}</b>Loads at, ${esc(p.fromCounty||'')}</div><div><b>${esc(fmtDay(p.leaves)||'To be set')}</b>Leaves on</div><div><b>${cap.toLocaleString('en-KE')} ${esc(unitWord(u,cap))}</b>Lorry holds</div><div><b>${esc(p.ref||'')}</b>Reference</div></div>
+      <div style="margin-top:14px"><div class="bar ${pct>=100?'full':''}"><span style="width:${pct}%"></span></div><div class="fill"><span>${pct}% full</span><span>${left.toLocaleString('en-KE')} ${esc(unitWord(u,left))} left</span></div></div>
+      <h3 style="margin:18px 0 8px">Drop-off points</h3>
+      <div class="dcards">${drops(p).map(d=>`<div class="dcard"><b>${esc(d.name)}</b><span>${esc(d.where||'')}</span>${d.time?`<em>${esc(d.time)}</em>`:''}</div>`).join('')||'<p class="soft">To be set.</p>'}</div>
+      ${canAdmin?`<h3 style="margin:22px 0 8px">Buyers on this lorry</h3><div class="orders">${mine.length?mine.map(o=>`<div class="orow"><span><b>${esc(o.name)}</b> · ${esc(o.phone)}<br>${esc(o.qty)} ${esc(unitWord(u,+o.qty))} · ${esc(tierName[o.tier]||'')} · ${esc(o.drop||'')}</span><select data-ord="${esc(o.id)}" aria-label="Order status">${['pending','confirmed','paid','collected','cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<p class="soft" style="margin:0">No buyers recorded yet. Add buyers who reserve on WhatsApp with the form.</p>'}</div>`:''}
+    </div>
+    <div class="vside">
+      ${p.sample?'<div class="notice"><b>Sample lorry.</b> This shows how a shared lorry works. It is not taking orders.</div>':''}
+      ${!open?`<div class="notice">This lorry is ${esc((PSTAT[p.status]||'full').toLowerCase())}. Ask the coordinator about the next one.</div>`:''}
+      ${open?`<div><p class="kicker" style="margin:0 0 6px">I am buying as</p><div class="seg" id="jSeg">${[1,2,3].map(t=>`<button type="button" data-tier="${t}"><span>${tierName[t]}</span><small>${esc(kes(priceAt(p,t)))} each</small></button>`).join('')}</div></div>
+      <div><p class="kicker" style="margin:0 0 6px">How many ${esc(unitWord(u,2))}?</p><div class="stepper"><button type="button" id="jMinus" aria-label="Fewer">−</button><input id="jQty" type="number" inputmode="numeric" min="1" max="${left}" value="${joinQ}" aria-label="Quantity"><button type="button" id="jPlus" aria-label="More">+</button></div>
+        <div class="quick" style="margin-top:8px">${[1,5,+p.t2||10,+p.t3||50].filter((v,i,a)=>v<=left&&a.indexOf(v)===i).map(v=>`<button type="button" data-q2="${v}">${v}</button>`).join('')}<button type="button" data-q2="${left}">All ${left} left</button></div></div>
+      <div><p class="kicker" style="margin:0 0 6px">Collect at</p><div class="drops">${drops(p).map((d,i)=>`<label><input type="radio" name="jDrop" value="${esc(d.name)}" ${(last.drop===d.name||(!drops(p).some(x=>x.name===last.drop)&&i===0))?'checked':''}><span><b>${esc(d.name)}</b><small>${esc([d.where,d.time].filter(Boolean).join(' · '))}</small></span></label>`).join('')}</div></div>
+      <div class="grid2"><label class="f">Your name<input id="jName" maxlength="60" value="${esc(last.name||'')}"></label><label class="f">Your phone<input id="jPhone" type="tel" value="${esc(last.phone||'')}" placeholder="0712 345 678"></label></div>
+      <div class="total"><span><small id="jTier"></small><span id="jEach"></span></span><b id="jTotal"></b></div>
+      <span class="msg" id="jMsg"></span>
+      ${canAdmin?`<button class="btn" type="button" id="jAdd">Add this buyer to the lorry</button>`:p.sample?'':`<a class="btn wa" id="jSend" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Reserve on WhatsApp</a>`}
+      <p class="soft" style="margin:0;font-size:14px">The coordinator${p.coordName?', '+esc(p.coordName)+',':''} confirms your space and how to pay. ${p.coordPhone?'Their number: '+esc(p.coordPhone)+'.':''} Pay only to the number the coordinator confirms.</p>`:`<div class="contact"><div><b>${esc(p.coordName||'Coordinator')}</b><br>${esc(p.coordPhone||'')}</div></div>`}
+      ${canWrite!==false&&db?`<div class="admin"><button class="btn light" type="button" id="poEdit">Edit lorry</button>${Object.keys(PSTAT).filter(s=>s!==p.status).map(s=>`<button class="btn light" type="button" data-pst="${s}">Mark ${esc(PSTAT[s].toLowerCase())}</button>`).join('')}<button class="btn" type="button" id="poDel">Delete</button></div>`:''}
+    </div>`;
+  if(open){
+    const qEl=$('#jQty');
+    const upd=()=>{let q=Math.round(+qEl.value||0);const t=tierOf(p,q);
+      document.querySelectorAll('#jSeg [data-tier]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tier===t));
+      $('#jTier').textContent=tierName[t]+' price';$('#jEach').textContent=` · ${kes(priceAt(p,t))} per ${unitWord(u,1)}`;$('#jTotal').textContent=kes(q*priceAt(p,t));joinQ=q;
+      const drop=document.querySelector('input[name=jDrop]:checked')?.value||'';
+      const msg=`Hello${p.coordName?' '+p.coordName:''}, I would like to join the ${p.crop} lorry ${p.ref?'('+p.ref+') ':''}leaving ${fmtDay(p.leaves)||'soon'}.\nQuantity: ${q} ${unitWord(u,q)} (${tierName[t]}, ${kes(priceAt(p,t))} each, total ${kes(q*priceAt(p,t))})\nDrop-off: ${drop}\nName: ${$('#jName').value.trim()}\nPhone: ${$('#jPhone').value.trim()}`;
+      const n=e164(p.coordPhone);if($('#jSend'))$('#jSend').href=n.length>=11?`https://wa.me/${n}?text=${encodeURIComponent(msg)}`:'#';};
+    const setQ=v=>{qEl.value=Math.min(Math.max(1,Math.round(v)),left);upd()};
+    $('#jMinus').onclick=()=>setQ(+qEl.value-1);$('#jPlus').onclick=()=>setQ(+qEl.value+1);
+    qEl.oninput=upd;qEl.onchange=()=>setQ(+qEl.value);
+    $('#poBody').querySelectorAll('[data-q2]').forEach(b=>b.onclick=()=>setQ(+b.dataset.q2));
+    $('#poBody').querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>setQ([1,1,+p.t2||10,+p.t3||50][+b.dataset.tier]));
+    $('#poBody').addEventListener('input',upd);$('#poBody').addEventListener('change',upd);
+    const check=()=>{const q=+qEl.value,drop=document.querySelector('input[name=jDrop]:checked')?.value;
+      if(!(q>=1))return 'Choose how many.';if(q>left)return `Only ${left} left on this lorry.`;if(drop==null&&drops(p).length)return 'Choose where to collect.';
+      if(!$('#jName').value.trim())return 'Add your name.';if(String($('#jPhone').value).replace(/\D/g,'').length<9)return 'Add your phone number.';return ''};
+    if($('#jSend'))$('#jSend').onclick=e=>{const m=check();if(!m&&e164(p.coordPhone).length<11){e.preventDefault();$('#jMsg').textContent='This lorry has no WhatsApp number yet. Call the coordinator.';return}if(m){e.preventDefault();$('#jMsg').textContent=m;return}
+      $('#jMsg').textContent='';safeSet('buyer',JSON.stringify({name:$('#jName').value.trim(),phone:$('#jPhone').value.trim(),drop:document.querySelector('input[name=jDrop]:checked')?.value||''}))};
+    if($('#jAdd'))$('#jAdd').onclick=async()=>{const m=check();if(m){$('#jMsg').textContent=m;return}
+      const q=+qEl.value;const o={poolId:p.id,qty:q,tier:tierOf(p,q),drop:document.querySelector('input[name=jDrop]:checked')?.value||'',name:$('#jName').value.trim(),phone:$('#jPhone').value.trim(),status:'confirmed',created:Date.now()};
+      try{const ref=db.collection('orders').doc();await ref.set(o);orders=[...orders.filter(x=>x.id!==ref.id),{id:ref.id,...o}];await recount(p.id);toast('Buyer added and lorry updated');openPool(p.id)}catch(err){$('#jMsg').textContent=err?.code==='invalid_argument'?'Only editors can record buyers.':'Could not save.'}};
+    upd();
+  }
+  $('#poBody').querySelectorAll('[data-ord]').forEach(s=>s.onchange=async()=>{try{await db.doc('orders/'+s.dataset.ord).update({status:s.value});orders=orders.map(o=>o.id===s.dataset.ord?{...o,status:s.value}:o);await recount(p.id);toast('Order updated')}catch{toast('Could not update the order.')}});
+  if($('#poEdit'))$('#poEdit').onclick=()=>{$('#dPool').close();openLorry(p)};
+  $('#poBody').querySelectorAll('[data-pst]').forEach(b=>b.onclick=async()=>{try{await db.doc('pools/'+p.id).update({status:b.dataset.pst});toast('Lorry updated');$('#dPool').close()}catch(e){writeFail(e)}});
+  if($('#poDel'))$('#poDel').onclick=async function(){if(this.dataset.sure){try{await db.doc('pools/'+p.id).delete();toast('Lorry deleted');$('#dPool').close()}catch(e){writeFail(e)}}else{this.dataset.sure=1;this.textContent='Tap again to delete'}};
+  if(location.hash!=='#p-'+id)history.replaceState(null,'','#p-'+id);
+  if(!$('#dPool').open)$('#dPool').showModal();
+}
+$('#dPool').addEventListener('close',()=>{if(location.hash.startsWith('#p-'))history.replaceState(null,'','#lorries')});
+async function recount(pid){
+  const p=pools.find(x=>x.id===pid);if(!p)return;
+  const q=orders.filter(o=>o.poolId===pid&&['confirmed','paid','collected'].includes(o.status)).reduce((s,o)=>s+(+o.qty||0),0);
+  const upd={reserved:q};if(p.status==='open'&&q>=+p.capacity)upd.status='full';if(p.status==='full'&&q<+p.capacity)upd.status='open';
+  if(q!==+p.reserved||upd.status)await db.doc('pools/'+pid).update(upd);
+}
+
+function openFarm(id){
+  const f=produce.find(x=>x.id===id);if(!f)return;
+  const ph=f.photos||[],cr=f.credits||[];const n=e164(f.phone);const lor=pools.filter(p=>p.produceId===f.id);
+  $('#faTitle').textContent=`${f.crop}${f.variety?', '+f.variety:''}`;
+  $('#faBody').innerHTML=`<div>
+      <div class="gal">${ph.length?ph.map(p=>`<img src="${esc(B(p))}" alt="Photo of the produce">`).join(''):`<div>${truckArt}</div>`}</div>
+      ${cr[0]?`<p class="pcredit">${f.rep?'<b>Representative photo</b>. ':''}Photo: ${esc(cr[0].by)}, ${esc(cr[0].lic)}. <a href="${esc(String(cr[0].src||'').startsWith('https://')?cr[0].src:'#')}">Source</a></p>`:''}
+      ${f.desc?`<h3 style="margin:18px 0 6px">About this harvest</h3><p style="margin:0;white-space:pre-line">${esc(f.desc)}</p>`:''}
+      <h3 style="margin:18px 0 8px">Lorries from this farm</h3>
+      <div class="orders">${lor.length?lor.map(p=>`<button class="btn light" type="button" data-pool="${esc(p.id)}" style="justify-content:space-between">${esc(fmtDay(p.leaves)||'Date to confirm')} · ${esc(PSTAT[p.status]||'')}<span>${p.status==='open'?'Join':'View'}</span></button>`).join(''):'<p class="soft" style="margin:0">No lorry yet. Ask the farmer, or ask us to start one.</p>'}</div>
+    </div>
+    <div class="vside">
+      ${f.sample?'<div class="notice"><b>Sample.</b> This shows how farm produce looks on the site. It is not on offer.</div>':''}
+      <div><div class="price" style="font-size:32px">${esc(kes(f.price))}</div><div class="soft">per ${esc(unitWord(f.unit,1))} at the farm gate</div></div>
+      <div class="loc" style="font-size:15px">${pin}<span>${esc([f.area,f.ward&&f.ward+' ward',f.constituency,f.county&&f.county+' County'].filter(Boolean).join(', '))}</span></div>
+      <div class="kv"><div><b>${esc((+f.qty||0).toLocaleString('en-KE'))} ${esc(unitWord(f.unit,+f.qty))}</b>Available</div><div><b>${esc(f.min||1)} ${esc(unitWord(f.unit,+f.min||1))}</b>Smallest order</div><div><b>${esc(fmtDay(f.ready)||'Now')}</b>Ready from</div><div><b>${esc(f.grade||'')}</b>Grade</div></div>
+      ${f.status!=='soldout'?`<button class="btn" type="button" data-addfarm="${esc(f.id)}"><svg aria-hidden="true"><use href="#i-basket"/></svg>${basket[f.id]?'In your basket · '+esc(basket[f.id])+' '+esc(unitWord(f.unit,+basket[f.id]))+' · Open basket':'Add to basket'}</button>`:''}
+      <div class="contact"><div><b>${esc(f.name||'')}</b><br>${esc(f.phone||'')}</div><div class="row">${!f.sample&&n.length>=11?`<a class="btn wa" href="https://wa.me/${n}?text=${encodeURIComponent(`Hello, I am interested in your ${f.crop}${f.variety?' ('+f.variety+')':''} listed at ${kes(f.price)} per ${unitWord(f.unit,1)}. Is it still available?`)}"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp the farmer</a>`:''}</div></div>
+      ${canWrite!==false&&db?`<div class="admin"><button class="btn light" type="button" id="faEdit">Edit</button><button class="btn light" type="button" id="faLorry">Start a lorry from this farm</button><button class="btn light" type="button" id="faSold">${f.status==='soldout'?'Mark available':'Mark sold out'}</button><button class="btn" type="button" id="faDel">Delete</button></div>`:''}
+    </div>`;
+  if($('#faEdit'))$('#faEdit').onclick=()=>{$('#dFarm').close();openProd(f)};
+  if($('#faLorry'))$('#faLorry').onclick=()=>{$('#dFarm').close();openLorry(null,f)};
+  if($('#faSold'))$('#faSold').onclick=async()=>{try{await db.doc('produce/'+f.id).update({status:f.status==='soldout'?'available':'soldout'});toast('Updated');$('#dFarm').close()}catch(e){writeFail(e)}};
+  if($('#faDel'))$('#faDel').onclick=async function(){if(this.dataset.sure){try{await db.doc('produce/'+f.id).delete();toast('Deleted');$('#dFarm').close()}catch(e){writeFail(e)}}else{this.dataset.sure=1;this.textContent='Tap again to delete'}};
+  if(location.hash!=='#f-'+id)history.replaceState(null,'','#f-'+id);
+  if(!$('#dFarm').open)$('#dFarm').showModal();
+}
+$('#dFarm').addEventListener('close',()=>{if(location.hash.startsWith('#f-'))history.replaceState(null,'','#farmproduce')});
+
+/* produce and lorry forms */
+function photoBox(inputId,thumbsId,max){
+  let list=[];
+  const draw=()=>{$('#'+thumbsId).innerHTML=list.map((p,i)=>`<div><img src="${esc(B(p.id))}" alt=""><button type="button" data-rm="${i}" aria-label="Remove photo">×</button></div>`).join('')};
+  $('#'+thumbsId).onclick=e=>{const b=e.target.closest('[data-rm]');if(b){list.splice(+b.dataset.rm,1);draw()}};
+  $('#'+inputId).onchange=async e=>{const files=[...e.target.files].slice(0,max-list.length);e.target.value='';
+    for(const f of files){try{let b=f;try{b=await shrink(f)}catch{}const a=await assets.upload(b);list.push({id:a.id,credit:null});draw()}catch(err){toast(err?.message||'A photo could not be uploaded.')}}};
+  return{set(ids,credits){list=(ids||[]).map((id,i)=>({id,credit:credits?.[i]||null}));draw();$('#'+inputId).hidden=!assets},get:()=>list};
+}
+const qBox=photoBox('qPhotos','qThumbs',6),tBox=photoBox('tPhotos','tThumbs',1);
+const qCas=cascade($('#qCounty'),$('#qCon'),$('#qWard'),'Choose constituency','Choose ward');
+const tCas=cascade($('#tCounty'),$('#tCon'),$('#tWard'),'Choose constituency','Choose ward');
+const setLoc=(pre,cas,c,k,w)=>{$('#'+pre+'County').value=c||'';cas.onC();$('#'+pre+'Con').value=k||'';cas.onK();$('#'+pre+'Ward').value=w||''};
+let qEditing=null,tEditing=null;
+function openProd(f){
+  if(!db){toast('Sign in to Claude and reload to post.');return}
+  qEditing=f||null;$('#qForm').reset();$('#qMsg').textContent='';$('#qHead').textContent=f?'Edit farm produce':'Post farm produce';$('#qSave').textContent=f?'Save changes':'Publish produce';
+  $('#qReady').value=todayStr();
+  if(f){const v={qCrop:f.crop,qVariety:f.variety,qUnit:f.unit,qPrice:f.price,qDPrice:f.dprice,qQty:f.qty,qMin:f.min,qReady:f.ready,qGrade:f.grade,qStatus:f.status,qReview:f.review||'approved',qDesc:f.desc,qArea:f.area,qName:f.name,qPhone:f.phone};for(const k in v)if(v[k]!=null)$('#'+k).value=v[k];
+    setLoc('q',qCas,f.county,f.constituency,f.ward);$('#qRep').checked=!!f.rep;$('#qSample').checked=!!f.sample}
+  else setLoc('q',qCas,'','','');
+  qBox.set(f?.photos,f?.credits);$('#dProd').showModal();
+}
+$('#qForm').onsubmit=async e=>{e.preventDefault();
+  const need=['qPrice','qQty','qCounty','qCon','qWard','qName','qPhone'].find(id=>!$('#'+id).value.trim());
+  if(need){$('#qMsg').textContent='Fill in '+$('#'+need).closest('label').firstChild.textContent.trim().toLowerCase()+'.';$('#'+need).focus();return}
+  const ph=qBox.get();const cc=county($('#qCounty').value)?.[1]||'000';
+  const d={crop:$('#qCrop').value,variety:$('#qVariety').value.trim(),unit:$('#qUnit').value,price:+$('#qPrice').value,dprice:+$('#qDPrice').value||0,qty:+$('#qQty').value,min:+$('#qMin').value||1,ready:$('#qReady').value,grade:$('#qGrade').value,status:$('#qStatus').value,review:$('#qReview').value,desc:$('#qDesc').value.trim(),
+    county:$('#qCounty').value,constituency:$('#qCon').value,ward:$('#qWard').value,area:$('#qArea').value.trim(),photos:ph.map(p=>p.id),credits:ph.some(p=>p.credit)?ph.map(p=>p.credit):[],rep:$('#qRep').checked,sample:$('#qSample').checked,
+    name:$('#qName').value.trim(),phone:$('#qPhone').value.trim(),created:qEditing?.created||Date.now(),ref:qEditing?.ref||`F${cc}-${Date.now().toString(36).slice(-5).toUpperCase()}`};
+  $('#qSave').disabled=true;
+  try{await (qEditing?db.doc('produce/'+qEditing.id):db.collection('produce').doc()).set(d);$('#dProd').close();toast($('#qReview').value==='pending'?'Saved as waiting for approval. Approve it from the team desk.':qEditing?'Produce updated':'Produce published')}catch(err){writeFail(err)}finally{$('#qSave').disabled=false}};
+function openLorry(p,fromFarm){
+  if(!db){toast('Sign in to Claude and reload to post.');return}
+  tEditing=p||null;$('#tForm').reset();$('#tMsg').textContent='';$('#tHead').textContent=p?'Edit shared lorry':'Start a shared lorry';$('#tSave').textContent=p?'Save changes':'Publish lorry';
+  $('#tProd').innerHTML='<option value="">None</option>'+produce.map(f=>`<option value="${esc(f.id)}">${esc(f.crop)}${f.variety?', '+esc(f.variety):''} · ${esc(f.ward||'')}, ${esc(f.county||'')}</option>`).join('');
+  $('#tTruck').innerHTML='<option value="">Not assigned yet</option>'+trucks.filter(t=>t.status==='approved').map(t=>`<option value="${esc(t.id)}">${esc(t.name)} · ${esc(truckShort(t))}</option>`).join('');
+  const src=p||{};const f=fromFarm;$('#tTruck').value=src.truckId||'';
+  const v={tCrop:src.crop||f?.crop,tVariety:src.variety??f?.variety,tProd:src.produceId||f?.id||'',tUnit:src.unit||f?.unit,tCap:src.capacity,tRes:src.reserved??0,tP1:src.price1,tP2:src.price2,tP3:src.price3,tT2:src.t2??10,tT3:src.t3??50,tArea:src.fromArea??f?.area,tLeaves:src.leaves||todayStr(),tStatus:src.status||'open',tName:src.coordName,tPhone:src.coordPhone,
+    tDrops:(src.drops||[]).map(d=>[d.name,d.where,d.time].join(' | ')).join('\n')};
+  for(const k in v)if(v[k]!=null)$('#'+k).value=v[k];
+  setLoc('t',tCas,src.fromCounty||f?.county,src.fromCon||f?.constituency,src.fromWard||f?.ward);
+  $('#tSample').checked=!!src.sample;tBox.set(src.photos,src.credits);$('#dLorry').showModal();
+}
+$('#tForm').onsubmit=async e=>{e.preventDefault();
+  const need=['tCap','tP1','tCounty','tLeaves','tName','tPhone'].find(id=>!$('#'+id).value.trim());
+  if(need){$('#tMsg').textContent='Fill in '+$('#'+need).closest('label').firstChild.textContent.trim().toLowerCase()+'.';$('#'+need).focus();return}
+  const dr=$('#tDrops').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]).map(a=>({name:a[0],where:a[1]||'',time:a[2]||''}));
+  if(!dr.length){$('#tMsg').textContent='Add at least one drop-off point.';$('#tDrops').focus();return}
+  const ph=tBox.get();const cc=county($('#tCounty').value)?.[1]||'000';const p1=+$('#tP1').value;
+  const d={crop:$('#tCrop').value,variety:$('#tVariety').value.trim(),produceId:$('#tProd').value,unit:$('#tUnit').value,capacity:+$('#tCap').value,reserved:+$('#tRes').value||0,
+    price1:p1,price2:+$('#tP2').value||p1,price3:+$('#tP3').value||+$('#tP2').value||p1,t2:+$('#tT2').value||10,t3:+$('#tT3').value||50,
+    fromCounty:$('#tCounty').value,fromCon:$('#tCon').value,fromWard:$('#tWard').value,fromArea:$('#tArea').value.trim(),leaves:$('#tLeaves').value,status:$('#tStatus').value,drops:dr,truckId:$('#tTruck').value,truck:(t=>t?truckShort(t):(tEditing?.truckId===$('#tTruck').value?tEditing?.truck||'':''))(trucks.find(x=>x.id===$('#tTruck').value)),
+    coordName:$('#tName').value.trim(),coordPhone:$('#tPhone').value.trim(),photos:ph.map(p=>p.id),credits:ph.some(p=>p.credit)?ph.map(p=>p.credit):[],sample:$('#tSample').checked,
+    created:tEditing?.created||Date.now(),ref:tEditing?.ref||`T${cc}-${Date.now().toString(36).slice(-5).toUpperCase()}`};
+  $('#tSave').disabled=true;
+  try{await (tEditing?db.doc('pools/'+tEditing.id):db.collection('pools').doc()).set(d);$('#dLorry').close();toast(tEditing?'Lorry updated':'Lorry published')}catch(err){writeFail(err)}finally{$('#tSave').disabled=false}};
+
+/* farmers without a login send their harvest to us */
+const harvestMsg=()=>`Hello ${site.name||''}, I have a harvest to sell.\nCrop:\nQuantity:\nReady date:\nCounty and ward:\nMy name:`;
+$('#farmerBtn').onclick=()=>{
+  if(db&&canWrite!==false){openProd();return}
+  openHarvest();
+};
+
+/* views and post menu */
+
+/* ===== basket: order like an app ===== */
+const BTYPES=[['home','Home'],['kiosk','Mama mboga or kiosk'],['shop','Shop or market stall'],['hotel','Hotel or restaurant'],['school','School'],['super','Supermarket'],['inst','Hospital, college or institution'],['trader','Wholesale trader']];
+const BIG=new Set(['school','super','inst','hotel','trader']);
+const BNAME={school:'School name',super:'Supermarket name',inst:'Institution name',hotel:'Hotel or restaurant name',trader:'Business name',shop:'Shop name',kiosk:'Kiosk or business name'};
+let basket={};try{basket=JSON.parse(safeGet('basket')||'{}')||{}}catch{basket={}}
+let btype=safeGet('btype')||'home';
+const uPrice=f=>+f.dprice||+f.price||0;
+const bItems=()=>Object.entries(basket).map(([id,q])=>({f:produce.find(x=>x.id===id),q:+q})).filter(x=>x.f&&x.q>0&&x.f.status!=='soldout');
+const bTotal=()=>bItems().reduce((s,x)=>s+x.q*uPrice(x.f),0);
+function addCtl(f){
+  const q=+basket[f.id]||0;if(f.status==='soldout')return'';
+  return q?`<div class="addq" data-aq="${esc(f.id)}"><button type="button" data-dec aria-label="One less">−</button><b>${q}</b><button type="button" data-inc aria-label="One more">+</button></div>`
+          :`<div class="addq zero" data-aq="${esc(f.id)}"><button type="button" data-inc aria-label="Add ${esc(f.crop)} to basket">+</button></div>`;
+}
+function setQ(id,dir){
+  const f=produce.find(x=>x.id===id);if(!f)return;
+  const mn=Math.max(1,+f.min||1),cur=+basket[id]||0;
+  let q=dir>0?(cur?cur+(mn>=50?10:1):mn):(cur-(mn>=50?10:1)<mn?0:cur-(mn>=50?10:1));
+  if(+f.qty&&q>+f.qty)q=+f.qty;
+  if(q>0)basket[id]=q;else delete basket[id];
+  safeSet('basket',JSON.stringify(basket));drawCart();
+  if(!cur&&q)toast(`${f.crop} added · ${q} ${unitWord(f.unit,q)}`);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-aq] button');if(!b)return;e.preventDefault();e.stopPropagation();
+  setQ(b.closest('[data-aq]').dataset.aq,b.hasAttribute('data-inc')?1:-1);
+},true);
+function drawCart(){
+  const it=bItems(),n=it.length;
+  $('#cbN').textContent=n;$('#cbT').textContent=kes(bTotal());
+  $('#cartBar').hidden=!n||$('#produceView').hidden||document.querySelector('dialog[open]')!==null;
+  document.querySelectorAll('[data-aq]').forEach(el=>{const f=produce.find(x=>x.id===el.dataset.aq);if(f&&!el.closest('#kItems'))el.outerHTML=addCtl(f)});
+  if($('#dCart').open)drawItems();
+}
+function drawItems(){
+  const it=bItems();
+  $('#kItems').innerHTML=it.length?it.map(({f,q})=>`<div class="kitem"><div class="th">${f.photos?.[0]?`<img src="${esc(B(f.photos[0]))}" alt="">`:truckArt}</div><div><b>${esc(f.crop)}${f.variety?', '+esc(f.variety):''}${f.sample?' <span class="tag sample">Sample</span>':''}</b><small>${q} ${esc(unitWord(f.unit,q))} × ${esc(kes(uPrice(f)))} = <b style="display:inline">${esc(kes(q*uPrice(f)))}</b></small><small>From ${esc([f.area,f.county].filter(Boolean).join(', '))}</small></div>${addCtl(f)}</div>`).join('')
+    :'<p class="soft" style="margin:0">Your basket is empty. Tap + on any produce to add it.</p>';
+  const big=BIG.has(btype);
+  $('#kTotal').innerHTML=`<div><small>Produce total</small><b>${esc(kes(bTotal()))}</b></div><small style="text-align:right;max-width:26ch">${big?'Bulk and institution prices confirmed for your quantity. ':''}Delivery fee confirmed on WhatsApp before dispatch.</small>`;
+}
+function kMode(){return document.querySelector('input[name=kMode]:checked')?.value||'gate'}
+function kUpd(){
+  const big=BIG.has(btype)||btype==='shop'||btype==='kiosk';
+  $('#kOrgRow').hidden=!big;$('#kOrgL').firstChild.textContent=BNAME[btype]||'Business name';
+  $('#kTypes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===btype));
+  const st=kMode()==='stage';$('#kStageL').hidden=!st;$('#kAddrL').hidden=st;
+  stageList($('#kCounty').value,$('#kStages'));
+  drawItems();
+  const n=e164(site.phone);$('#kSend').href=n.length>=11?`https://wa.me/${n}?text=${encodeURIComponent(cartMsg())}`:'#';
+}
+function cartMsg(){
+  const v=id=>$('#'+id).value.trim();const it=bItems();
+  const lines=it.map(({f,q})=>`- ${q} ${unitWord(f.unit,q)} ${f.crop}${f.variety?' ('+f.variety+')':''}${f.ref?' ['+f.ref+']':''}${f.sample?' [sample]':''} at ${kes(uPrice(f))} = ${kes(q*uPrice(f))}`);
+  const who=(BTYPES.find(b=>b[0]===btype)||[0,'Home'])[1];
+  return [`Hello ${site.name||''}, I would like to order:`,...lines,`Produce total: ${kes(bTotal())}`,'',
+    `Ordering for: ${who}${v('kOrg')&&!$('#kOrgRow').hidden?' – '+v('kOrg'):''}`,
+    v('kLpo')&&!$('#kOrgRow').hidden?`LPO / order no: ${v('kLpo')}`:'',
+    kMode()==='stage'?`Collect at: ${v('kStage')||'(stage to agree)'}, ${v('kCounty')} County`:`Deliver to: ${v('kAddr')}, ${v('kCounty')} County`,
+    `Date: ${fmtDay(v('kDate'))||'as soon as possible'} · ${v('kFreq')}`,`Payment: ${v('kPay')}`,
+    `Name: ${v('kName')}`,`Phone: ${v('kPhone')}`,v('kNote')?`Note: ${v('kNote')}`:''].filter(Boolean).join('\n');
+}
+function openCart(type){
+  if(type){btype=type;safeSet('btype',type)}
+  let last={};try{last=JSON.parse(safeGet('buyer2')||'{}')}catch{}
+  for(const k of ['kOrg','kLpo','kCounty','kAddr','kStage','kFreq','kPay','kName','kPhone'])if(last[k]!=null&&$('#'+k).querySelector?.('option')?[...$('#'+k).options].some(o=>o.value===last[k]):true)$('#'+k).value=last[k]??'';
+  if(last.kMode){const r=document.querySelector(`input[name=kMode][value="${last.kMode}"]`);if(r)r.checked=true}
+  if(type==='school'||type==='inst'){$('#kPay').value='Invoice or LPO';if(!last.kFreq)$('#kFreq').value='Every week';document.querySelector('input[name=kMode][value=gate]').checked=true}
+  const tm=new Date(Date.now()+864e5);$('#kDate').min=todayStr();if(!$('#kDate').value)$('#kDate').value=`${tm.getFullYear()}-${pad(tm.getMonth()+1)}-${pad(tm.getDate())}`;
+  $('#kSave').hidden=!canAdmin;$('#kMsg').textContent='';
+  kUpd();$('#cartBar').hidden=true;$('#dCart').showModal();
+}
+$('#kTypes').innerHTML=BTYPES.map(b=>`<button type="button" data-k="${b[0]}">${esc(b[1])}</button>`).join('');
+$('#kTypes').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;btype=b.dataset.k;safeSet('btype',btype);kUpd()});
+$('#kForm').addEventListener('input',kUpd);$('#kForm').addEventListener('change',kUpd);
+$('#dCart').addEventListener('close',()=>drawCart());
+$('#cartBar').onclick=()=>openCart();
+$('#kClear').onclick=function(){if(this.dataset.sure){basket={};safeSet('basket','{}');delete this.dataset.sure;this.textContent='Empty basket';drawCart();$('#dCart').close()}else{this.dataset.sure=1;this.textContent='Tap again to empty'}};
+function kCheck(){
+  if(!bItems().length)return'Your basket is empty.';
+  const need=['kCounty',kMode()==='stage'?'kStage':'kAddr','kName','kPhone'].find(id=>!$('#'+id).value.trim());
+  if(need){$('#'+need).focus();return'Fill in '+$('#'+need).closest('label').firstChild.textContent.trim().toLowerCase()+'.'}
+  if(!$('#kOrgRow').hidden&&BIG.has(btype)&&!$('#kOrg').value.trim()){$('#kOrg').focus();return'Fill in the '+(BNAME[btype]||'business name').toLowerCase()+'.'}
+  if(e164($('#kPhone').value).length<12)return'Check the phone number.';
+  return'';
+}
+const kRemember=()=>{const o={kMode:kMode()};for(const k of ['kOrg','kLpo','kCounty','kAddr','kStage','kFreq','kPay','kName','kPhone'])o[k]=$('#'+k).value;safeSet('buyer2',JSON.stringify(o))};
+$('#kSend').addEventListener('click',e=>{
+  const m=kCheck();if(m){e.preventDefault();$('#kMsg').textContent=m;return}
+  if(e164(site.phone).length<11){e.preventDefault();$('#kMsg').textContent='Our WhatsApp number is not set up yet. Please call or visit our office.';return}
+  kRemember();$('#kMsg').textContent='';toast('Opening WhatsApp with your order…');
+});
+$('#kSave').onclick=async()=>{
+  const m=kCheck();if(m){$('#kMsg').textContent=m;return}
+  const v=id=>$('#'+id).value.trim();
+  const o={kind:'basket',items:bItems().map(({f,q})=>({id:f.id,crop:f.crop,variety:f.variety||'',unit:f.unit,qty:q,price:uPrice(f)})),total:bTotal(),btype,org:$('#kOrgRow').hidden?'':v('kOrg'),lpo:$('#kOrgRow').hidden?'':v('kLpo'),
+    mode:kMode(),county:v('kCounty'),place:kMode()==='stage'?v('kStage'):v('kAddr'),date:v('kDate'),freq:v('kFreq'),pay:v('kPay'),name:v('kName'),phone:v('kPhone'),note:v('kNote'),status:'pending',created:Date.now()};
+  try{await db.collection('orders').doc().set(o);kRemember();basket={};safeSet('basket','{}');$('#dCart').close();toast('Order saved to the team desk')}
+  catch(err){$('#kMsg').textContent=err?.code==='invalid_argument'?'Only the team can save orders.':'Could not save.'}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-btype]');if(!b)return;btype=b.dataset.btype;safeSet('btype',btype);
+  if(bItems().length)openCart(btype);else{location.hash='#farmproduce';toast(BIG.has(btype)?'Tap + on the produce you need. Your basket keeps your school or business details.':'Tap + on the produce you want.')}});
+
+/* ===== stages and drop-off points ===== */
+let STAGES=null;
+function stageList(cn,dl){
+  const lc=LOC?.c?.find(c=>c[0]===cn);
+  const arr=(STAGES?.c?.[cn])||(lc?lc[7].flatMap(l=>[[l[0]],...l[1].map(a=>[a])]).sort((a,b)=>a[0].localeCompare(b[0])):[]);
+  const extra=[...new Set(pools.flatMap(p=>drops(p).map(d=>d.name)))];
+  dl.innerHTML=[...new Set([...extra,...arr.map(s=>s[0])])].map(n=>`<option value="${esc(n)}">`).join('');
+}
+function stageNote(){const cn=$('#gCounty').value;const n=(STAGES?.c?.[cn]||[]).length;
+  $('#gNote').innerHTML=STAGES?(cn?`${n.toLocaleString('en-KE')} stages, bus parks and markets listed in ${esc(cn)}. `:`${(STAGES.n||0).toLocaleString('en-KE')} stages, bus parks and markets listed across Kenya. `)+`Stage data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).`:cn?`Pick from ${stageCount(cn).toLocaleString('en-KE')} towns and trading centres in ${esc(cn)}, or type the name of your stage or market.`:'Choose your county, then pick your town or type the name of your stage or market.'}
+const stageCount=cn=>{const lc=LOC?.c?.find(c=>c[0]===cn);return lc?lc[7].reduce((t,l)=>t+1+l[1].length,0):0};
+const gUpd=()=>{stageList($('#gCounty').value,$('#gStages'));stageNote();const n=e164(site.phone);
+  $('#gSend').href=n.length>=11?`https://wa.me/${n}?text=${encodeURIComponent(`Hello ${site.name||''}, please add a drop-off point at ${$('#gStage').value.trim()||'(my stage)'}, ${$('#gCounty').value||'(county)'} County. I buy produce and would collect there.`)}`:'#'};
+$('#gCounty').onchange=gUpd;$('#gStage').oninput=gUpd;
+$('#gSend').addEventListener('click',e=>{if(!$('#gCounty').value||!$('#gStage').value.trim()){e.preventDefault();$('#gNote').textContent='Choose your county and type your stage first.';return}if(e164(site.phone).length<11){e.preventDefault();$('#gNote').textContent='Our WhatsApp number is not set up yet.'}});
+
+/* ===== transporters ===== */
+const TCHECKS=[['logbook','Logbook or lease','Seen in original, matches the owner'],['dl','Driving licence','Valid for this class of vehicle'],['ins','Insurance','Covers goods in transit'],['insp','Inspection','Valid NTSA inspection sticker']];
+let trucks=[],rEditing=null;
+function openTruck(t){
+  const team=!!(db&&canAdmin);rEditing=t||null;$('#rForm').reset();$('#rMsg').textContent='';
+  $('#rHead').textContent=team?(t?'Edit transporter':'Add a transporter'):'Register your lorry';
+  $('#rTeam').hidden=!team;$('#rSave').hidden=!team;$('#rSend').hidden=team;
+  const ch=t?.checks||{};
+  $('#rChecks').innerHTML=TCHECKS.map(c=>`<label class="row"><input type="checkbox" id="rc_${c[0]}" ${ch[c[0]]?'checked':''}><span><b>${esc(c[1])}</b><small>${esc(c[2])}</small></span><input type="date" id="rd_${c[0]}" value="${esc(ch[c[0]]||todayStr())}" aria-label="Date of ${esc(c[1])} check"></label>`).join('');
+  if(t){const v={rName:t.name,rPhone:t.phone,rType:t.type,rCap:t.cap,rCounty:t.county,rTown:t.town,rPlate:t.plate,rDays:t.days,rRoutes:t.routes,rStatus:t.status};for(const k in v)if(v[k]!=null)$('#'+k).value=v[k];$('#rIns').checked=!!t.ins;$('#rAgree').checked=true}
+  rUpd();$('#dTruck').showModal();
+}
+function truckMsg(){const v=id=>$('#'+id).value.trim();
+  return `Hello ${site.name||''}, I would like to register my vehicle for deliveries.\nName: ${v('rName')}\nPhone: ${v('rPhone')}\nVehicle: ${v('rType')}, carries ${v('rCap')||'?'} tonnes${v('rPlate')?', plate '+v('rPlate'):''}\nBased in: ${[v('rTown'),v('rCounty')&&v('rCounty')+' County'].filter(Boolean).join(', ')}\nRoutes: ${v('rRoutes')}\nAvailable: ${v('rDays')}\nInsured incl. goods in transit: ${$('#rIns').checked?'Yes':'No'}\nI agree to a papers check before my first load.`}
+function rUpd(){const n=e164(site.phone);$('#rSend').href=n.length>=11?`https://wa.me/${n}?text=${encodeURIComponent(truckMsg())}`:'#'}
+$('#rForm').addEventListener('input',rUpd);$('#rForm').addEventListener('change',rUpd);
+const rNeed=()=>['rName','rPhone','rCap','rCounty','rRoutes'].find(id=>!$('#'+id).value.trim());
+$('#rSend').addEventListener('click',e=>{const need=rNeed();
+  if(need){e.preventDefault();$('#rMsg').textContent='Fill in '+$('#'+need).closest('label').firstChild.textContent.trim().toLowerCase()+'.';$('#'+need).focus();return}
+  if(!$('#rAgree').checked){e.preventDefault();$('#rMsg').textContent='Tick the box to agree to the papers check.';return}
+  if(e164(site.phone).length<11){e.preventDefault();$('#rMsg').textContent='Our WhatsApp number is not set up yet. Please call or visit our office.';return}
+  $('#rMsg').textContent='';toast('Opening WhatsApp…')});
+$('#rForm').onsubmit=async e=>{e.preventDefault();if(!canAdmin)return;
+  const need=rNeed();if(need){$('#rMsg').textContent='Fill in '+$('#'+need).closest('label').firstChild.textContent.trim().toLowerCase()+'.';$('#'+need).focus();return}
+  const checks={};TCHECKS.forEach(c=>{if($('#rc_'+c[0]).checked)checks[c[0]]=$('#rd_'+c[0]).value||todayStr()});
+  let status=$('#rStatus').value;const all=TCHECKS.every(c=>checks[c[0]]);
+  if(status==='approved'&&!all){$('#rMsg').textContent='Tick all four checks before approving.';return}
+  const v=id=>$('#'+id).value.trim();
+  const d={name:v('rName'),phone:v('rPhone'),type:v('rType'),cap:+v('rCap')||0,county:v('rCounty'),town:v('rTown'),plate:v('rPlate').toUpperCase(),days:v('rDays'),routes:v('rRoutes'),ins:$('#rIns').checked,checks,status,updated:Date.now()};
+  try{if(rEditing)await db.doc('transporters/'+rEditing.id).update(d);else await db.collection('transporters').doc().set({...d,created:Date.now()});$('#dTruck').close();toast(status==='approved'?'Transporter approved for loads':'Transporter saved')}
+  catch(err){$('#rMsg').textContent=err?.code==='invalid_argument'?'Only the team can save transporters.':'Could not save.'}};
+$('#truckBtn').onclick=()=>openTruck();$('#deskTruck').onclick=()=>openTruck();
+const truckShort=t=>`${String(t.type||'').replace(/\s*\(.*\)/,'')}${t.cap?', '+t.cap+' t':''}`;
+
+/* ===== team desk ===== */
+const OSTAT=[['pending','New'],['confirmed','Confirmed'],['road','Out for delivery'],['delivered','Delivered'],['cancelled','Cancelled']];
+function renderDesk(){
+  $('#desk').hidden=!canAdmin;if(!canAdmin)return;renderWait();renderVisits();
+  const bo=orders.filter(o=>o.kind==='basket').sort((a,b)=>(b.created||0)-(a.created||0));
+  $('#deskOrders').innerHTML=bo.length?bo.map(o=>`<div class="orow"><div><b>${esc(o.org||o.name||'')}</b> · ${esc((BTYPES.find(b=>b[0]===o.btype)||[0,''])[1])}<br><span class="soft">${esc((o.items||[]).map(i=>i.qty+' '+unitWord(i.unit,i.qty)+' '+i.crop).join(', '))}</span><br><span class="soft">${esc(kes(o.total))} · ${o.mode==='stage'?'Collect at ':'Deliver to '}${esc(o.place||'')}, ${esc(o.county||'')} · ${esc(fmtDay(o.date)||'')} · ${esc(o.freq||'')} · ${esc(o.pay||'')}</span><br><span class="soft">${esc(o.name||'')} ${esc(o.phone||'')}${o.lpo?' · LPO '+esc(o.lpo):''}</span></div>
+      <select data-bord="${esc(o.id)}" aria-label="Order status">${OSTAT.map(s=>`<option value="${s[0]}" ${o.status===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>`).join(''):'<p class="soft" style="margin:0">No basket orders saved yet. When a buyer sends an order on WhatsApp, open the basket on your phone with the same items and press Save as order, or add it here later.</p>';
+  $('#deskTrucks').innerHTML=trucks.length?trucks.sort((a,b)=>(a.status==='approved')-(b.status==='approved')).map(t=>{const n=TCHECKS.filter(c=>t.checks?.[c[0]]).length;
+    return `<div class="orow"><div><b>${esc(t.name||'')}</b> ${t.status==='approved'?vBadge:t.status==='paused'?'<span class="tag st">Paused</span>':'<span class="tag pend">Checks '+n+' of 4</span>'}<br><span class="soft">${esc(truckShort(t))}${t.plate?' · '+esc(t.plate):''} · ${esc([t.town,t.county].filter(Boolean).join(', '))}</span><br><span class="soft">${esc(t.routes||'')}${t.days?' · '+esc(t.days):''} · ${esc(t.phone||'')}</span></div><button class="btn light" type="button" data-truck="${esc(t.id)}">Open</button></div>`}).join(''):'<p class="soft" style="margin:0">No transporters yet. Lorry owners register from the “Own a lorry?” section and reach you on WhatsApp.</p>';
+}
+$('#desk').addEventListener('change',async e=>{const s=e.target.closest('[data-bord]');if(!s)return;try{await db.doc('orders/'+s.dataset.bord).update({status:s.value});toast('Order updated')}catch{toast('Could not update the order.')}});
+$('#desk').addEventListener('click',e=>{const b=e.target.closest('[data-truck]');if(b)openTruck(trucks.find(t=>t.id===b.dataset.truck))});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-addfarm]');if(!b)return;const id=b.dataset.addfarm;if(!basket[id])setQ(id,1);$('#dFarm').close();openCart()});
+$('#xFind').addEventListener('input',()=>renderProduce());
+
+
+/* ===== farmers post a harvest for approval ===== */
+fill($('#hCrop'),CROPS);fill($('#hUnit'),PUNITS);
+const hCas=cascade($('#hCounty'),$('#hCon'),$('#hWard'),'Choose constituency','Choose ward');
+function harvestData(){const v=id=>$('#'+id).value.trim();
+  return {t:'produce',crop:v('hCrop'),variety:v('hVariety'),unit:v('hUnit'),price:+v('hPrice')||0,qty:+v('hQty')||0,ready:v('hReady'),county:v('hCounty'),constituency:v('hCon'),ward:v('hWard'),area:v('hArea'),desc:v('hDesc'),name:v('hName'),phone:v('hPhone'),post:postInfo()}}
+function hMsg(){const d=harvestData();
+  return `Hello ${site.name||''}, please approve my harvest post.\n${d.crop}${d.variety?' ('+d.variety+')':''}: ${d.qty} ${unitWord(d.unit,d.qty)} at ${kes(d.price)} per ${unitWord(d.unit,1)}\nReady: ${fmtDay(d.ready)||d.ready}\nFarm: ${[d.area,d.ward&&d.ward+' ward',d.constituency,d.county&&d.county+' County'].filter(Boolean).join(', ')}\n${d.desc?d.desc+'\n':''}Name: ${d.name}\nPhone: ${d.phone}\n${postLine(d.post)}\n\nCode for the team (do not edit):\n${SUB}${b64e(d)}`}
+const hUpd=()=>{const n=e164(site.phone);$('#hSend').href=n.length>=11?`https://wa.me/${n}?text=${encodeURIComponent(hMsg())}`:'#'};
+$('#hForm').addEventListener('input',hUpd);$('#hForm').addEventListener('change',hUpd);
+function openHarvest(){$('#hForm').reset();$('#hReady').value=todayStr();hCas.onC();$('#hMsg').textContent='';hUpd();$('#dHarvest').showModal()}
+$('#hSend').addEventListener('click',e=>{
+  const need=['hPrice','hQty','hCounty','hCon','hWard','hName','hPhone'].find(id=>!$('#'+id).value.trim());
+  if(need){e.preventDefault();$('#hMsg').textContent='Fill in '+$('#'+need).closest('label').firstChild.textContent.trim().toLowerCase()+'.';$('#'+need).focus();return}
+  if(e164(site.phone).length<11){e.preventDefault();$('#hMsg').textContent='Our WhatsApp number is not set up yet. Please call or visit our office.';return}
+  if(!postGate(e,$('#hSend'),hUpd))return;
+  $('#hMsg').textContent='';toast('Opening WhatsApp. Send the message, then your photos.')});
+
+
+/* ===== paid posting: free posts, then a plan ===== */
+const PLANS=()=>[['starter','Starter',+site.p1||500,+site.n1||5],['business','Business',+site.p2||1500,+site.n2||20],['unlimited','Unlimited',+site.p3||3000,0]];
+const freeN=()=>site.free===''||site.free==null?3:Math.max(0,+site.free||0);
+const getJ=(k,d)=>{try{return JSON.parse(safeGet(k)||'')??d}catch{return d}};
+function activeSub(){const u=getJ('postSub',null);if(!u||!u.code)return null;if(Date.now()-u.at>30*864e5)return null;const p=PLANS().find(x=>x[0]===u.plan);if(!p)return null;if(p[3]&&u.used>=p[3])return null;return {...u,p}}
+function postInfo(){const n=+safeGet('postCount')||0,f=freeN(),u=activeSub();
+  return n<f?{n:n+1,free:f}:u?{n:n+1,free:f,plan:u.p[1],code:u.code,used:(u.used||0)+1,of:u.p[3]||null}:{n:n+1,free:f,plan:'none'}}
+const postLine=p=>!p?'':p.plan==='none'?`Post ${p.n} from this phone (no plan yet)`:p.plan?`Plan: ${p.plan} · post ${p.used}${p.of?' of '+p.of:''} this month · M-Pesa code ${p.code}`:`Free post ${p.n} of ${p.free}`;
+let gateRetry=null;
+function postGate(e,link,upd){
+  const n=+safeGet('postCount')||0;
+  if(n<freeN()){safeSet('postCount',String(n+1));return true}
+  const u=activeSub();
+  if(u){u.used=(u.used||0)+1;safeSet('postSub',JSON.stringify({plan:u.plan,code:u.code,at:u.at,used:u.used}));safeSet('postCount',String(n+1));return true}
+  e.preventDefault();gateRetry={dlg:link.closest('dialog'),run:()=>{upd();link.click()}};openSub(n);return false;
+}
+let uPlan='business';
+function openSub(n){
+  $('#uLead').textContent=`You have used your ${freeN()} free post${freeN()===1?'':'s'} on this phone. Choose a plan to keep posting.`;
+  const pl=PLANS();
+  $('#uPlans').innerHTML=pl.map(p=>`<button type="button" data-plan="${p[0]}" aria-pressed="${p[0]===uPlan}"><span>${esc(p[1])}</span><b>${esc(kes(p[2]))}</b><small>a month · ${p[3]?p[3]+' posts':'unlimited posts'}</small></button>`).join('');
+  uPay();$('#uCode').value='';$('#uMsg').textContent='';
+  if($('#dSell').open)$('#dSell').close();if($('#dHarvest').open)$('#dHarvest').close();
+  $('#dSub').showModal();
+}
+function uPay(){const p=PLANS().find(x=>x[0]===uPlan);
+  $('#uPay').innerHTML=payHtml(p[2],'SUB-'+p[1].toUpperCase())}
+$('#uPlans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;uPlan=b.dataset.plan;$('#uPlans').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));uPay()});
+$('#uForm').onsubmit=e=>{e.preventDefault();
+  const c=$('#uCode').value.trim().toUpperCase();
+  if(!/^[A-Z0-9]{10}$/.test(c)){$('#uMsg').textContent='The M-Pesa code has 10 letters and numbers, e.g. SLK4ABC123.';$('#uCode').focus();return}
+  safeSet('postSub',JSON.stringify({plan:uPlan,code:c,at:Date.now(),used:0}));$('#dSub').close();
+  toast('Plan noted. Submitting your post…');
+  if(gateRetry){const g=gateRetry;gateRetry=null;g.dlg.showModal();setTimeout(g.run,50)}
+};
+function postsByPhone(ph){const k=e164(ph);if(k.length<11)return 0;return rows.filter(r=>e164(r.phone)===k).length+produce.filter(f=>e164(f.phone)===k).length}
+function payNote(d){const p=d.post||{};const had=postsByPhone(d.phone);
+  const base=`This phone already has ${had} post${had===1?'':'s'} on the site.`;
+  if(!p.plan)return base+` Free post ${p.n||'?'} of ${p.free||freeN()}.`;
+  if(p.plan==='none')return base+' No plan paid yet: ask for payment before approving.';
+  return base+` Plan ${p.plan}: check M-Pesa code ${p.code} on your statement before approving.`}
+
+/* ===== team imports a pasted submission ===== */
+$('#iForm').onsubmit=e=>{e.preventDefault();
+  const m=$('#iText').value.match(/SYL1\.([A-Za-z0-9_-]+)/);let d=null;
+  if(m){try{d=b64d(m[1])}catch{d=null}}
+  if(!d||!d.t){$('#iMsg').textContent='No submission code found. Paste the whole message, including the line that starts with SYL1.';return}
+  $('#dImport').close();
+  if(d.t==='land'){
+    openPost();$('#pKind').value=d.kind==='lease'?'lease':'sale';setBasis();
+    const v={pTitle:d.title,pPrice:d.price||'',pBasis:d.basis,pSize:d.size||'',pUnit:d.unit,pDeed:d.deed,pTenure:d.tenure,pUse:d.use,pTarmac:d.tarmac??'',pDesc:d.desc,pName:d.name,pPhone:d.phone,pArea:d.area};
+    for(const k in v)if(v[k]!=null&&v[k]!==undefined)$('#'+k).value=v[k];
+    $('#pCounty').value=d.county||'';$('#pCounty').dispatchEvent(new Event('change'));$('#pCon').value=d.constituency||'';pCas.onK();$('#pWard').value=d.ward||'';
+    $('#pMsg').textContent=`Seller says: ${d.role||''}. ${payNote(d)} Add their photos, then publish. It stays hidden until all four checks are done.`;
+  }else if(d.t==='produce'){
+    openProd();const v={qCrop:d.crop,qVariety:d.variety,qUnit:d.unit,qPrice:d.price||'',qQty:d.qty||'',qReady:d.ready,qDesc:d.desc,qArea:d.area,qName:d.name,qPhone:d.phone,qReview:'pending'};
+    for(const k in v)if(v[k]!=null)$('#'+k).value=v[k];
+    setLoc('q',qCas,d.county,d.constituency,d.ward);
+    $('#qMsg').textContent=payNote(d)+' Add the farmer\'s photos, then publish. It stays hidden until you approve it.';
+  }else $('#iMsg').textContent='Unknown submission type.';
+};
+
+/* ===== waiting for approval ===== */
+function renderWait(){
+  if(!$('#deskWait'))return;
+  const wl=rows.filter(r=>r.review==='pending'),wp=produce.filter(f=>f.review==='pending');
+  if($('#waitN'))$('#waitN').textContent=wl.length+wp.length?`(${wl.length+wp.length})`:'';
+  $('#deskWait').innerHTML=(wl.map(r=>{const n=VCHECKS.filter(c=>r.checks?.[c[0]]).length;return `<div class="orow"><div><b>${esc(r.title)}</b> <span class="tag pend">Land · checks ${n} of 4</span><br><span class="soft">${esc(r.ref||'')} · ${esc([r.ward,r.county].filter(Boolean).join(', '))} · ${esc(kes(r.price))} · ${esc(r.name||'')} ${esc(r.phone||'')}</span></div><div class="row"><button class="btn light" type="button" data-wl="${esc(r.id)}">View</button><button class="btn" type="button" data-wv="${esc(r.id)}">Checklist</button></div></div>`}).join('')
+    +wp.map(f=>`<div class="orow"><div><b>${esc(f.crop)}${f.variety?', '+esc(f.variety):''}</b> <span class="tag pend">Produce</span><br><span class="soft">${esc(f.ref||'')} · ${esc((+f.qty||0).toLocaleString('en-KE'))} ${esc(unitWord(f.unit,+f.qty))} at ${esc(kes(f.price))} · ${esc([f.ward,f.county].filter(Boolean).join(', '))} · ${esc(f.name||'')} ${esc(f.phone||'')}</span></div><div class="row"><button class="btn light" type="button" data-wf="${esc(f.id)}">View</button><button class="btn" type="button" data-wa="${esc(f.id)}">Approve</button></div></div>`).join(''))
+    ||'<p class="soft" style="margin:0">Nothing is waiting. New posts from sellers and farmers appear here after you import them.</p>';
+}
+$('#desk').addEventListener('click',async e=>{const b=e.target.closest('[data-wl],[data-wv],[data-wf],[data-wa]');if(!b)return;
+  if(b.dataset.wl){location.hash='#top';setTimeout(()=>openView(b.dataset.wl),80)}
+  else if(b.dataset.wv){const r=rows.find(x=>x.id===b.dataset.wv);if(r)openVerify(r)}
+  else if(b.dataset.wf)openFarm(b.dataset.wf);
+  else{try{await db.doc('produce/'+b.dataset.wa).update({review:'approved'});toast('Approved. It is now live.')}catch(err){writeFail(err)}}});
+
+
+/* ===== M-Pesa pay-to details ===== */
+const fee=(k,d)=>site[k]===''||site[k]==null?d:Math.max(0,+site[k]||0);
+const payName=()=>site.tillName||'Delight Care Plus';
+function payLinkFor(amt,ref){const u=String(site.payLink||'');if(!/^https:\/\//.test(u))return'';return u.replace(/\{amount\}/g,encodeURIComponent(Math.round(amt))).replace(/\{ref\}/g,encodeURIComponent(ref||''))}
+function payHtml(amt,ref){
+  const link=payLinkFor(amt,ref);
+  const btns=`<div class="row" style="margin-top:10px">${link?`<a class="btn sun" href="${esc(link)}" rel="noopener">Pay ${esc(kes(amt))} now with M-Pesa</a>`:''}${site.till?`<button class="btn light" type="button" data-copytill>Copy till number</button>`:''}</div>`;
+  return (link?`Tap <b>Pay now</b>, enter your phone and type your M-Pesa PIN. Or pay manually: `:'')+(site.till?`Pay <b>${esc(kes(amt))}</b> by M-Pesa to <b>${esc(payName())}</b>, <b>${esc(site.till)}</b>${/paybill/i.test(site.till)?', account number: your phone number':/till/i.test(site.till)?' (Lipa na M-Pesa → Buy Goods and Services)':''}.<br>M-Pesa will show the name ${esc(payName())}. Then type the confirmation code from the SMS below.`
+    :`Pay <b>${esc(kes(amt))}</b> by M-Pesa to <b>${esc(payName())}</b>. Call or WhatsApp us on <b>${esc(site.phone||'our office number')}</b> for the till number, then type the confirmation code below.`)+btns}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copytill]');if(!b)return;const n=String(site.till||'').replace(/\D/g,'');try{await navigator.clipboard.writeText(n);toast('Till number '+n+' copied')}catch{toast('Till number: '+n)}});
+
+/* ===== paid appointments ===== */
+let bCtx=null;
+function openBook(kind,r){
+  bCtx={kind,r};const amt=kind==='verify'?fee('kfee',0):fee('vfee',1000);
+  $('#bForm').reset();$('#bMsg').textContent='';
+  $('#bHead').textContent=kind==='verify'?'Book a verification visit':'Book a site visit';
+  $('#bFor').textContent=kind==='verify'?'Our team visits your land, checks the beacons and sees the original documents. Bring your ID, KRA PIN and title.':`${r.title} · ${r.ref||''} · ${[r.ward,r.county].filter(Boolean).join(', ')}`;
+  $('#bMeet').options[0].text=kind==='verify'?'At the land':'At the plot';
+  const tm=new Date(Date.now()+864e5);$('#bDate').min=todayStr();$('#bDate').value=`${tm.getFullYear()}-${pad(tm.getMonth()+1)}-${pad(tm.getDate())}`;
+  const last=getJ('buyer2',{});if(last.kName)$('#bName').value=last.kName;if(last.kPhone)$('#bPhone').value=last.kPhone;
+  $('#bPay').innerHTML=amt?payHtml(amt,'VISIT-'+(r?.ref||'LAND')):'There is no fee for this visit.';$('#bCode').closest('label').hidden=!amt;$('#bNote').textContent=amt?'Your slot is confirmed once our team matches the M-Pesa code to the payment. If the time does not suit us, we call you to move it.':'We call you to confirm the time. If it does not suit us, we agree another day.';
+  $('#bSave').hidden=!canAdmin;bUpd();
+  if($('#dView').open)$('#dView').close();$('#dBook').showModal();
+}
+function bMsgText(){const v=id=>$('#'+id).value.trim();const {kind,r}=bCtx;const amt=kind==='verify'?fee('kfee',0):fee('vfee',1000);
+  return [`Hello ${site.name||''}, I would like to book a ${kind==='verify'?'verification visit for my land':'site visit'}.`,
+    kind==='verify'?'':`Plot: ${r.title} (${r.ref||''})${r.sample?' [sample]':''}`,
+    `Day: ${fmtDay(v('bDate'))||v('bDate')} at ${v('bTime')}`,`Meet: ${v('bMeet')}`,`People: ${v('bPeople')}`,
+    amt?`Fee: ${kes(amt)} paid to ${payName()}${site.till?' ('+site.till+')':''}, M-Pesa code ${v('bCode').toUpperCase()}`:'',
+    `Name: ${v('bName')}`,`Phone: ${v('bPhone')}`].filter(Boolean).join('\n')}
+function bUpd(){const n=e164(site.phone);$('#bSend').href=n.length>=11?`https://wa.me/${n}?text=${encodeURIComponent(bMsgText())}`:'#'}
+$('#bForm').addEventListener('input',bUpd);$('#bForm').addEventListener('change',bUpd);
+function bCheck(){
+  const need=['bDate','bName','bPhone'].find(id=>!$('#'+id).value.trim());
+  if(need){$('#'+need).focus();return'Fill in '+$('#'+need).closest('label').firstChild.textContent.trim().toLowerCase()+'.'}
+  if(e164($('#bPhone').value).length<12)return'Check the phone number.';
+  const amt=bCtx.kind==='verify'?fee('kfee',0):fee('vfee',1000);
+  if(amt&&!/^[A-Z0-9]{10}$/i.test($('#bCode').value.trim())){$('#bCode').focus();return'Type the 10-character M-Pesa code, e.g. SLK4ABC123.'}
+  return''}
+$('#bSend').addEventListener('click',e=>{const m=bCheck();if(m){e.preventDefault();$('#bMsg').textContent=m;return}
+  if(e164(site.phone).length<11){e.preventDefault();$('#bMsg').textContent='Our WhatsApp number is not set up yet. Please call or visit our office.';return}
+  safeSet('buyer2',JSON.stringify({...getJ('buyer2',{}),kName:$('#bName').value,kPhone:$('#bPhone').value}));$('#bMsg').textContent='';toast('Opening WhatsApp with your booking…')});
+$('#bSave').onclick=async()=>{const m=bCheck();if(m){$('#bMsg').textContent=m;return}
+  const v=id=>$('#'+id).value.trim();const {kind,r}=bCtx;
+  const o={kind:'visit',vtype:kind,listingId:r?.id||'',ref:r?.ref||'',title:r?.title||'',date:v('bDate'),time:v('bTime'),meet:v('bMeet'),people:v('bPeople'),name:v('bName'),phone:v('bPhone'),code:v('bCode').toUpperCase(),fee:kind==='verify'?fee('kfee',0):fee('vfee',1000),status:'pending',created:Date.now()};
+  try{await db.collection('orders').doc().set(o);$('#dBook').close();toast('Appointment saved to the team desk')}catch(err){$('#bMsg').textContent=err?.code==='invalid_argument'?'Only the team can save appointments.':'Could not save.'}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;const r=rows.find(x=>x.id===b.dataset.book);if(r)openBook('view',r)});
+$('#kBook').onclick=()=>openBook('verify',null);
+const VSTAT=[['pending','New, check payment'],['confirmed','Paid and confirmed'],['done','Visit done'],['cancelled','Cancelled']];
+function renderVisits(){if(!$('#deskVisits'))return;
+  const vs=orders.filter(o=>o.kind==='visit').sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  $('#deskVisits').innerHTML=vs.length?vs.map(o=>`<div class="orow"><div><b>${esc(fmtDay(o.date)||o.date)} · ${esc(o.time||'')}</b> · ${o.vtype==='verify'?'Verification visit':'Site visit'}${o.title?': '+esc(o.title):''}<br><span class="soft">${esc(o.meet||'')} · ${esc(o.people||'1')} people · ${esc(o.name||'')} ${esc(o.phone||'')}</span><br><span class="soft">${o.fee?esc(kes(o.fee))+' · M-Pesa code '+esc(o.code||'none'):'No fee'}</span></div>
+    <select data-bord="${esc(o.id)}" aria-label="Appointment status">${VSTAT.map(x=>`<option value="${x[0]}" ${o.status===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>`).join(''):'<p class="soft" style="margin:0">No appointments saved yet. When someone books on WhatsApp, open the plot, press Book a site visit, fill it in and press Save appointment.</p>'}
+
+const PROD_HASH=['#produce','#lorries','#farmproduce','#dropoffs','#buyers','#haul','#desk'];
+function route(){
+  const h=location.hash;const prod=PROD_HASH.includes(h)||h.startsWith('#p-')||h.startsWith('#f-');
+  $('#landView').hidden=prod;$('#produceView').hidden=!prod;
+  document.querySelectorAll('.vtabs a').forEach(a=>a.setAttribute('aria-current',(a.dataset.v==='produce')===prod?'page':'false'));
+  document.querySelectorAll('.bbar [data-tab]').forEach(a=>a.setAttribute('aria-current',(prod?(h==='#lorries'||h.startsWith('#p-')?'lorries':'produce'):'land')===a.dataset.tab?'page':'false'));
+  if(typeof drawCart==='function')drawCart();
+  if(h.startsWith('#p-')&&pools.length&&!$('#dPool').open)openPool(h.slice(3));
+  if(h.startsWith('#f-')&&produce.length&&!$('#dFarm').open)openFarm(h.slice(3));
+  return prod;
+}
+addEventListener('hashchange',route);
+function postMenu(){
+  if(db&&canWrite!==false){$('#dChoose').showModal();return}
+  if($('#produceView').hidden)openSell();else $('#farmerBtn').click();
+}
+$('#dChoose').addEventListener('click',e=>{const b=e.target.closest('[data-new]');if(!b)return;$('#dChoose').close();({land:()=>openPost(),produce:()=>openProd(),lorry:()=>openLorry(),import:()=>{$('#iForm').reset();$('#iMsg').textContent='';$('#dImport').showModal()},waiting:()=>{location.hash='#desk';setTimeout(()=>$('#desk').scrollIntoView(),60)}})[b.dataset.new]()});
+$('#bPost').onclick=postMenu;
+$('#bSaved').addEventListener('click',()=>{resetSearch();st.saved=true;render()});
+$('#sellBtn').onclick=openSell;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pool],[data-farm]');if(!t)return;if(t.dataset.pool){if($('#dFarm').open)$('#dFarm').close();openPool(t.dataset.pool)}else openFarm(t.dataset.farm)});
+$('.phero').style.setProperty('--pimg',`url("${B('86941620a4a904ab4b95b71bf525e42a')}")`);
+renderProduce();route();
+
+render();
+fetch('locations.json').then(r=>r.json()).then(d=>{
+  LOC=d;
+  const names=LOC.c.map(c=>c[0]).sort();
+  fill($('#sCounty'),names,'All 47 counties');fill($('#pCounty'),names,'Choose county');
+  ['#qCounty','#tCounty','#eCounty','#kCounty','#rCounty','#gCounty','#hCounty'].forEach(s=>fill($(s),names,'Choose county'));if(typeof gUpd==='function')gUpd();fill($('#xCounty'),names,'All counties');
+  $('#nLocal').textContent=LOC.c.reduce((s,c)=>s+c[7].length+c[7].reduce((t,l)=>t+l[1].length,0),0).toLocaleString('en-KE');
+  renderRegions();render();
+}).catch(()=>{$('#ccards').innerHTML='<p class="soft">The location directory could not load. Reload the page to try again.</p>'});
+
+(async()=>{
+  const timer=setTimeout(()=>{if(!rows.length)$('#lCount').textContent='Still loading listings…'},10000);
+  try{db=await window.claude?.use?.('db')}catch{db=null}
+  if(!db){clearTimeout(timer);$('#lCount').textContent='Sign in to Claude to see listings.';applyRole();return}
+  try{assets=await claude.use('assets')}catch{assets=null}
+  try{const u=await claude.use('user');const w=u?await u.can('data.write'):null;canWrite=w==null?null:!!w;canAdmin=!!(u&&await u.canEdit?.())}catch{canWrite=null}
+  applyRole();
+  db.collection('listings').onSnapshot(s=>{
+    if(!s.metadata.fromCache)clearTimeout(timer);
+    rows=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r&&r.title&&(canWrite===true||canAdmin||r.review!=='pending'));
+    render();fromHash();renderDesk();
+  },()=>{clearTimeout(timer);$('#lCount').textContent='Listings could not be reached right now.'});
+  db.doc('site/info').onSnapshot(s=>{site=s.exists?{...s.data()}:{};showSite()},()=>{});
+  db.collection('produce').onSnapshot(s=>{produce=s.docs.map(d=>({id:d.id,...d.data()})).filter(f=>f&&f.crop&&(canWrite===true||canAdmin||f.review!=='pending'));renderProduce();route()},()=>{});
+  db.collection('pools').onSnapshot(s=>{pools=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p&&p.crop);renderProduce();route()},()=>{});
+  if(canAdmin){db.collection('orders').onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));renderDesk()},()=>{});
+    db.collection('transporters').onSnapshot(s=>{trucks=s.docs.map(d=>({id:d.id,...d.data()}));renderDesk()},()=>{});}
+  renderDesk();
+})();
+}
+</script>
+</body>
+</html>

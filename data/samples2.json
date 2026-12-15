@@ -1,0 +1,258 @@
+{
+ "produce": {
+  "sample-potatoes": {
+   "sample": true,
+   "status": "available",
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "min": 1,
+   "crop": "Potatoes",
+   "variety": "Shangi",
+   "unit": "bag (50 kg)",
+   "price": 2600,
+   "qty": 400,
+   "ready": "2026-12-17",
+   "grade": "Grade 1",
+   "county": "Nyandarua",
+   "constituency": "Kinangop",
+   "ward": "Njabini/kiburu",
+   "area": "Njabini",
+   "desc": "Freshly harvested Shangi, sorted and packed in 50 kg bags. Good for chips and home cooking.",
+   "photos": [],
+   "credits": [],
+   "rep": false,
+   "created": 1797323216138,
+   "ref": "F018-SMP01"
+  },
+  "sample-maize": {
+   "sample": true,
+   "status": "available",
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "min": 1,
+   "crop": "Maize",
+   "variety": "Dry white maize",
+   "unit": "bag (90 kg)",
+   "price": 3600,
+   "qty": 300,
+   "ready": "2026-12-15",
+   "grade": "Grade 1",
+   "county": "Trans Nzoia",
+   "constituency": "Kiminini",
+   "ward": "Kiminini",
+   "area": "Kiminini",
+   "desc": "Dried to about 13% moisture and stored in a raised store. Moisture reading available on request.",
+   "photos": [
+    "86941620a4a904ab4b95b71bf525e42a"
+   ],
+   "credits": [
+    {
+     "by": "Cut angles",
+     "lic": "CC BY-SA 4.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Maize_and_beans_farm.jpg"
+    }
+   ],
+   "rep": true,
+   "created": 1797305216138,
+   "ref": "F026-SMP02"
+  },
+  "sample-tomatoes": {
+   "sample": true,
+   "status": "available",
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "min": 1,
+   "crop": "Tomatoes",
+   "variety": "Anna F1",
+   "unit": "crate",
+   "price": 4600,
+   "qty": 150,
+   "ready": "2026-12-16",
+   "grade": "Grade 1",
+   "county": "Kajiado",
+   "constituency": "Kajiado South",
+   "ward": "Rombo",
+   "area": "Rombo",
+   "desc": "Firm, red tomatoes from irrigated farms near Loitokitok. Picked to order.",
+   "photos": [],
+   "credits": [],
+   "rep": false,
+   "created": 1797287216138,
+   "ref": "F034-SMP03"
+  },
+  "sample-onions": {
+   "sample": true,
+   "status": "available",
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "min": 1,
+   "crop": "Onions",
+   "variety": "Red Creole",
+   "unit": "net",
+   "price": 900,
+   "qty": 600,
+   "ready": "2026-12-18",
+   "grade": "Grade 1",
+   "county": "Kajiado",
+   "constituency": "Kajiado South",
+   "ward": "Kimana",
+   "area": "Kimana",
+   "desc": "Cured red onions in 13 kg nets.",
+   "photos": [],
+   "credits": [],
+   "rep": false,
+   "created": 1797269216138,
+   "ref": "F034-SMP04"
+  },
+  "sample-avocados": {
+   "sample": true,
+   "status": "available",
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "min": 100,
+   "crop": "Avocados",
+   "variety": "Hass",
+   "unit": "kg",
+   "price": 60,
+   "qty": 5000,
+   "ready": "2026-12-20",
+   "grade": "Export grade",
+   "county": "Murang'a",
+   "constituency": "Kandara",
+   "ward": "Ithiru",
+   "area": "Ithiru",
+   "desc": "Hass avocados from smallholder farms, picked mature and graded for size.",
+   "photos": [],
+   "credits": [],
+   "rep": false,
+   "created": 1797251216138,
+   "ref": "F021-SMP05"
+  }
+ },
+ "pools": {
+  "sample-lorry-potatoes": {
+   "sample": true,
+   "coordName": "Lorry desk",
+   "coordPhone": "0700 000 000",
+   "t2": 10,
+   "t3": 50,
+   "photos": [],
+   "credits": [],
+   "crop": "Potatoes",
+   "variety": "Shangi",
+   "produceId": "sample-potatoes",
+   "unit": "bag (50 kg)",
+   "capacity": 200,
+   "reserved": 128,
+   "price1": 3200,
+   "price2": 3000,
+   "price3": 2800,
+   "fromCounty": "Nyandarua",
+   "fromCon": "Kinangop",
+   "fromWard": "Njabini/kiburu",
+   "fromArea": "Njabini",
+   "leaves": "2026-12-19",
+   "status": "open",
+   "drops": [
+    {
+     "name": "Wakulima Market",
+     "where": "Nairobi CBD",
+     "time": "Sat 6am to 10am"
+    },
+    {
+     "name": "Githurai 45",
+     "where": "Thika Road stage",
+     "time": "Sat 9am to 12pm"
+    },
+    {
+     "name": "Kitengela",
+     "where": "Town bus park",
+     "time": "Sat 11am to 2pm"
+    }
+   ],
+   "ref": "T018-SMP01",
+   "created": 1797323216138
+  },
+  "sample-lorry-maize": {
+   "sample": true,
+   "coordName": "Lorry desk",
+   "coordPhone": "0700 000 000",
+   "t2": 10,
+   "t3": 40,
+   "photos": [],
+   "credits": [],
+   "crop": "Maize",
+   "variety": "Dry white maize",
+   "produceId": "sample-maize",
+   "unit": "bag (90 kg)",
+   "capacity": 110,
+   "reserved": 46,
+   "price1": 4300,
+   "price2": 4100,
+   "price3": 3900,
+   "fromCounty": "Trans Nzoia",
+   "fromCon": "Kiminini",
+   "fromWard": "Kiminini",
+   "fromArea": "Kiminini",
+   "leaves": "2026-12-22",
+   "status": "open",
+   "drops": [
+    {
+     "name": "Kitengela",
+     "where": "Town bus park",
+     "time": "Tue 10am to 1pm"
+    },
+    {
+     "name": "Mlolongo",
+     "where": "Mombasa Road stage",
+     "time": "Tue 8am to 11am"
+    },
+    {
+     "name": "Machakos town",
+     "where": "Main bus park",
+     "time": "Tue 1pm to 4pm"
+    }
+   ],
+   "ref": "T026-SMP02",
+   "created": 1797312416138
+  },
+  "sample-lorry-tomatoes": {
+   "sample": true,
+   "coordName": "Lorry desk",
+   "coordPhone": "0700 000 000",
+   "t2": 10,
+   "t3": 40,
+   "photos": [],
+   "credits": [],
+   "crop": "Tomatoes",
+   "variety": "Anna F1",
+   "produceId": "sample-tomatoes",
+   "unit": "crate",
+   "capacity": 120,
+   "reserved": 120,
+   "price1": 5500,
+   "price2": 5200,
+   "price3": 4900,
+   "fromCounty": "Kajiado",
+   "fromCon": "Kajiado South",
+   "fromWard": "Rombo",
+   "fromArea": "Rombo",
+   "leaves": "2026-12-17",
+   "status": "full",
+   "drops": [
+    {
+     "name": "Wakulima Market",
+     "where": "Nairobi CBD",
+     "time": "Sat 6am to 10am"
+    },
+    {
+     "name": "Githurai 45",
+     "where": "Thika Road stage",
+     "time": "Sat 9am to 12pm"
+    }
+   ],
+   "ref": "T034-SMP03",
+   "created": 1797301616138
+  }
+ }
+}
