@@ -132,7 +132,9 @@ def blob(request, key):
 def page(request):
     """The land page, with the bridge script that connects it to this server."""
     html = (Path(settings.BASE_DIR) / "index.html").read_text(encoding="utf-8")
-    html = html.replace("<head>", '<head>\n<script src="/static/store/bridge.js"></script>', 1)
+    bridge = (Path(__file__).resolve().parent / "static" / "store" / "bridge.js").read_text(encoding="utf-8")
+    # Inline, so the page works even if the Web tab's static files mapping is missing.
+    html = html.replace("<head>", "<head>\n<script>\n" + bridge.replace("</", "<\\/") + "\n</script>", 1)
     return HttpResponse(html)
 
 

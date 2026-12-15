@@ -20,7 +20,7 @@ class StoreTests(TestCase):
 
     def test_page_has_the_bridge_and_a_csrf_cookie(self):
         r = self.client.get("/")
-        self.assertContains(r, "/static/store/bridge.js")
+        self.assertContains(r, "window.claude = { use:")
         self.assertContains(r, "Shamba Yetu")
         self.assertIn("csrftoken", r.cookies)
         self.assertEqual(self.client.get("/locations.json")["Content-Type"], "application/json")
