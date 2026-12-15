@@ -106,5 +106,7 @@ Then press Reload.
 Your site:     https://$HOST/
 Control panel: https://$HOST/control/
 Accounts:      https://$HOST/account/   (sellers and buyers sign up here)
+Materials:     https://$HOST/materials/ (quarry products and building materials)
+Sacco:         https://$HOST/sacco/     (savings and loans; team side at /control/sacco/)
 Pay page test: https://$HOST/pay/?amount=1000&ref=TEST
 DONE

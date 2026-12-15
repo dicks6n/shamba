@@ -2,14 +2,14 @@
 {% block title %}{% if visits %}Site visits{% else %}Orders{% endif %}{% endblock %}
 {% block content %}
 <div class="head"><div><p class="kicker">Manage</p><h1>{% if visits %}Site visits{% else %}Orders{% endif %}</h1>
-  <p class="soft" style="margin:6px 0 0">{% if visits %}Bookings for site viewings and verification visits. Check the M-Pesa code before confirming.{% else %}Basket orders from supermarkets, schools, institutions and traders, and shares on lorries.{% endif %}</p></div></div>
-{% if not visits %}<div class="toolbar"><div class="pills"><a href="?" {% if not tab %}aria-current="page"{% endif %}>All</a><a href="?tab=basket" {% if tab == "basket" %}aria-current="page"{% endif %}>Basket orders</a><a href="?tab=lorry" {% if tab == "lorry" %}aria-current="page"{% endif %}>Lorry shares</a></div></div>{% endif %}
+  <p class="soft" style="margin:6px 0 0">{% if visits %}Bookings for site viewings and verification visits. Check the M-Pesa code before confirming.{% else %}Basket orders from supermarkets, schools, institutions and traders, shares on lorries, and building materials.{% endif %}</p></div></div>
+{% if not visits %}<div class="toolbar"><div class="pills"><a href="?" {% if not tab %}aria-current="page"{% endif %}>All</a><a href="?tab=basket" {% if tab == "basket" %}aria-current="page"{% endif %}>Basket orders</a><a href="?tab=lorry" {% if tab == "lorry" %}aria-current="page"{% endif %}>Lorry shares</a><a href="?tab=material" {% if tab == "material" %}aria-current="page"{% endif %}>Materials</a></div></div>{% endif %}
 <div class="rows">
 {% for r in rows %}
   <article class="card row noimg">
     <div>
       <h3>{{ r.name|default:"No name" }} {% if r.phone %}<a class="soft small" href="tel:{{ r.phone }}" style="font-weight:600">{{ r.phone }}</a>{% endif %}</h3>
-      <div class="meta"><span class="badge">{% if r.kind == "basket" %}Basket order{% elif r.kind == "visit" %}Site visit{% else %}Lorry share{% endif %}</span>{% if r.created %}<span>{{ r.created|date:"j M Y, H:i" }}</span>{% endif %}</div>
+      <div class="meta"><span class="badge">{% if r.kind == "basket" %}Basket order{% elif r.kind == "material" %}Building materials{% elif r.kind == "visit" %}Site visit{% else %}Lorry share{% endif %}</span>{% if r.created %}<span>{{ r.created|date:"j M Y, H:i" }}</span>{% endif %}</div>
       <p style="margin:8px 0 0">{{ r.sub }}</p>
       {% if r.note %}<p class="soft small" style="margin:6px 0 0">Note: {{ r.note }}</p>{% endif %}
       {% if visits %}<div class="meta" style="margin-top:8px">{% if r.fee %}<span>Fee {{ r.fee }}</span>{% endif %}

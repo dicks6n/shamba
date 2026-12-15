@@ -1,0 +1,46 @@
+{% extends "control/base.html" %}{% load humanize %}
+{% block title %}{{ m.name }} · Sacco{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker"><a href="/control/sacco/">Sacco</a></p><h1>{{ m.name }}</h1>
+  <p class="soft" style="margin:6px 0 0">{{ m.number }} · <a href="tel:{{ m.phone }}">{{ m.phone }}</a> · ID {{ m.id_number|default:"not given" }} · next of kin {{ m.kin|default:"–" }} {{ m.kin_phone }} · joined {{ m.joined|date:"j M Y" }}</p></div>
+  <span class="sp"></span>
+  <form method="post">{% csrf_token %}{% if m.status == "active" %}<input type="hidden" name="do" value="suspended"><button class="btn ghost sm">Suspend</button>{% else %}<input type="hidden" name="do" value="active"><button class="btn ok sm">Activate</button>{% endif %}</form></div>
+<div class="stats">
+  <div class="card stat"><b>KES {{ st.savings|intcomma }}</b><span>Savings</span></div>
+  <div class="card stat"><b>KES {{ st.sales6|intcomma }}</b><span>Sales, 6 months</span></div>
+  <div class="card stat"><b>{{ st.score }} · {{ st.grade }}</b><span>Loan score</span></div>
+  <div class="card stat"><b>KES {{ st.limit|intcomma }}</b><span>Loan limit</span></div>
+  <div class="card stat"><b>KES {{ st.owed|intcomma }}</b><span>Owes{% if st.overdue %}, overdue{% endif %}</span></div>
+</div>
+<section class="card pad" style="display:grid;gap:8px"><h2>Score</h2>
+  {% for name, got, of, why in st.parts %}<div class="meta"><b style="color:var(--ink);min-width:170px">{{ name }}</b><span>{{ got }} / {{ of }}</span><span>{{ why }}</span></div>{% endfor %}
+  {% if st.why_not %}<p class="soft small" style="margin:4px 0 0">Can't borrow yet: {{ st.why_not|join:" " }}</p>{% endif %}
+</section>
+<div class="grid">
+  <form method="post" class="card pad" style="display:grid;gap:10px">{% csrf_token %}<input type="hidden" name="do" value="deposit"><h2>Record a deposit</h2>
+    <p class="soft small" style="margin:0">For cash or bank. M-Pesa Pay now deposits record themselves.</p>
+    <label class="f">Amount (KES)<input name="amount" type="number" min="1" required></label>
+    <label class="f">Receipt or bank code<input name="receipt"></label><label class="f">Note<input name="note"></label>
+    <button class="btn">Record deposit</button></form>
+  <form method="post" class="card pad" style="display:grid;gap:10px">{% csrf_token %}<input type="hidden" name="do" value="sale"><h2>Record a sale</h2>
+    <p class="soft small" style="margin:0">For sales made off the site. Site sales record themselves when marked sold or delivered.</p>
+    <label class="f">Amount (KES)<input name="amount" type="number" min="1" required></label>
+    <label class="f">What was sold<input name="note" required></label><label class="f">Date<input name="date" type="date" value="{{ today }}"></label>
+    <button class="btn">Record sale</button></form>
+</div>
+<section class="card pad" style="display:grid;gap:10px"><h2>Loans</h2>
+  {% for ln in loans %}<div class="meta"><b style="color:var(--ink)">KES {{ ln.amount|intcomma }} · {{ ln.months }} months</b><span class="badge">{{ ln.get_status_display }}</span><span>{{ ln.purpose }}</span><span>Applied {{ ln.applied|date:"j M Y" }}</span>{% if ln.disbursed_ref %}<span>Sent {{ ln.disbursed_ref }}</span>{% endif %}{% if ln.status == "disbursed" %}<span>Left KES {{ ln.balance|intcomma }}</span>{% endif %}{% if ln.decided_by %}<span>by {{ ln.decided_by }}</span>{% endif %}</div>
+    {% for p in ln.repayments.all %}<div class="meta" style="padding-left:18px"><span>Repaid KES {{ p.amount|intcomma }}</span><span>{{ p.created|date:"j M Y" }}</span><span>{{ p.receipt }}</span><span>{{ p.by }}</span></div>{% endfor %}
+  {% empty %}<p class="soft" style="margin:0">No loans.</p>{% endfor %}
+</section>
+<div class="grid">
+<section class="card pad" style="display:grid;gap:10px;align-content:start"><h2>Savings</h2>
+  <div class="tablewrap"><table><thead><tr><th>Date</th><th>What</th><th>KES</th><th>Code</th></tr></thead><tbody>
+  {% for e in entries %}<tr><td>{{ e.created|date:"j M Y" }}</td><td>{{ e.get_kind_display }} <small class="soft">{{ e.get_via_display }}{% if e.status != "done" %} · {{ e.get_status_display }}{% endif %}</small></td><td>{% if e.kind == "withdrawal" %}−{% endif %}{{ e.amount|intcomma }}</td><td>{{ e.receipt }}</td></tr>{% empty %}<tr><td colspan="4" class="soft">None yet.</td></tr>{% endfor %}
+  </tbody></table></div></section>
+<section class="card pad" style="display:grid;gap:10px;align-content:start"><h2>Sales</h2>
+  <div class="tablewrap"><table><thead><tr><th>Date</th><th>Sale</th><th>KES</th><th></th></tr></thead><tbody>
+  {% for s in sales %}<tr><td>{{ s.date|date:"j M Y" }}</td><td>{{ s.title }} <small class="soft">{{ s.get_source_display }}</small></td><td>{{ s.amount|intcomma }}</td><td>{% if s.source == "team" %}<form method="post">{% csrf_token %}<input type="hidden" name="do" value="delsale"><input type="hidden" name="id" value="{{ s.pk }}"><button class="btn ghost sm" style="min-height:28px;padding:2px 8px">Remove</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="4" class="soft">None yet.</td></tr>{% endfor %}
+  </tbody></table></div></section>
+</div>
+{% endblock %}

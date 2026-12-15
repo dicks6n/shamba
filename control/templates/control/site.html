@@ -17,7 +17,11 @@
     {% for f in fields|slice:"5:10" %}<label class="f {% if f.key == 'payLink' %}wide{% endif %}">{{ f.label }}<input name="{{ f.key }}" value="{{ f.value }}"{% if f.type == "number" %} type="number" min="0" step="50"{% endif %}>{% if f.key == "payLink" %}<small class="soft" style="font-weight:500">Gives buyers a Pay now button. {amount} and {ref} are filled in. Must start with https://</small>{% endif %}</label>{% endfor %}
   </div></fieldset>
   <fieldset><legend>Paid posting</legend><div class="grid">
-    {% for f in fields|slice:"10:" %}<label class="f">{{ f.label }}<input name="{{ f.key }}" value="{{ f.value }}" type="number" min="0" step="1"></label>{% endfor %}
+    {% for f in fields|slice:"10:16" %}<label class="f">{{ f.label }}<input name="{{ f.key }}" value="{{ f.value }}" type="number" min="0" step="1"></label>{% endfor %}
+  </div></fieldset>
+  <fieldset><legend>Sacco: savings and loans</legend><div class="grid">
+    {% for f in fields|slice:"16:" %}<label class="f">{{ f.label }}<input name="{{ f.key }}" value="{{ f.value }}"{% if f.type == "number" %} type="number" min="0" step="any"{% endif %} placeholder="{% if f.type == 'number' %}default{% endif %}"></label>{% endfor %}
+    <p class="soft small wide" style="margin:0">Loan limit = savings × the times above + the % of the member's sales in the last 6 months, up to the biggest loan. Leave a box empty to use the default.</p>
   </div></fieldset>
   <div class="toolbar"><button class="btn" type="submit">Save details</button></div>
 </form>

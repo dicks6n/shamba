@@ -1,0 +1,62 @@
+{% extends "members/base.html" %}{% load humanize %}
+{% block title %}{% if cat_name %}{{ cat_name }}{% else %}Building materials{% endif %}{% endblock %}
+{% block brandsub %}Building materials{% endblock %}
+{% block extrastyle %}{{ block.super }}
+.secnav{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;justify-self:start;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.secnav a{flex:none;white-space:nowrap;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px}
+.secnav a[aria-current]{background:var(--green);color:#fff}
+.hero{background:var(--green);color:#fff;border-radius:20px;padding:clamp(22px,4vw,40px);display:grid;gap:12px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,4vw,44px)}
+.hero p{margin:0;max-width:60ch;color:#cfe3d3;font-size:17px}
+.hero .row{display:flex;flex-wrap:wrap;gap:8px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.cats a{flex:none;display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:14px}
+.cats a[aria-current]{background:var(--green);border-color:var(--green);color:#fff}
+.cats a small{opacity:.7}
+.filters{display:grid;grid-template-columns:1fr 220px auto;gap:8px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mcard{overflow:hidden;text-decoration:none;display:grid;transition:transform .15s}
+.mcard:hover{transform:translateY(-2px)}
+.mcard .pic{aspect-ratio:16/10;background:var(--tint)}
+.mcard .pic img,.mcard .pic svg{width:100%;height:100%;object-fit:cover;display:block}
+.mcard .txt{padding:14px 16px;display:grid;gap:4px}
+.mcard .price{font-size:20px}
+.mcard .price small{font-family:Figtree,sans-serif;font-weight:600;font-size:13px;color:var(--soft)}
+.tag{justify-self:start;font-size:12px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:700px){.secnav a{padding:7px 12px;font-size:14px}.filters{grid-template-columns:1fr 1fr}.filters .btn{grid-column:1/-1}}
+{% endblock %}
+{% block content %}
+<nav class="secnav" aria-label="Sections"><a href="/">Land</a><a href="/#produce">Farm produce</a><a href="/materials/" aria-current="page">Building materials</a><a href="/sacco/">Sacco</a></nav>
+<section class="hero">
+  <p class="kicker" style="color:var(--sun);margin:0">Build on your land</p>
+  <h1>Building materials, from the quarry to your site</h1>
+  <p>Ballast, hardcore, machine-cut stones, sand, quarry dust and murram straight from quarries, plus blocks, cement, steel and roofing. Order for delivery or pick up yourself.</p>
+  <div class="row"><a class="btn sun" href="/account/sell/materials/">Sell materials</a><a class="btn ghost" style="color:#fff" href="?cat=quarry">Quarry products</a></div>
+</section>
+<div class="cats" role="navigation" aria-label="Materials">
+  <a href="?{% if county %}county={{ county|urlencode }}{% endif %}" {% if not cat %}aria-current="page"{% endif %}>All <small>{{ total }}</small></a>
+  <a href="?cat=quarry{% if county %}&amp;county={{ county|urlencode }}{% endif %}" {% if cat == "quarry" %}aria-current="page"{% endif %}>Quarry products</a>
+  {% for c in cats %}<a href="?cat={{ c.key }}{% if county %}&amp;county={{ county|urlencode }}{% endif %}" {% if cat == c.key %}aria-current="page"{% endif %}>{{ c.name }}{% if c.n %} <small>{{ c.n }}</small>{% endif %}</a>{% endfor %}
+</div>
+<form class="filters" method="get">{% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
+  <input name="q" value="{{ q }}" placeholder="Search, e.g. 3/4 ballast, 9x9 stones" aria-label="Search materials">
+  <select name="county" aria-label="County"><option value="">All counties</option>{% for c in counties %}<option {% if c == county %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <button class="btn dark" type="submit">Search</button>
+</form>
+<p class="soft" style="margin:0">{{ items|length }} listing{{ items|length|pluralize }}{% if cat_name %} in {{ cat_name|lower }}{% endif %}{% if county %} in {{ county }}{% endif %}</p>
+<div class="mgrid">
+{% for i in items %}
+  <a class="card mcard" href="/materials/{{ i.id }}/">
+    <div class="pic">{% if i.photo %}<img src="{{ i.photo }}" alt="" loading="lazy">{% else %}{{ i.art }}{% endif %}</div>
+    <div class="txt">
+      <span class="tag">{{ i.cat }}{% if i.x.status == "soldout" %} · sold out{% endif %}</span>
+      <h3>{{ i.x.title }}</h3>
+      <span class="price">KES {{ i.x.price|intcomma }} <small>/ {{ i.x.unit }}</small></span>
+      <span class="soft small">{{ i.where }}{% if i.delivery %} · {{ i.delivery }}{% endif %}</span>
+    </div>
+  </a>
+{% empty %}
+  <div class="card empty" style="grid-column:1/-1">No materials here yet. {% if cat or county or q %}<a href="/materials/">Show all</a> or {% endif %}<a href="/account/sell/materials/">list yours</a>.</div>
+{% endfor %}
+</div>
+{% endblock %}

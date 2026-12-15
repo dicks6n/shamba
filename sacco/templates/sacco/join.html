@@ -1,0 +1,15 @@
+{% extends "members/base.html" %}{% load humanize %}
+{% block title %}Join {{ r.name }}{% endblock %}
+{% block brandsub %}{{ r.name }}{% endblock %}
+{% block content %}
+<form method="post" class="card pad narrow" style="display:grid;gap:14px">{% csrf_token %}
+  <p class="kicker" style="margin:0"><a href="/sacco/">{{ r.name }}</a></p>
+  <h1>Join the Sacco</h1>
+  <p class="soft" style="margin:0">You join as {{ user.get_full_name|default:user.username }}. {% if r.saccoFee %}The joining fee is KES {{ r.saccoFee|intcomma }}, paid by M-Pesa next.{% else %}Joining is free.{% endif %}</p>
+  <label class="f">National ID number<input name="id_number" inputmode="numeric" required maxlength="20"></label>
+  <label class="f">Next of kin<input name="kin" required maxlength="120" placeholder="Full name"></label>
+  <label class="f">Next of kin phone<input name="kin_phone" type="tel" required maxlength="20"></label>
+  <label class="check"><input type="checkbox" name="agree" required> I agree to the Sacco rules: savings are held as security while I have a loan, and the team may check my sales and ID.</label>
+  <button class="btn" type="submit">Join{% if r.saccoFee %} and pay KES {{ r.saccoFee|intcomma }}{% endif %}</button>
+</form>
+{% endblock %}

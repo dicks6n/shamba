@@ -1,9 +1,9 @@
 {% extends "members/base.html" %}
-{% block title %}{% if what == "land" %}Post land{% else %}Post produce{% endif %}{% endblock %}
+{% block title %}{% if what == "land" %}Post land{% elif what == "materials" %}Post building materials{% else %}Post produce{% endif %}{% endblock %}
 {% block content %}
-<div class="head"><div><p class="kicker"><a href="/account/">My account</a></p><h1>{% if what == "land" %}Sell or lease your land{% else %}Sell your harvest{% endif %}</h1>
+<div class="head"><div><p class="kicker"><a href="/account/">My account</a></p><h1>{% if what == "land" %}Sell or lease your land{% elif what == "materials" %}Sell building materials{% else %}Sell your harvest{% endif %}</h1>
   <p class="soft" style="margin:6px 0 0">{% if what == "land" %}Our team checks every plot in four steps before it goes live, so buyers know it is genuine.{% else %}Our team approves each listing before buyers see it.{% endif %}</p></div><span class="sp"></span>
-  <div class="pills"><a href="/account/sell/land/" {% if what == "land" %}aria-current="page"{% endif %}>Land</a><a href="/account/sell/produce/" {% if what == "produce" %}aria-current="page"{% endif %}>Produce</a></div></div>
+  <div class="pills"><a href="/account/sell/land/" {% if what == "land" %}aria-current="page"{% endif %}>Land</a><a href="/account/sell/produce/" {% if what == "produce" %}aria-current="page"{% endif %}>Produce</a><a href="/account/sell/materials/" {% if what == "materials" %}aria-current="page"{% endif %}>Materials</a></div></div>
 {% if not status.can %}<section class="card pad" style="display:grid;gap:10px"><h2>{{ status.why }}</h2><p class="soft" style="margin:0">Choose a plan to keep posting.</p>{% include "members/_plans.html" %}</section>{% endif %}
 <form method="post" enctype="multipart/form-data" class="card pad" style="display:grid;gap:18px">
   {% csrf_token %}
@@ -29,6 +29,24 @@
     <label class="f wide">Description<textarea name="desc">{{ data.desc }}</textarea></label>
     <label class="f">You are the<select name="role"><option value="owner">Registered owner</option><option value="agent">Agent with the owner's authority</option><option value="family">Family member with authority</option></select></label>
   </div>
+  {% elif what == "materials" %}
+  <div class="grid">
+    <label class="f">Category<select name="cat" id="mCat">{% for c in cats %}<option value="{{ c.0 }}" data-unit="{{ c.2 }}" {% if data.cat == c.0 %}selected{% endif %}>{{ c.1 }}{% if c.3 %} (quarry){% endif %}</option>{% endfor %}</select></label>
+    <label class="f wide">Title<input name="title" required value="{{ data.title }}" placeholder="e.g. 3/4 inch ballast from Mlolongo quarry"></label>
+    <label class="f">Size or grade<input name="grade" value="{{ data.grade }}" placeholder="e.g. 9x9 inch, 3/4, river sand"></label>
+    <label class="f">Price per unit (KES)<input name="price" type="number" min="0" step="any" required value="{{ data.price }}"></label>
+    <label class="f">Unit<input name="unit" id="mUnit" required value="{{ data.unit }}" placeholder="e.g. tonne, lorry (18 t), piece"></label>
+    <label class="f">Smallest order<input name="min" type="number" min="0" step="any" value="{{ data.min }}"></label>
+    <label class="f">Available<input name="stock" value="{{ data.stock }}" placeholder="e.g. 200 tonnes a week"></label>
+    <label class="f">Delivery<select name="delivery">{% for k, l in deliveries %}<option value="{{ k }}" {% if data.delivery == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+    <label class="f">Transport details<input name="deliveryNote" value="{{ data.deliveryNote }}" placeholder="e.g. Tipper delivers within Nairobi, KES 4,000"></label>
+    <label class="f">County<input name="county" list="counties" required value="{{ data.county }}" autocomplete="off"></label>
+    <label class="f">Constituency<input name="constituency" value="{{ data.constituency }}"></label>
+    <label class="f">Ward<input name="ward" value="{{ data.ward }}"></label>
+    <label class="f">Quarry, yard or town<input name="area" value="{{ data.area }}"></label>
+    <label class="f wide">Description<textarea name="desc">{{ data.desc }}</textarea></label>
+  </div>
+  <script>(function(){const c=document.getElementById('mCat'),u=document.getElementById('mUnit');c.addEventListener('change',()=>{u.value=c.selectedOptions[0].dataset.unit})})();</script>
   {% else %}
   <div class="grid">
     <label class="f">Crop<input name="crop" required value="{{ data.crop }}" placeholder="e.g. Potatoes"></label>

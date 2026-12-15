@@ -254,7 +254,7 @@ legend{font-weight:800;padding:0 6px;font-family:Archivo,sans-serif}
 .vtabs a[aria-current=page]{background:#fff;color:var(--green)}
 .bbar{display:none}
 @media(max-width:760px){
- .bbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ .bbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
  .bbar a,.bbar button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;color:var(--soft);background:none;border:0;min-height:56px;padding:2px}
  .bbar svg{width:24px;height:24px}
  .bbar [aria-current=page]{color:var(--red)}
@@ -418,6 +418,7 @@ body:has(.cartbar:not([hidden])) .toast{bottom:96px}
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9 M18 12v3 M15 12v2" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-blocks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 20h18M4 20v-5h7v5M13 20v-5h7v5M8 15v-5h8v5"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2 6h12v10H2z M14 9h4l3 3.5V16h-7z"/><circle cx="6" cy="17.5" r="2" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17.5" r="2" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-basket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 10h18l-2 10H5z M8 10l3-6 M16 10l-3-6 M9 14v3 M12 14v3 M15 14v3"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
@@ -434,7 +435,7 @@ body:has(.cartbar:not([hidden])) .toast{bottom:96px}
       <svg id="brandSvg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f2b705"/><circle cx="27.5" cy="12.5" r="5" fill="#b8461f"/><path d="M0 24.5C9 19 18 17.5 40 21.5V40H0z" fill="#0f3a2a"/><path d="M3 32.5c8-4.6 17-6.2 34-3.6M9 39c6-3.2 13-4.4 31-2.6M2 27.6c9-4.9 18-6 36-3" fill="none" stroke="#f2b705" stroke-width="1.8" stroke-linecap="round"/></svg><img id="brandImg" alt="" hidden>
       <span id="brandName">Shamba Yetu Lands</span>
     </a>
-    <div class="vtabs"><a href="#top" data-v="land" aria-current="page">Land</a><a href="#produce" data-v="produce">Farm produce</a></div>
+    <div class="vtabs"><a href="#top" data-v="land" aria-current="page">Land</a><a href="#produce" data-v="produce">Farm produce</a><a href="/materials/">Building materials</a><a href="/sacco/">Sacco</a></div>
     <div class="links">
       <a href="#locations" class="hide-s">Counties</a>
       <a href="#listings" class="savedlink" id="savedLink" aria-label="Saved plots"><svg width="18" height="18" aria-hidden="true"><use href="#i-heart"/></svg><b id="savedN">0</b></a>
@@ -1113,6 +1114,7 @@ body:has(.cartbar:not([hidden])) .toast{bottom:96px}
   <a href="#top" data-tab="land"><svg aria-hidden="true"><use href="#i-home"/></svg>Land</a>
   <a href="#farmproduce" data-tab="produce"><svg aria-hidden="true"><use href="#i-basket"/></svg>Order</a>
   <a href="#lorries" data-tab="lorries"><svg aria-hidden="true"><use href="#i-truck"/></svg>Lorries</a>
+  <a href="/materials/"><svg aria-hidden="true"><use href="#i-blocks"/></svg>Materials</a>
   <a href="#listings" id="bSaved"><svg aria-hidden="true"><use href="#i-heart"/></svg>Saved</a>
   <button type="button" class="postb" id="bPost"><svg aria-hidden="true"><use href="#i-plus"/></svg>Post</button>
 </div>
@@ -2050,7 +2052,7 @@ const PROD_HASH=['#produce','#lorries','#farmproduce','#dropoffs','#buyers','#ha
 function route(){
   const h=location.hash;const prod=PROD_HASH.includes(h)||h.startsWith('#p-')||h.startsWith('#f-');
   $('#landView').hidden=prod;$('#produceView').hidden=!prod;
-  document.querySelectorAll('.vtabs a').forEach(a=>a.setAttribute('aria-current',(a.dataset.v==='produce')===prod?'page':'false'));
+  document.querySelectorAll('.vtabs a[data-v]').forEach(a=>a.setAttribute('aria-current',(a.dataset.v==='produce')===prod?'page':'false'));
   document.querySelectorAll('.bbar [data-tab]').forEach(a=>a.setAttribute('aria-current',(prod?(h==='#lorries'||h.startsWith('#p-')?'lorries':'produce'):'land')===a.dataset.tab?'page':'false'));
   if(typeof drawCart==='function')drawCart();
   if(h.startsWith('#p-')&&pools.length&&!$('#dPool').open)openPool(h.slice(3));

@@ -1,0 +1,28 @@
+{% extends "members/base.html" %}{% load humanize %}
+{% block title %}{{ r.name }}{% endblock %}
+{% block brandsub %}{{ r.name }}{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "sacco/_style.html" %}{% endblock %}
+{% block content %}
+<section class="shero">
+  <p class="kicker" style="color:var(--sun);margin:0">{{ r.name }}</p>
+  <h1>Save as you sell. Borrow to grow.</h1>
+  <p>Every plot, harvest and load of building materials you sell through the site is recorded. Save through M-Pesa, and the more you save and sell, the bigger the loan you can get.</p>
+  <div class="row">{% if user.is_authenticated %}<a class="btn sun" href="/sacco/join/">Join the Sacco</a>{% else %}<a class="btn sun" href="/account/signup/?next=/sacco/join/">Create an account and join</a><a class="btn ghost" style="color:#fff" href="/account/login/?next=/sacco/">Log in</a>{% endif %}</div>
+</section>
+<div class="steps">
+  <div class="card"><b>1</b><h3>Join</h3><p class="soft" style="margin:0">Get a member number{% if r.saccoFee %} for a one-time KES {{ r.saccoFee|intcomma }} joining fee{% else %}. Joining is free{% endif %}.</p></div>
+  <div class="card"><b>2</b><h3>Save</h3><p class="soft" style="margin:0">Save any amount from KES 10 with M-Pesa. It is recorded the moment you pay.</p></div>
+  <div class="card"><b>3</b><h3>Sell</h3><p class="soft" style="margin:0">Land, produce and materials you sell here build your record automatically.</p></div>
+  <div class="card"><b>4</b><h3>Borrow</h3><p class="soft" style="margin:0">After {{ r.saccoMinMonths }} months, borrow up to {{ r.saccoTimes }}× your savings plus {{ r.saccoSalesPct }}% of your last 6 months' sales.</p></div>
+</div>
+<section class="card pad" style="display:grid;gap:10px">
+  <h2>How loans work</h2>
+  <ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+    <li>Save at least KES {{ r.saccoMinSave|intcomma }} and be a member for {{ r.saccoMinMonths }} months.</li>
+    <li>Your loan score (0 to 100) looks at your savings, your sales on the site, how often you save, how long you have been a member and how you repaid before.</li>
+    <li>Interest is {{ r.saccoRate }}% a month on the amount borrowed, for up to {{ r.saccoMaxMonths }} months. Loans go up to KES {{ r.saccoMax|intcomma }}.</li>
+    <li>Our team reviews every application and sends the money to your M-Pesa. Repay any time with Pay now.</li>
+    <li>Your savings stay as security while you have a loan.</li>
+  </ul>
+</section>
+{% endblock %}

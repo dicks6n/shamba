@@ -1,0 +1,49 @@
+{% extends "control/base.html" %}{% load humanize %}
+{% block title %}Sacco{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker">Manage</p><h1>{{ r.name }}</h1>
+  <p class="soft" style="margin:6px 0 0">Savings, sales records and loans. Members join at <a href="/sacco/">/sacco/</a>. Change the loan rules in <a href="/control/site/">Business details</a>.</p></div></div>
+<div class="stats">{% for label, v in stats %}<div class="card stat"><b>{{ v }}</b><span>{{ label }}</span></div>{% endfor %}</div>
+
+<section class="card pad" style="display:grid;gap:12px">
+  <h2>Loan applications</h2>
+  {% for ln in loans %}<article class="card row noimg"><div>
+    <h3><a href="/control/sacco/m/{{ ln.member.pk }}/">{{ ln.member.name }}</a> <span class="soft small">{{ ln.member.number }} · {{ ln.member.phone }}</span></h3>
+    <div class="meta"><span class="badge wait">{{ ln.get_status_display }}</span><span>KES {{ ln.amount|intcomma }} over {{ ln.months }} months at {{ ln.rate }}%</span><span>Score {{ ln.score }} · limit KES {{ ln.limit|intcomma }}</span><span>{{ ln.applied|date:"j M Y" }}</span></div>
+    <p style="margin:8px 0 0">For: {{ ln.purpose }}</p></div>
+    <div class="side-actions">
+      {% if ln.status == "applied" %}<form method="post" action="/control/sacco/loan/{{ ln.pk }}/" class="inline">{% csrf_token %}<input type="hidden" name="do" value="approve"><input name="amount" type="number" value="{{ ln.amount }}" style="width:120px" aria-label="Amount to approve"><button class="btn ok sm">Approve</button></form>
+      {% else %}<form method="post" action="/control/sacco/loan/{{ ln.pk }}/" class="inline">{% csrf_token %}<input type="hidden" name="do" value="disburse"><input name="receipt" placeholder="M-Pesa code sent" style="width:150px" required aria-label="M-Pesa code"><button class="btn sm">Mark sent</button></form>{% endif %}
+      <form method="post" action="/control/sacco/loan/{{ ln.pk }}/" class="inline">{% csrf_token %}<input type="hidden" name="do" value="reject"><input name="note" placeholder="Reason (member sees it)" style="width:180px" aria-label="Reason"><button class="btn ghost sm">Turn down</button></form>
+    </div></article>
+  {% empty %}<p class="soft" style="margin:0">No applications waiting.</p>{% endfor %}
+</section>
+
+<section class="card pad" style="display:grid;gap:12px">
+  <h2>Withdrawal requests</h2>
+  {% for e in withdrawals %}<article class="card row noimg"><div>
+    <h3><a href="/control/sacco/m/{{ e.member.pk }}/">{{ e.member.name }}</a> <span class="soft small">{{ e.member.number }} · {{ e.member.phone }}</span></h3>
+    <div class="meta"><span>KES {{ e.amount|intcomma }}</span><span>{{ e.created|date:"j M Y, H:i" }}</span>{% if e.note %}<span>{{ e.note }}</span>{% endif %}</div></div>
+    <div class="side-actions">
+      <form method="post" action="/control/sacco/entry/{{ e.pk }}/" class="inline">{% csrf_token %}<input type="hidden" name="do" value="paid"><input name="receipt" placeholder="M-Pesa code sent" style="width:150px" required aria-label="M-Pesa code"><button class="btn ok sm">Mark sent</button></form>
+      <form method="post" action="/control/sacco/entry/{{ e.pk }}/">{% csrf_token %}<input type="hidden" name="do" value="reject"><button class="btn ghost sm">Turn down</button></form>
+    </div></article>
+  {% empty %}<p class="soft" style="margin:0">No requests waiting.</p>{% endfor %}
+</section>
+
+{% if running %}<section class="card pad" style="display:grid;gap:12px">
+  <h2>Running loans</h2>
+  <div class="tablewrap"><table><thead><tr><th>Member</th><th>Loan</th><th>Due</th><th>Left</th><th>Record a repayment</th></tr></thead><tbody>
+  {% for ln in running %}<tr><td><a href="/control/sacco/m/{{ ln.member.pk }}/">{{ ln.member.name }}</a><br><small class="soft">{{ ln.member.number }}</small></td><td>KES {{ ln.amount|intcomma }} · {{ ln.months }} mo</td><td>{{ ln.due|date:"j M Y" }}{% if ln.overdue %} <span class="badge red">Overdue</span>{% endif %}</td><td><b>KES {{ ln.balance|intcomma }}</b></td>
+    <td><form method="post" action="/control/sacco/loan/{{ ln.pk }}/" class="inline">{% csrf_token %}<input type="hidden" name="do" value="repay"><input name="amount" type="number" min="1" placeholder="KES" style="width:100px" required aria-label="Amount"><input name="receipt" placeholder="Code" style="width:110px" aria-label="Code"><button class="btn light sm">Record</button></form></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>{% endif %}
+
+<section class="card pad" style="display:grid;gap:12px">
+  <div class="head"><h2>Members</h2><span class="sp"></span><form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Number, name or phone" aria-label="Search members"><button class="btn dark sm">Search</button></form></div>
+  {% if rows %}<div class="tablewrap"><table><thead><tr><th>Member</th><th>Savings</th><th>Sales, 6 months</th><th>Score</th><th>Loan limit</th><th>Owes</th></tr></thead><tbody>
+  {% for x in rows %}<tr><td><a href="/control/sacco/m/{{ x.m.pk }}/"><b>{{ x.m.name }}</b></a><br><small class="soft">{{ x.m.number }} · {{ x.m.phone }}{% if x.m.status != "active" %} · {{ x.m.get_status_display }}{% endif %}</small></td>
+    <td>KES {{ x.st.savings|intcomma }}</td><td>KES {{ x.st.sales6|intcomma }}</td><td><b>{{ x.st.score }}</b> <span class="badge">{{ x.st.grade }}</span></td><td>KES {{ x.st.limit|intcomma }}</td><td>{% if x.st.owed %}KES {{ x.st.owed|intcomma }}{% if x.st.overdue %} <span class="badge red">Overdue</span>{% endif %}{% else %}–{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<p class="soft" style="margin:0">No members yet.</p>{% endif %}
+</section>
+{% endblock %}

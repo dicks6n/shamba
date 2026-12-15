@@ -2,8 +2,10 @@
 {% block title %}My account{% endblock %}
 {% block content %}
 <div class="head"><div><p class="kicker">My account</p><h1>Hello, {{ user.get_short_name|default:phone }}</h1><p class="soft" style="margin:6px 0 0">{{ phone }}{% if profile %} · {{ profile.get_role_display }}{% endif %} · <a href="/account/password/">Change password</a></p></div><span class="sp"></span>
-  <a class="btn" href="/account/sell/land/">Post land</a><a class="btn light" href="/account/sell/produce/">Post produce</a></div>
+  <a class="btn" href="/account/sell/land/">Post land</a><a class="btn light" href="/account/sell/produce/">Post produce</a><a class="btn light" href="/account/sell/materials/">Post materials</a></div>
 
+{% if sacco %}<a class="card pad" href="/sacco/" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;text-decoration:none"><h2>{{ sacco.name }}</h2><span>Savings <b>KES {{ sacco.savings|intcomma }}</b></span><span>Loan limit <b>KES {{ sacco.limit|intcomma }}</b></span><span>Score <b>{{ sacco.score }}</b></span><span class="sp" style="flex:1"></span><span class="btn sun sm">Open Sacco</span></a>
+{% else %}<a class="card pad" href="/sacco/" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;text-decoration:none"><div><h2>Save and get loans as you sell</h2><p class="soft" style="margin:4px 0 0">Join our Sacco. Your sales on the site raise your loan limit.</p></div><span class="sp" style="flex:1"></span><span class="btn sun sm">Join the Sacco</span></a>{% endif %}
 <section class="card pad" style="display:grid;gap:12px">
   <div class="head"><h2>My posts</h2><span class="sp"></span><span class="badge {% if posting.can %}ok{% else %}wait{% endif %}">{{ posting.why }}</span></div>
   {% if posts %}<div class="list">{% for p in posts %}
@@ -28,7 +30,7 @@
 </section>
 <section class="card pad" style="display:grid;gap:12px;align-content:start">
   <h2>My orders</h2>
-  {% for o in orders %}<div class="card item nophoto"><div><b>{% if o.x.kind == "basket" %}Basket order{% if o.x.total %}, KES {{ o.x.total|intcomma }}{% endif %}{% else %}Lorry share: {{ o.x.qty }} units{% endif %}</b>
+  {% for o in orders %}<div class="card item nophoto"><div><b>{% if o.x.kind == "basket" %}Basket order{% if o.x.total %}, KES {{ o.x.total|intcomma }}{% endif %}{% elif o.x.kind == "material" %}{{ o.x.qty }} {{ o.x.unit }} {{ o.x.title }}{% if o.x.total %}, KES {{ o.x.total|intcomma }}{% endif %}{% else %}Lorry share: {{ o.x.qty }} units{% endif %}</b>
     <div class="meta"><span>{{ o.created|date:"j M Y" }}</span>{% if o.x.drop %}<span>Drop-off {{ o.x.drop }}</span>{% endif %}</div>
     <div class="meta"><span class="badge {% if o.x.status == 'delivered' or o.x.status == 'collected' or o.x.status == 'paid' %}ok{% elif o.x.status == 'cancelled' %}red{% else %}wait{% endif %}">{{ o.status }}</span></div></div></div>
   {% empty %}<p class="soft" style="margin:0">No orders yet. Orders placed with your phone number show here.</p>{% endfor %}

@@ -74,6 +74,19 @@ FIELDS = {
         ("status", "Status", "select", LORRY_STATUS),
         ("coordName", "Coordinator name", "text", None), ("coordPhone", "Coordinator phone", "tel", None),
     ],
+    "materials": [
+        ("cat", "Category", "select", None), ("title", "Title", "text", None),
+        ("grade", "Size or grade", "text", None), ("price", "Price (KES per unit)", "number", None),
+        ("unit", "Unit", "text", None), ("min", "Smallest order", "number", None),
+        ("stock", "Available", "text", None),
+        ("delivery", "Delivery", "select", None), ("deliveryNote", "Transport details", "text", None),
+        ("county", "County", "county", None), ("constituency", "Constituency", "text", None),
+        ("ward", "Ward", "text", None), ("area", "Quarry, yard or town", "text", None),
+        ("desc", "Description", "area", None),
+        ("status", "Status", "select", [("available", "Available"), ("soldout", "Sold out"), ("hidden", "Hidden")]),
+        ("review", "Approval", "select", [("approved", "Approved, live"), ("pending", "Waiting for approval")]),
+        ("name", "Supplier name", "text", None), ("phone", "Supplier phone", "tel", None),
+    ],
     "transporters": [
         ("name", "Owner or driver", "text", None), ("phone", "Phone", "tel", None), ("type", "Lorry type", "text", None),
         ("cap", "Carries (tonnes)", "number", None), ("plate", "Number plate", "text", None),
@@ -92,11 +105,23 @@ SITE_FIELDS = [
     ("n1", "Starter plan, posts a month", "number"), ("p2", "Business plan, KES a month", "number"),
     ("n2", "Business plan, posts a month", "number"), ("p3", "Unlimited plan, KES a month", "number"),
 ]
+from sacco.services import RULES as _SACCO_RULES  # noqa: E402
+SITE_FIELDS += [(k, label, "text" if k == "saccoName" else "number") for k, label, _ in _SACCO_RULES]
+def _material_opts():
+    from materials.views import CATEGORIES, DELIVERY
+    for i, f in enumerate(FIELDS["materials"]):
+        if f[0] == "cat":
+            FIELDS["materials"][i] = (f[0], f[1], f[2], [(c[0], c[1]) for c in CATEGORIES])
+        elif f[0] == "delivery":
+            FIELDS["materials"][i] = (f[0], f[1], f[2], DELIVERY)
+
+
 SECTIONS = {  # url name -> (collection, singular, plural)
     "land": ("listings", "plot", "Land"),
     "produce": ("produce", "produce listing", "Farm produce"),
     "lorries": ("pools", "lorry", "Shared lorries"),
     "transporters": ("transporters", "transporter", "Transporters"),
+    "materials": ("materials", "material listing", "Building materials"),
 }
 
 
@@ -141,6 +166,7 @@ def _ctx(request, section, **kw):
     waiting = {
         "land": sum(1 for d in Doc.objects.filter(coll="listings") if (d.data or {}).get("review") == "pending"),
         "produce": sum(1 for d in Doc.objects.filter(coll="produce") if (d.data or {}).get("review") == "pending"),
+        "materials": sum(1 for d in Doc.objects.filter(coll="materials") if (d.data or {}).get("review") == "pending"),
         "orders": sum(1 for d in Doc.objects.filter(coll="orders")
                       if (d.data or {}).get("kind") != "visit" and (d.data or {}).get("status") == "pending"),
         "visits": sum(1 for d in Doc.objects.filter(coll="orders")
@@ -148,6 +174,11 @@ def _ctx(request, section, **kw):
         "transporters": sum(1 for d in Doc.objects.filter(coll="transporters")
                             if (d.data or {}).get("status", "pending") == "pending"),
     }
+    try:
+        from sacco.control import waiting as sacco_waiting
+        waiting["sacco"] = sacco_waiting()
+    except Exception:
+        waiting["sacco"] = 0
     return {"section": section, "site_name": s.get("name") or "Shamba Yetu Lands",
             "logo": f"/_blob/{s['logo']}" if s.get("logo") else "", "waiting": waiting, **kw}
 
@@ -164,13 +195,14 @@ class TeamLogin(LoginView):
 @team_only
 def dashboard(request):
     docs = {c: [d.data or {} for d in Doc.objects.filter(coll=c)] for c in
-            ("listings", "produce", "pools", "orders", "transporters")}
+            ("listings", "produce", "pools", "orders", "transporters", "materials")}
     since = timezone.now() - timedelta(days=30)
     paid = Payment.objects.filter(status="PAID", created__gte=since)
     stats = [
         ("Plots live", sum(1 for d in docs["listings"] if d.get("review") != "pending"), "/control/land/"),
         ("Plots waiting", sum(1 for d in docs["listings"] if d.get("review") == "pending"), "/control/land/?show=pending"),
         ("Produce listings", len(docs["produce"]), "/control/produce/"),
+        ("Materials listed", sum(1 for d in docs["materials"] if d.get("review") != "pending"), "/control/materials/"),
         ("Lorries filling", sum(1 for d in docs["pools"] if d.get("status") == "open"), "/control/lorries/"),
         ("New orders", sum(1 for d in docs["orders"] if d.get("kind") != "visit" and d.get("status") == "pending"),
          "/control/orders/"),
@@ -189,7 +221,7 @@ def _rows(section, show, q):
     rows = []
     for d in Doc.objects.filter(coll=coll):
         x = d.data or {}
-        if section in ("land", "produce"):
+        if section in ("land", "produce", "materials"):
             pending = x.get("review") == "pending"
         elif section == "transporters":
             pending = x.get("status", "pending") == "pending"
@@ -217,6 +249,13 @@ def _rows(section, show, q):
             row["sub"] = " · ".join(p for p in (f"{x.get('qty')} available" if x.get("qty") else "", x.get("grade"),
                                                  x.get("ref")) if p)
             row["status_opts"] = PRODUCE_STATUS
+        elif section == "materials":
+            from materials.views import CAT
+            row["price"] = _kes(x.get("price")) + (f" / {x['unit']}" if x.get("unit") else "")
+            row["sub"] = " · ".join(p for p in (CAT.get(x.get("cat"), CAT["other"])[1], x.get("grade"),
+                                                 x.get("ref")) if p)
+            row["status_opts"] = [("available", "Available"), ("soldout", "Sold out"), ("hidden", "Hidden")]
+            row["view"] = f"/materials/{d.key}/"
         elif section == "lorries":
             row["price"] = _kes(x.get("price1")) + (f" / {x['unit']}" if x.get("unit") else "")
             cap, res = x.get("capacity") or 0, x.get("reserved") or 0
@@ -243,7 +282,7 @@ def section_list(request, section):
     return render(request, "control/list.html", _ctx(
         request, section, rows=_rows(section, show, q), show=show, q=q,
         singular=SECTIONS[section][1], plural=SECTIONS[section][2], has_checks=section in ("land", "transporters"),
-        has_review=section in ("land", "produce")))
+        has_review=section in ("land", "produce", "materials")))
 
 
 def _save_uploads(request, data):
@@ -269,6 +308,7 @@ def edit(request, section, key=None):
     if section not in SECTIONS:
         raise Http404
     coll, singular, plural = SECTIONS[section]
+    _material_opts()
     doc = Doc.objects.filter(coll=coll, key=key).first() if key else None
     if key and not doc:
         raise Http404
@@ -287,7 +327,7 @@ def edit(request, section, key=None):
                 data[k] = [ln.strip() for ln in raw.splitlines() if ln.strip()]
             else:
                 data[k] = raw
-        if section in ("land", "produce"):
+        if section in ("land", "produce", "materials"):
             _save_uploads(request, data)
         if not doc:
             data["created"] = int(timezone.now().timestamp() * 1000)
@@ -296,6 +336,9 @@ def edit(request, section, key=None):
             if section == "land":
                 data["review"] = "pending"
                 data["checks"] = {}
+            if section == "materials":
+                from members.views import _ref
+                data["ref"] = _ref("M", data.get("county", ""))
             if section == "transporters":
                 data["status"] = "pending"
                 data["checks"] = {}
@@ -317,7 +360,7 @@ def edit(request, section, key=None):
     photos = [p.get("id") if isinstance(p, dict) else p for p in (data.get("photos") or [])]
     return render(request, "control/edit.html", _ctx(
         request, section, doc=doc, fields=fields, photos=photos, counties=_counties(), singular=singular,
-        plural=plural, can_photos=section in ("land", "produce")))
+        plural=plural, can_photos=section in ("land", "produce", "materials")))
 
 
 @team_only
@@ -394,6 +437,15 @@ def orders(request, visits=False):
             sub = " · ".join(p for p in (x.get("org"), items, _kes(x.get("total")),
                                           "Gate delivery" if x.get("kMode") == "gate" else "Stage pickup"
                                           if x.get("kMode") else "", x.get("date"), x.get("freq")) if p)
+        elif x.get("kind") == "material":
+            kind, opts = "material", BASKET_STATUS
+            sub = " · ".join(p for p in (f"{x.get('qty')} {x.get('unit', '')} {x.get('title', '')}".strip(),
+                                          _kes(x.get("total")),
+                                          "Deliver to " + (x.get("addr") or "") + (f", {x['county']}" if x.get("county") else "")
+                                          if x.get("mode") == "delivery" else "Buyer picks up",
+                                          x.get("date") and f"needed {x['date']}",
+                                          x.get("supplier") and f"supplier {x['supplier']} {x.get('supplierPhone', '')}".strip())
+                             if p)
         elif is_visit:
             kind, opts = "visit", VISIT_STATUS
             sub = " · ".join(p for p in ("Verification visit" if x.get("vtype") == "verify" else "Site viewing",

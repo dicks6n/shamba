@@ -15,6 +15,8 @@ payments to Till 4977609.
 | `tests/` | Playwright smoke tests that take screenshots |
 | `store/` | The site's data store and the bridge script for the page |
 | `members/` | Seller, farmer and buyer accounts at `/account/` |
+| `materials/` | Building materials and quarry products at `/materials/` (ballast, hardcore, stones, sand, dust, murram, blocks, cement, steel, roofing) |
+| `sacco/` | Sacco at `/sacco/`: M-Pesa savings, an automatic sales record, a loan score and limit, loans and repayments; team side at `/control/sacco/` |
 | `control/` | The team control panel at `/control/` (`templates/control/base.html` and the pages that extend it) |
 | `pay/`, `site_config/`, `manage.py` | The M-Pesa pay page and the Django project |
 | `deploy/pythonanywhere.sh` | Sets up or updates the pay page on PythonAnywhere |
@@ -67,6 +69,15 @@ that same small API, backed by the Django app in `store/`:
 - `python manage.py load_seed` loads the starting listings and photos from
   `data/seed.json` on an empty site, and sets the **Pay now** link to this
   server's `/pay/` page.
+
+## Sacco (`/sacco/`)
+
+- Members join from their account and get a member number (SY00001…). A joining fee is optional (Business details).
+- Savings: any amount from KES 10 through Pay now (`SAVE-` reference). It is recorded when M-Pesa confirms. Withdrawals are requests the team sends by M-Pesa and records.
+- Sales record: plots marked sold or leased, delivered produce in basket orders, and delivered building-materials orders count automatically for the member who posted them. The team can add sales made off the site.
+- Loan limit = savings × 3 + 25% of the last 6 months' sales, up to KES 500,000 (all set in Business details). Score 0–100 from savings, sales, saving every month, time as a member and loan history.
+- The team approves, sends the money by M-Pesa and records the code. Members repay with Pay now (`LOAN-` reference), recorded on its own.
+- Before taking members' money, register the Sacco with the Commissioner for Co-operative Development (and SASRA if it takes deposits). Lending to the public may also need a Central Bank of Kenya licence.
 
 ## Pay page (`/pay/`)
 

@@ -67,7 +67,8 @@ def _purpose(ref):
         return "Site viewing fee"
     if ref.startswith("SUB-"):
         return "Posting plan"
-    return "Payment"
+    from sacco.services import purpose
+    return purpose(ref) or "Payment"
 
 
 def _clean(request):
@@ -78,7 +79,14 @@ def _clean(request):
         amount = int(str(src.get("amount", "")).strip())
     except ValueError:
         amount = 0
-    if amount not in _allowed_amounts():
+    from sacco import services as sacco
+    if sacco.allows_any_amount(ref):
+        ok = 10 <= amount <= sacco.MAX_PAY
+    elif ref.startswith("JOIN-"):
+        ok = amount > 0 and amount == sacco.join_fee()
+    else:
+        ok = amount in _allowed_amounts()
+    if not ok:
         return amount, ref, "This payment link is not valid. Go back and use the Pay now button again."
     if not ref:
         return amount, ref, "This payment link has no reference. Go back and use the Pay now button again."
@@ -153,6 +161,7 @@ def status(request, pk, key):
         if res["status"] == "paid":
             qp.status = "PAID"           # the receipt arrives with Safaricom's callback
             qp.save(update_fields=["status"])
+            after_paid(qp)
         elif res["status"] == "failed":
             qp.status = "FAILED"
             qp.result_desc = res["desc"][:255]
@@ -200,9 +209,19 @@ def handle_callback(cb):
         qp.result_desc = str(cb.get("ResultDesc", "Payment failed"))[:255]
     qp.save()
     if qp.status == "PAID":
-        _mark_booking_paid(qp)
+        after_paid(qp)
     logger.info("Payment %s → %s %s", qp.pk, qp.status, qp.receipt)
     return True
+
+
+def after_paid(qp):
+    """Things a paid payment unlocks: a booked site visit, Sacco savings, a loan repayment."""
+    _mark_booking_paid(qp)
+    try:
+        from sacco.services import on_payment
+        on_payment(qp)
+    except Exception:  # never fail Safaricom's callback; the team can record it by hand
+        logger.exception("Could not record payment %s in the Sacco", qp.pk)
 
 
 def _mark_booking_paid(qp):

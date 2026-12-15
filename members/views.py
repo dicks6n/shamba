@@ -95,7 +95,7 @@ def posting_status(user):
     """How many posts this member may still make, and why."""
     site = _site()
     free = _num(site.get("free"), 3)
-    posts = _mine(user, "listings") + _mine(user, "produce")
+    posts = _mine(user, "listings") + _mine(user, "produce") + _mine(user, "materials")
     month_ago = timezone.now() - timedelta(days=30)
     recent = [d for d in posts if d.created >= month_ago]
     paid = (Payment.objects.filter(status="PAID", created__gte=month_ago, reference__startswith="SUB-",
@@ -217,14 +217,15 @@ def home(request):
         return p == phone
 
     posts = []
-    for coll, kind in (("listings", "land"), ("produce", "produce")):
+    for coll, kind in (("listings", "land"), ("produce", "produce"), ("materials", "materials")):
         for d in _mine(user, coll):
             x = d.data or {}
             live = x.get("review") not in ("pending",)
             posts.append({"id": d.key, "kind": kind, "title": x.get("title") or f"{x.get('crop', '')} {x.get('variety', '')}".strip(),
                           "live": live, "ref": x.get("ref", ""), "created": d.created,
                           "photo": f"/_blob/{x['photos'][0]}" if x.get("photos") and isinstance(x["photos"][0], str) else "",
-                          "link": f"/#l-{d.key}" if kind == "land" else "/#farmproduce"})
+                          "link": f"/#l-{d.key}" if kind == "land" else f"/materials/{d.key}/" if kind == "materials"
+                          else "/#farmproduce"})
     posts.sort(key=lambda p: p["created"], reverse=True)
     visits, orders = [], []
     for d in Doc.objects.filter(coll="orders"):
@@ -244,9 +245,18 @@ def home(request):
     visits.sort(key=lambda v: v["created"], reverse=True)
     orders.sort(key=lambda v: v["created"], reverse=True)
     payments = Payment.objects.filter(phone=phone)[:20]
+    sacco = None
+    from sacco.models import Member as SaccoMember
+    sm = SaccoMember.objects.filter(user=user).first()
+    if sm:
+        from sacco import services as sacco_services
+        sacco_services.sync_sales([sm])
+        st = sacco_services.standing(sm)
+        sacco = {"name": sacco_services.rules()["name"], "savings": st["savings"], "limit": st["limit"],
+                 "score": st["score"]}
     return render(request, "members/home.html", {
         "profile": profile, "phone": local, "posts": posts, "visits": visits, "orders": orders,
-        "payments": payments, "posting": posting_status(user), "plans": _plans(user),
+        "payments": payments, "sacco": sacco, "posting": posting_status(user), "plans": _plans(user),
         "seller": bool(posts) or (profile and profile.role in ("seller", "farmer"))})
 
 
@@ -276,21 +286,32 @@ LAND_FIELDS = ["title", "kind", "price", "basis", "size", "unit", "county", "con
                "landmark", "deed", "tenure", "use", "desc"]
 PRODUCE_FIELDS = ["crop", "variety", "grade", "price", "unit", "qty", "min", "ready", "county", "constituency",
                   "ward", "area", "desc"]
+MATERIAL_FIELDS = ["cat", "title", "grade", "price", "unit", "min", "stock", "delivery", "deliveryNote", "county",
+                   "constituency", "ward", "area", "desc"]
 NUMBERS = {"price", "size", "qty", "min", "dprice"}
 
 
 @member_only
 def sell(request, what="land"):
-    if what not in ("land", "produce"):
+    from materials.views import CAT, CATEGORIES, DELIVERY
+    if what not in ("land", "produce", "materials"):
         raise Http404
     status = posting_status(request.user)
-    fields = LAND_FIELDS if what == "land" else PRODUCE_FIELDS
-    data, errors = {"kind": "sale", "basis": "total price", "unit": "acres" if what == "land" else "bag (90 kg)"}, []
+    fields = {"land": LAND_FIELDS, "produce": PRODUCE_FIELDS, "materials": MATERIAL_FIELDS}[what]
+    data, errors = {"kind": "sale", "basis": "total price",
+                    "unit": {"land": "acres", "produce": "bag (90 kg)", "materials": ""}[what],
+                    "cat": request.GET.get("cat", "ballast"), "delivery": "both"}, []
     if request.method == "POST":
         data = {k: request.POST.get(k, "").strip() for k in fields}
         for k in NUMBERS & set(fields):
             data[k] = _num(data[k], "")
-        need = ["title", "price", "county"] if what == "land" else ["crop", "price", "county", "unit"]
+        need = {"land": ["title", "price", "county"], "produce": ["crop", "price", "county", "unit"],
+                "materials": ["title", "price", "county", "unit"]}[what]
+        if what == "materials":
+            if data.get("cat") not in CAT:
+                data["cat"] = "other"
+            if data.get("delivery") not in dict(DELIVERY):
+                data["delivery"] = "both"
         missing = [k for k in need if data.get(k) in ("", None)]
         if missing:
             errors.append("Fill in " + ", ".join(m.replace("crop", "the crop") for m in missing) + ".")
@@ -313,6 +334,9 @@ def sell(request, what="land"):
                              request.POST.get("feats", "").splitlines() if ln.strip()],
                              "role": request.POST.get("role", "owner")})
                 coll = "listings"
+            elif what == "materials":
+                data.update({"ref": _ref("M", data["county"]), "status": "available"})
+                coll = "materials"
             else:
                 data.update({"ref": _ref("F", data["county"]), "status": "available"})
                 coll = "produce"
@@ -323,13 +347,13 @@ def sell(request, what="land"):
             return redirect("/account/")
     return render(request, "members/sell.html", {
         "what": what, "data": data, "errors": errors, "status": status, "plans": _plans(request.user),
-        "counties": sorted(_counties())})
+        "counties": sorted(_counties()), "cats": CATEGORIES, "deliveries": DELIVERY})
 
 
 @member_only
 @require_POST
 def withdraw(request, what, key):
-    coll = {"land": "listings", "produce": "produce"}.get(what)
+    coll = {"land": "listings", "produce": "produce", "materials": "materials"}.get(what)
     d = Doc.objects.filter(coll=coll, key=key).first() if coll else None
     if not d or (d.data or {}).get("owner") != request.user.pk:
         raise Http404

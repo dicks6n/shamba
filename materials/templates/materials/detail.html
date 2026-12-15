@@ -1,0 +1,66 @@
+{% extends "materials/browse.html" %}{% load humanize %}
+{% block title %}{{ item.x.title }}{% endblock %}
+{% block extrastyle %}{{ block.super }}
+.dgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.gallery{overflow:hidden}
+.gallery .main{aspect-ratio:16/10;background:var(--tint)}
+.gallery .main img,.gallery .main svg{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.thumbs img{width:84px;height:62px;object-fit:cover;border-radius:8px;cursor:pointer}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:600}
+.order{position:sticky;top:80px;display:grid;gap:12px}
+.total{font-family:Archivo,sans-serif;font-weight:800;font-size:22px}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}.order{position:static}}
+{% endblock %}
+{% block content %}
+<nav class="secnav" aria-label="Sections"><a href="/">Land</a><a href="/#produce">Farm produce</a><a href="/materials/" aria-current="page">Building materials</a><a href="/sacco/">Sacco</a></nav>
+<p class="soft small" style="margin:0"><a href="/materials/">Building materials</a> › <a href="/materials/?cat={{ item.x.cat }}">{{ item.cat }}</a></p>
+<div class="dgrid">
+  <div style="display:grid;gap:16px">
+    <div class="card gallery">
+      <div class="main" id="mainPic">{% if item.photo %}<img src="{{ item.photo }}" alt="{{ item.x.title }}">{% else %}{{ item.art }}{% endif %}</div>
+      {% if item.photos|length > 1 %}<div class="thumbs">{% for p in item.photos %}<img src="/_blob/{{ p }}" alt="" onclick="document.querySelector('#mainPic img').src=this.src">{% endfor %}</div>{% endif %}
+    </div>
+    <section class="card pad" style="display:grid;gap:12px">
+      <span class="tag">{{ item.cat }}{% if item.x.review == "pending" %} · waiting for approval{% endif %}</span>
+      <h1>{{ item.x.title }}</h1>
+      <div class="price" style="font-size:26px">KES {{ item.x.price|intcomma }} <small style="font-family:Figtree,sans-serif;font-size:15px;color:var(--soft)">/ {{ item.x.unit }}</small></div>
+      <dl class="facts">
+        {% if item.x.grade %}<dt>Size or grade</dt><dd>{{ item.x.grade }}</dd>{% endif %}
+        {% if item.where %}<dt>Location</dt><dd>{{ item.where }}</dd>{% endif %}
+        {% if item.delivery %}<dt>Delivery</dt><dd>{{ item.delivery }}</dd>{% endif %}
+        {% if item.x.deliveryNote %}<dt>Transport</dt><dd>{{ item.x.deliveryNote }}</dd>{% endif %}
+        {% if item.x.min %}<dt>Smallest order</dt><dd>{{ item.x.min }} {{ item.x.unit }}</dd>{% endif %}
+        {% if item.x.stock %}<dt>Available</dt><dd>{{ item.x.stock }}</dd>{% endif %}
+        {% if item.x.name %}<dt>Supplier</dt><dd>{{ item.x.name }}</dd>{% endif %}
+        <dt>Reference</dt><dd>{{ item.x.ref }}</dd>
+      </dl>
+      {% if item.x.desc %}<p style="margin:0;white-space:pre-line">{{ item.x.desc }}</p>{% endif %}
+    </section>
+  </div>
+  <form method="post" class="card pad order">
+    {% csrf_token %}
+    <h2>Order</h2>
+    {% if item.x.status == "soldout" %}<div class="errors"><p>Sold out right now. Check again soon.</p></div>{% endif %}
+    {% if errors %}<div class="errors">{% for e in errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+    <label class="f">How many ({{ item.x.unit }})<input name="qty" type="number" min="{{ item.x.min|default:1 }}" step="1" value="{{ form.qty }}" id="oQty" required></label>
+    <div class="total" id="oTotal" data-price="{{ item.x.price|default:0 }}">KES {{ item.x.price|intcomma }}</div>
+    <p class="soft small" style="margin:-6px 0 0">Material only. Transport is confirmed when our team calls you.</p>
+    <label class="f">Delivery or pickup<select name="mode">{% if item.x.delivery != "pickup" %}<option value="delivery" {% if form.mode == "delivery" %}selected{% endif %}>Deliver to my site</option>{% endif %}{% if item.x.delivery != "delivery" %}<option value="pickup" {% if form.mode == "pickup" %}selected{% endif %}>I will pick up</option>{% endif %}</select></label>
+    <label class="f">County<input name="county" list="mcounties" value="{{ form.county }}"></label>
+    <label class="f">Delivery location<input name="address" value="{{ form.address }}" placeholder="Area and a landmark near your site"></label>
+    <label class="f">When do you need it?<input name="date" type="date" value="{{ form.date }}"></label>
+    <label class="f">Note<textarea name="note" style="min-height:70px">{{ form.note }}</textarea></label>
+    <datalist id="mcounties">{% for c in counties %}<option value="{{ c }}">{% endfor %}</datalist>
+    {% if user.is_authenticated %}<button class="btn" type="submit" {% if item.x.status == "soldout" %}disabled{% endif %}>Send order</button>
+    {% else %}<a class="btn" href="/account/login/?next=/materials/{{ item.id }}/">Log in to order</a><p class="soft small" style="margin:0">New here? <a href="/account/signup/?next=/materials/{{ item.id }}/">Create a free account</a>.</p>{% endif %}
+    {% if site_info.phone %}<p class="soft small" style="margin:0">Questions? Call or WhatsApp {{ site_info.phone }}, reference {{ item.x.ref }}.</p>{% endif %}
+  </form>
+</div>
+{% if more %}<h2>More {{ item.cat|lower }}</h2><div class="mgrid">{% for i in more %}<a class="card mcard" href="/materials/{{ i.id }}/"><div class="pic">{% if i.photo %}<img src="{{ i.photo }}" alt="" loading="lazy">{% else %}{{ i.art }}{% endif %}</div><div class="txt"><h3>{{ i.x.title }}</h3><span class="price">KES {{ i.x.price|intcomma }} <small>/ {{ i.x.unit }}</small></span><span class="soft small">{{ i.where }}</span></div></a>{% endfor %}</div>{% endif %}
+<script>
+(function(){const q=document.getElementById('oQty'),t=document.getElementById('oTotal');if(!q||!t)return;const p=+t.dataset.price||0;
+const upd=()=>{const n=Math.max(0,+q.value||0);t.textContent='KES '+(p*n).toLocaleString('en-KE')+(n>1?' for '+n:'')};q.addEventListener('input',upd);upd()})();
+</script>
+{% endblock %}

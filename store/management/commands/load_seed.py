@@ -22,7 +22,7 @@ class Command(BaseCommand):
     def handle(self, *args, force=False, **opts):
         base = Path(settings.BASE_DIR)
         seed = json.loads((base / "data" / "seed.json").read_text(encoding="utf-8"))
-        if Doc.objects.exists() and not force:
+        if Doc.objects.exclude(coll="materials").exists() and not force:
             self.stdout.write("Site already has data; nothing loaded.")
             return
         for key, rel in seed["assets"].items():
