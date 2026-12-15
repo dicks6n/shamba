@@ -1,0 +1,27 @@
+{% extends "control/base.html" %}
+{% block title %}{% if visits %}Site visits{% else %}Orders{% endif %}{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker">Manage</p><h1>{% if visits %}Site visits{% else %}Orders{% endif %}</h1>
+  <p class="soft" style="margin:6px 0 0">{% if visits %}Bookings for site viewings and verification visits. Check the M-Pesa code before confirming.{% else %}Basket orders from supermarkets, schools, institutions and traders, and shares on lorries.{% endif %}</p></div></div>
+{% if not visits %}<div class="toolbar"><div class="pills"><a href="?" {% if not tab %}aria-current="page"{% endif %}>All</a><a href="?tab=basket" {% if tab == "basket" %}aria-current="page"{% endif %}>Basket orders</a><a href="?tab=lorry" {% if tab == "lorry" %}aria-current="page"{% endif %}>Lorry shares</a></div></div>{% endif %}
+<div class="rows">
+{% for r in rows %}
+  <article class="card row noimg">
+    <div>
+      <h3>{{ r.name|default:"No name" }} {% if r.phone %}<a class="soft small" href="tel:{{ r.phone }}" style="font-weight:600">{{ r.phone }}</a>{% endif %}</h3>
+      <div class="meta"><span class="badge">{% if r.kind == "basket" %}Basket order{% elif r.kind == "visit" %}Site visit{% else %}Lorry share{% endif %}</span>{% if r.created %}<span>{{ r.created|date:"j M Y, H:i" }}</span>{% endif %}</div>
+      <p style="margin:8px 0 0">{{ r.sub }}</p>
+      {% if r.note %}<p class="soft small" style="margin:6px 0 0">Note: {{ r.note }}</p>{% endif %}
+      {% if visits %}<div class="meta" style="margin-top:8px">{% if r.fee %}<span>Fee {{ r.fee }}</span>{% endif %}
+        {% if r.code %}<span>M-Pesa code <b style="color:var(--ink)">{{ r.code }}</b></span>{% if r.paid %}<span class="badge ok">Paid KES {{ r.paid.amount }} by Pay now</span>{% else %}<span class="badge wait">Check this code on your M-Pesa statement</span>{% endif %}{% else %}<span class="badge wait">No M-Pesa code given</span>{% endif %}</div>{% endif %}
+    </div>
+    <div class="side-actions">
+      <form method="post" action="/control/{% if visits %}visits{% else %}orders{% endif %}/{{ r.id }}/do/" class="inline">{% csrf_token %}<input type="hidden" name="do" value="status"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <select name="value" aria-label="Status" onchange="this.form.submit()">{% for v, label in r.opts %}<option value="{{ v }}" {% if v == r.status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><noscript><button class="btn light sm">Set</button></noscript></form>
+      {% if r.wa %}<a class="btn light sm" href="https://wa.me/{{ r.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+      <form method="post" action="/control/{% if visits %}visits{% else %}orders{% endif %}/{{ r.id }}/do/" onsubmit="return confirm('Delete this record?')">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn ghost sm" name="do" value="delete">Delete</button></form>
+    </div>
+  </article>
+{% empty %}<div class="card empty">{% if visits %}No site visits booked yet.{% else %}No orders yet.{% endif %}</div>{% endfor %}
+</div>
+{% endblock %}

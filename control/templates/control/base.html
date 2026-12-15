@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block title %}Control panel{% endblock %} · {{ site_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="{% if logo %}{{ logo }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23f2b705'/%3E%3Ccircle cx='27.5' cy='12.5' r='5' fill='%23b8461f'/%3E%3Cpath d='M0 24.5C9 19 18 17.5 40 21.5V40H0z' fill='%230f3a2a'/%3E%3C/svg%3E{% endif %}">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f5,#0d1712);--ink:light-dark(#14201a,#e8efe9);--soft:light-dark(#56635c,#a3b2a9);
+--green:#0f3a2a;--green2:light-dark(#1d5a41,#3a8a65);--red:light-dark(#b8461f,#e8724a);--sun:#f2b705;
+--card:light-dark(#ffffff,#14231b);--line:light-dark(#e2e7e3,#25382d);--tint:light-dark(#f0f3ee,#122019);--field:light-dark(#fff,#0d1712);
+--ok:light-dark(#1d7a4a,#5cc58d);--warn:light-dark(#9a5b00,#f2b705);
+--shadow:0 1px 2px rgba(10,30,20,.06),0 8px 24px rgba(10,30,20,.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,Figtree,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(26px,3vw,36px);font-weight:800}h2{font-size:20px;font-weight:800}h3{font-size:17px}
+a{color:inherit}img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.soft{color:var(--soft)}.small{font-size:14px}
+/* header, as on the site */
+.top{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top .in{max-width:1280px;margin:0 auto;padding:10px max(3vw,14px);display:flex;align-items:center;gap:14px}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px;color:#fff}
+.brand svg,.brand img{width:36px;height:36px;border-radius:10px;flex:none;object-fit:cover}
+.brand small{font-family:Figtree,sans-serif;font-weight:600;font-size:13px;color:#cfe3d3;display:block;line-height:1}
+.top .sp{flex:1}
+.top form{margin:0}
+.top .who{font-size:14px;color:#cfe3d3}
+/* layout */
+.shell{max-width:1280px;margin:0 auto;padding:22px max(3vw,14px) 60px;display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+nav.side{position:sticky;top:78px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow);display:grid;gap:2px}
+nav.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600}
+nav.side a:hover{background:var(--tint)}
+nav.side a[aria-current]{background:var(--green);color:#fff}
+nav.side a .n{margin-left:auto;background:var(--sun);color:#1a1300;border-radius:99px;font-size:12px;font-weight:800;padding:1px 8px}
+nav.side hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+main{display:grid;gap:18px}
+.head{display:flex;flex-wrap:wrap;align-items:end;gap:12px 18px}.head .sp{flex:1}
+.kicker{font-weight:700;color:var(--red);margin:0 0 6px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.pad{padding:18px}
+/* buttons, as on the site */
+.btn{min-height:42px;padding:9px 16px;border-radius:10px;border:0;font-weight:700;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn.sun{background:var(--sun);color:#1a1300}.btn.dark{background:var(--green);color:#fff}
+.btn.light{background:var(--tint);color:var(--ink)}.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.ok{background:var(--ok);color:#fff}
+/* forms */
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--green2);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.grid .wide{grid-column:1/-1}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin:0}
+legend{font-weight:800;padding:0 6px;font-family:Archivo,sans-serif}
+.check{display:flex;gap:10px;align-items:center;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--green2)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.stat{padding:16px 18px;text-decoration:none}
+.stat b{font-family:Archivo,sans-serif;font-size:32px;font-weight:800;display:block;line-height:1}
+.stat span{color:var(--soft);font-weight:600;font-size:14px}
+.stat:hover{border-color:var(--green2)}
+/* lists */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pills{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;gap:2px}
+.pills a{padding:7px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:14px}
+.pills a[aria-current]{background:var(--green);color:#fff}
+.search{display:flex;gap:8px;flex:1;min-width:220px;max-width:420px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:112px 1fr auto;gap:16px;padding:14px;align-items:start}
+.row.noimg{grid-template-columns:1fr auto}
+.thumb{width:112px;height:84px;border-radius:12px;object-fit:cover;background:var(--tint)}
+.thumb.ph{display:grid;place-items:center;color:var(--soft);font-size:12px;text-align:center}
+.row h3 a{text-decoration:none}.row h3 a:hover{text-decoration:underline}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft);margin-top:4px}
+.price{font-family:Archivo,sans-serif;font-weight:800;font-size:18px;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;background:var(--tint);color:var(--soft)}
+.badge.ok{background:light-dark(#dcefe3,#163626);color:var(--ok)}.badge.wait{background:light-dark(#fff1c7,#3a2f08);color:var(--warn)}
+.badge.red{background:light-dark(#f8e1d8,#3b1c12);color:var(--red)}
+.side-actions{display:grid;gap:8px;justify-items:end}
+.side-actions form{margin:0}
+.inline{display:flex;gap:6px;align-items:center}
+.inline select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
+details.checks{margin-top:10px}
+details.checks summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--green2)}
+.checkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}
+.bar{height:8px;border-radius:99px;background:var(--tint);overflow:hidden;margin-top:8px;max-width:320px}
+.bar i{display:block;height:100%;background:var(--sun)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:700}
+.tablewrap{overflow-x:auto}
+.empty{padding:40px 18px;text-align:center;color:var(--soft)}
+.msgs{display:grid;gap:8px}
+.msg{padding:12px 16px;border-radius:12px;font-weight:600;background:light-dark(#dcefe3,#163626);color:var(--ok)}
+.msg.warning,.msg.info{background:light-dark(#fff1c7,#3a2f08);color:var(--warn)}.msg.error{background:light-dark(#f8e1d8,#3b1c12);color:var(--red)}
+.photos{display:flex;flex-wrap:wrap;gap:10px}
+.photos label{display:grid;gap:4px;font-size:13px;text-align:center}
+.photos img{width:120px;height:90px;object-fit:cover;border-radius:10px}
+/* phone */
+.menu{display:none}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  nav.side{position:static;display:flex;overflow-x:auto;padding:6px;gap:4px;border-radius:14px}
+  nav.side a{white-space:nowrap;padding:8px 12px;flex:none}nav.side hr{display:none}
+  .row{grid-template-columns:84px 1fr}.thumb{width:84px;height:66px}
+  .row .side-actions{grid-column:1/-1;justify-items:start;display:flex;flex-wrap:wrap}
+  .row.noimg .side-actions{grid-column:1/-1}
+  .top .who{display:none}
+}
+@media(max-width:600px){
+  .top .in{gap:8px;padding:8px 12px}.brand{font-size:16px;gap:8px}.brand svg,.brand img{width:30px;height:30px}
+  .brand small{font-size:11px}.top .btn.sm{padding:6px 10px;font-size:13px;min-height:34px}
+  .shell{padding-top:14px;gap:14px}.head .btn{min-height:40px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="/control/">
+    {% if logo %}<img src="{{ logo }}" alt="">{% else %}<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f2b705"/><circle cx="27.5" cy="12.5" r="5" fill="#b8461f"/><path d="M0 24.5C9 19 18 17.5 40 21.5V40H0z" fill="#0f3a2a"/><path d="M3 32.5c8-4.6 17-6.2 34-3.6M9 39c6-3.2 13-4.4 31-2.6M2 27.6c9-4.9 18-6 36-3" fill="none" stroke="#f2b705" stroke-width="1.8" stroke-linecap="round"/></svg>{% endif %}
+    <span>{{ site_name }}<small>Control panel</small></span>
+  </a>
+  <span class="sp"></span>
+  {% if user.is_authenticated and user.is_staff %}
+  <a class="btn sun sm" href="/" target="_blank" rel="noopener">View site</a>
+  <span class="who">{{ user.get_full_name|default:user.get_username }}</span>
+  <form method="post" action="/control/logout/">{% csrf_token %}<button class="btn ghost sm" type="submit">Sign out</button></form>
+  {% endif %}
+</div></header>
+{% block body %}
+<div class="shell">
+  <nav class="side" aria-label="Control panel">
+    <a href="/control/" {% if section == "dashboard" %}aria-current="page"{% endif %}>Dashboard</a>
+    <hr>
+    <a href="/control/land/" {% if section == "land" %}aria-current="page"{% endif %}>Land{% if waiting.land %}<span class="n">{{ waiting.land }}</span>{% endif %}</a>
+    <a href="/control/produce/" {% if section == "produce" %}aria-current="page"{% endif %}>Farm produce{% if waiting.produce %}<span class="n">{{ waiting.produce }}</span>{% endif %}</a>
+    <a href="/control/lorries/" {% if section == "lorries" %}aria-current="page"{% endif %}>Shared lorries</a>
+    <a href="/control/orders/" {% if section == "orders" %}aria-current="page"{% endif %}>Orders{% if waiting.orders %}<span class="n">{{ waiting.orders }}</span>{% endif %}</a>
+    <a href="/control/visits/" {% if section == "visits" %}aria-current="page"{% endif %}>Site visits{% if waiting.visits %}<span class="n">{{ waiting.visits }}</span>{% endif %}</a>
+    <a href="/control/transporters/" {% if section == "transporters" %}aria-current="page"{% endif %}>Transporters{% if waiting.transporters %}<span class="n">{{ waiting.transporters }}</span>{% endif %}</a>
+    <a href="/control/payments/" {% if section == "payments" %}aria-current="page"{% endif %}>M-Pesa payments</a>
+    <hr>
+    <a href="/control/site/" {% if section == "site" %}aria-current="page"{% endif %}>Business details</a>
+    <a href="/control/team/" {% if section == "team" %}aria-current="page"{% endif %}>Team</a>
+  </nav>
+  <main>
+    {% if messages %}<div class="msgs">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+</body>
+</html>

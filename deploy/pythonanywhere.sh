@@ -91,7 +91,7 @@ fi
 
 if ! "$VENV/bin/python" manage.py shell -c "from django.contrib.auth import get_user_model as g; raise SystemExit(0 if g().objects.filter(is_superuser=True).exists() else 1)"; then
     echo
-    echo "Create the team login (used at https://$HOST/team/ and /admin/):"
+    echo "Create the team login for the control panel (https://$HOST/control/):"
     "$VENV/bin/python" manage.py createsuperuser
 fi
 
@@ -104,6 +104,6 @@ Done. On the Web tab, check once:
 Then press Reload.
 
 Your site:     https://$HOST/
-Team sign-in:  https://$HOST/team/   (then the page shows Post and the team desk)
+Control panel: https://$HOST/control/
 Pay page test: https://$HOST/pay/?amount=1000&ref=TEST
 DONE

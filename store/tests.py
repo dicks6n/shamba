@@ -67,7 +67,7 @@ class StoreTests(TestCase):
         self.assertEqual(r.status_code, 403)
 
     def test_team_link_goes_to_login(self):
-        self.assertEqual(self.client.get("/team/")["Location"], "/admin/login/?next=/")
+        self.assertEqual(self.client.get("/team/")["Location"], "/control/")
 
 
 @override_settings(SITE_URL="https://example.pythonanywhere.com")

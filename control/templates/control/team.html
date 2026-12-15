@@ -1,0 +1,19 @@
+{% extends "control/base.html" %}
+{% block title %}Team{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker">Settings</p><h1>Team</h1><p class="soft" style="margin:6px 0 0">Everyone here can sign in to this control panel and post on the site.</p></div></div>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>Username</th><th>Name</th><th>Last signed in</th><th></th></tr></thead><tbody>
+{% for u in users %}<tr><td><b>{{ u.username }}</b>{% if u.is_superuser %} <span class="badge">Owner</span>{% endif %}{% if not u.is_active %} <span class="badge red">Blocked</span>{% endif %}</td><td>{{ u.get_full_name }}</td><td>{{ u.last_login|date:"j M Y, H:i"|default:"Never" }}</td>
+<td>{% if u != user %}<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ u.pk }}">{% if u.is_active %}<button class="btn ghost sm" name="do" value="block">Block</button>{% else %}<button class="btn light sm" name="do" value="unblock">Unblock</button>{% endif %}</form>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<form method="post" class="card pad" style="display:grid;gap:14px">
+  {% csrf_token %}<input type="hidden" name="do" value="add">
+  <h2>Add a team member</h2>
+  <div class="grid">
+    <label class="f">Name<input name="first_name" maxlength="150"></label>
+    <label class="f">Username<input name="username" required autocomplete="off"></label>
+    <label class="f">Password (at least 8 characters)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+  </div>
+  <div class="toolbar"><button class="btn" type="submit">Add team member</button></div>
+</form>
+{% endblock %}

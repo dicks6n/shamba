@@ -1,0 +1,16 @@
+{% extends "control/base.html" %}
+{% block title %}Team sign-in{% endblock %}
+{% block body %}
+<div style="min-height:calc(100vh - 60px);display:grid;place-items:center;padding:24px 16px">
+  <form method="post" class="card pad" style="width:min(420px,100%);display:grid;gap:14px">
+    {% csrf_token %}
+    <div><p class="kicker">Team only</p><h1>Sign in</h1></div>
+    {% if form.errors %}<div class="msg error">That username and password don't match. Try again.</div>{% endif %}
+    <label class="f">Username<input name="username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}"></label>
+    <label class="f">Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <input type="hidden" name="next" value="{{ next|default:'/control/' }}">
+    <button class="btn" type="submit">Sign in</button>
+    <a class="soft small" href="/">← Back to the site</a>
+  </form>
+</div>
+{% endblock %}

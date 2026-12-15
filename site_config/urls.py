@@ -7,5 +7,6 @@ admin.site.site_url = "/"
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("pay/", include("pay.urls")),
+    path("control/", include("control.urls")),
     path("", include("store.urls")),
 ]

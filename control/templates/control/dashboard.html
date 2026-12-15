@@ -1,0 +1,17 @@
+{% extends "control/base.html" %}{% load humanize %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker">Control panel</p><h1>Good to see you, {{ user.get_full_name|default:user.get_username }}</h1></div><span class="sp"></span>
+  <a class="btn" href="/control/land/new/">Add a plot</a><a class="btn light" href="/control/produce/new/">Add produce</a></div>
+<div class="stats">
+  {% for label, n, link in stats %}<a class="card stat" href="{{ link }}"><b>{{ n }}</b><span>{{ label }}</span></a>{% endfor %}
+  <a class="card stat" href="/control/payments/?status=PAID"><b>KES {{ money.total|intcomma }}</b><span>Paid by M-Pesa, last 30 days ({{ money.count }})</span></a>
+</div>
+<section class="card">
+  <div class="pad head"><h2>Latest M-Pesa payments</h2><span class="sp"></span><a class="btn light sm" href="/control/payments/">All payments</a></div>
+  {% if recent %}<div class="tablewrap"><table><thead><tr><th>When</th><th>For</th><th>Amount</th><th>Phone</th><th>Status</th><th>M-Pesa code</th></tr></thead><tbody>
+  {% for p in recent %}<tr><td>{{ p.created|date:"j M, H:i" }}</td><td>{{ p.purpose }}<div class="soft small">{{ p.reference }}</div></td><td>KES {{ p.amount|intcomma }}</td><td>{{ p.phone }}</td>
+  <td>{% if p.status == "PAID" %}<span class="badge ok">Paid</span>{% elif p.status == "FAILED" %}<span class="badge red">Failed</span>{% else %}<span class="badge wait">Waiting</span>{% endif %}</td><td><b>{{ p.receipt }}</b></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<p class="empty">No payments yet. They appear here as soon as someone pays with the Pay now button.</p>{% endif %}
+</section>
+{% endblock %}

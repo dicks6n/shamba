@@ -1,0 +1,32 @@
+{% extends "control/base.html" %}
+{% block title %}{% if doc %}Edit{% else %}Add{% endif %} {{ singular }}{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker"><a href="/control/{{ section }}/">{{ plural }}</a></p><h1>{% if doc %}Edit {{ singular }}{% else %}Add a {{ singular }}{% endif %}</h1></div></div>
+<form method="post" enctype="multipart/form-data" class="card pad" style="display:grid;gap:18px">
+  {% csrf_token %}
+  <div class="grid">
+  {% for f in fields %}
+    {% if f.type == "bool" %}<label class="check {% if f.wide %}wide{% endif %}" style="align-self:end;min-height:44px"><input type="checkbox" name="{{ f.key }}" {% if f.value %}checked{% endif %}> {{ f.label }}</label>
+    {% else %}
+    <label class="f {% if f.wide %}wide{% endif %}">{{ f.label }}
+      {% if f.type == "select" %}<select name="{{ f.key }}">{% for v, label in f.opts %}<option value="{{ v }}" {% if v == f.value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      {% elif f.type == "area" or f.type == "list" %}<textarea name="{{ f.key }}">{{ f.value }}</textarea>
+      {% elif f.type == "county" %}<input name="{{ f.key }}" value="{{ f.value }}" list="counties">
+      {% elif f.type == "number" %}<input name="{{ f.key }}" value="{{ f.value }}" inputmode="decimal" type="number" step="any" min="0">
+      {% elif f.type == "date" %}<input name="{{ f.key }}" value="{{ f.value }}" type="date">
+      {% elif f.type == "tel" %}<input name="{{ f.key }}" value="{{ f.value }}" type="tel">
+      {% else %}<input name="{{ f.key }}" value="{{ f.value }}"{% if f.key == "title" or f.key == "crop" or f.key == "name" %} required{% endif %}>{% endif %}
+    </label>{% endif %}
+  {% endfor %}
+  </div>
+  <datalist id="counties">{% for c in counties %}<option value="{{ c }}">{% endfor %}</datalist>
+  {% if can_photos %}
+  <fieldset><legend>Photos</legend>
+    {% if photos %}<div class="photos">{% for p in photos %}<label><img src="/_blob/{{ p }}" alt=""><span><input type="checkbox" name="remove_photo" value="{{ p }}"> Remove</span></label>{% endfor %}</div>{% endif %}
+    <label class="f" style="margin-top:12px">Add photos<input type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label>
+    <p class="soft small" style="margin:6px 0 0">The first photo is the one buyers see on the card. Up to 12 at a time, each under 10 MB.</p>
+  </fieldset>{% endif %}
+  {% if section == "land" and not doc %}<p class="soft small" style="margin:0">New plots stay hidden from buyers until all four verification checks are ticked on the Land page.</p>{% endif %}
+  <div class="toolbar"><button class="btn" type="submit">Save</button><a class="btn light" href="/control/{{ section }}/">Cancel</a></div>
+</form>
+{% endblock %}

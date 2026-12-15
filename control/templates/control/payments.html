@@ -1,0 +1,13 @@
+{% extends "control/base.html" %}{% load humanize %}
+{% block title %}M-Pesa payments{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker">Money in</p><h1>M-Pesa payments</h1><p class="soft" style="margin:6px 0 0">Payments made with the Pay now button. They go to the Delight Care Plus till.</p></div></div>
+<div class="toolbar">
+  <div class="pills"><a href="?" {% if not status %}aria-current="page"{% endif %}>All</a><a href="?status=PAID" {% if status == "PAID" %}aria-current="page"{% endif %}>Paid</a><a href="?status=PENDING" {% if status == "PENDING" %}aria-current="page"{% endif %}>Waiting</a><a href="?status=FAILED" {% if status == "FAILED" %}aria-current="page"{% endif %}>Failed</a></div>
+  <form class="search" method="get">{% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}<input name="q" value="{{ q }}" placeholder="Code, phone or reference" aria-label="Search"><button class="btn light" type="submit">Search</button></form>
+</div>
+<section class="card">{% if rows %}<div class="tablewrap"><table><thead><tr><th>When</th><th>For</th><th>Amount</th><th>Phone</th><th>Status</th><th>M-Pesa code</th></tr></thead><tbody>
+{% for p in rows %}<tr><td>{{ p.created|date:"j M Y, H:i" }}</td><td>{{ p.purpose }}<div class="soft small">{{ p.reference }}</div></td><td>KES {{ p.amount|intcomma }}</td><td>{{ p.phone }}</td>
+<td>{% if p.status == "PAID" %}<span class="badge ok">Paid</span>{% elif p.status == "FAILED" %}<span class="badge red">Failed</span>{% if p.result_desc %}<div class="soft small">{{ p.result_desc }}</div>{% endif %}{% else %}<span class="badge wait">Waiting</span>{% endif %}</td><td><b>{{ p.receipt }}</b></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No payments{% if q or status %} match{% else %} yet{% endif %}.</p>{% endif %}</section>
+{% endblock %}

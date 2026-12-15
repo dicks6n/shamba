@@ -144,5 +144,5 @@ def locations(request):
 
 
 def team(request):
-    """Team sign-in: after logging in, the land page shows the team tools."""
-    return redirect("/admin/login/?next=/")
+    """Team sign-in. Once signed in, the control panel opens and the land page shows the team tools too."""
+    return redirect("/control/")

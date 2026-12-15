@@ -1,0 +1,54 @@
+{% extends "control/base.html" %}
+{% block title %}{{ plural }}{% endblock %}
+{% block content %}
+<div class="head"><div><p class="kicker">Manage</p><h1>{{ plural }}</h1></div><span class="sp"></span>
+  <a class="btn" href="/control/{{ section }}/new/">Add {{ singular }}</a></div>
+<div class="toolbar">
+  {% if has_review or section == "transporters" %}<div class="pills"><a href="?" {% if not show %}aria-current="page"{% endif %}>All</a><a href="?show=pending" {% if show == "pending" %}aria-current="page"{% endif %}>Waiting{% if waiting|default:"" %}{% endif %}</a></div>{% endif %}
+  <form class="search" method="get">{% if show %}<input type="hidden" name="show" value="{{ show }}">{% endif %}<input name="q" value="{{ q }}" placeholder="Search {{ plural|lower }}" aria-label="Search"><button class="btn light" type="submit">Search</button></form>
+</div>
+<div class="rows">
+{% for r in rows %}
+  <article class="card row{% if section == 'transporters' or section == 'lorries' %} noimg{% endif %}">
+    {% if section != 'transporters' and section != 'lorries' %}{% if r.photo %}<img class="thumb" src="{{ r.photo }}" alt="" loading="lazy">{% else %}<div class="thumb ph">No photo</div>{% endif %}{% endif %}
+    <div>
+      <h3><a href="/control/{{ section }}/{{ r.id }}/">{{ r.title }}</a></h3>
+      <div class="meta">
+        {% if r.price %}<span class="price">{{ r.price }}</span>{% endif %}
+        {% if r.where %}<span>{{ r.where }}</span>{% endif %}
+        {% if r.sub %}<span>{{ r.sub }}</span>{% endif %}
+      </div>
+      <div class="meta">
+        {% if section == "land" %}{% if r.pending %}<span class="badge wait">Hidden until checked</span>{% else %}<span class="badge ok">Verified, live</span>{% endif %}{% if r.data.featured %}<span class="badge">Featured</span>{% endif %}{% endif %}
+        {% if section == "produce" %}{% if r.pending %}<span class="badge wait">Waiting for approval</span>{% else %}<span class="badge ok">Live</span>{% endif %}{% endif %}
+        {% if section == "transporters" %}{% if r.status == "approved" %}<span class="badge ok">Approved</span>{% elif r.status == "paused" %}<span class="badge red">Paused</span>{% else %}<span class="badge wait">Waiting for checks</span>{% endif %}{% endif %}
+        {% if r.sample %}<span class="badge">Sample</span>{% endif %}
+        <span>Updated {{ r.updated|timesince }} ago</span>
+      </div>
+      {% if section == "lorries" %}<div class="bar"><i style="width:{{ r.fill }}%"></i></div>{% endif %}
+      {% if has_checks %}
+      <details class="checks" {% if r.pending %}open{% endif %}><summary>{% if section == "land" %}Verification checklist{% else %}Paper checks{% endif %}</summary>
+        <form method="post" action="/control/{{ section }}/{{ r.id }}/do/">{% csrf_token %}<input type="hidden" name="do" value="checks"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <div class="checkgrid">{% for k, label, when in r.checks %}<label class="check"><input type="checkbox" name="c_{{ k }}" {% if when %}checked{% endif %}> {{ label }}{% if when %} <span class="soft small">({{ when }})</span>{% endif %}</label>{% endfor %}</div>
+          <button class="btn dark sm" type="submit">Save checks</button>
+        </form>
+      </details>{% endif %}
+    </div>
+    <div class="side-actions">
+      <form method="post" action="/control/{{ section }}/{{ r.id }}/do/" class="inline">{% csrf_token %}<input type="hidden" name="do" value="status"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <select name="value" aria-label="Status" onchange="this.form.submit()">{% for v, label in r.status_opts %}<option value="{{ v }}" {% if v == r.status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+        <noscript><button class="btn light sm">Set</button></noscript></form>
+      {% if section == "produce" %}<form method="post" action="/control/produce/{{ r.id }}/do/">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if r.pending %}<button class="btn ok sm" name="do" value="approve">Approve</button>{% else %}<button class="btn light sm" name="do" value="unapprove">Hide</button>{% endif %}</form>{% endif %}
+      {% if section == "transporters" and r.status != "approved" %}<form method="post" action="/control/transporters/{{ r.id }}/do/">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn ok sm" name="do" value="approve_truck">Approve</button></form>{% endif %}
+      {% if section == "land" %}<form method="post" action="/control/land/{{ r.id }}/do/">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn light sm" name="do" value="feature">{% if r.data.featured %}Unfeature{% else %}Feature{% endif %}</button></form>
+        <a class="btn light sm" href="{{ r.view }}" target="_blank" rel="noopener">View</a>{% endif %}
+      <a class="btn light sm" href="/control/{{ section }}/{{ r.id }}/">Edit</a>
+      <form method="post" action="/control/{{ section }}/{{ r.id }}/do/" onsubmit="return confirm('Delete this {{ singular }}? This cannot be undone.')">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn ghost sm" name="do" value="delete">Delete</button></form>
+    </div>
+  </article>
+{% empty %}
+  <div class="card empty">{% if q or show %}Nothing matches. <a href="?">Show all</a>{% else %}Nothing here yet. <a href="/control/{{ section }}/new/">Add the first {{ singular }}</a>.{% endif %}</div>
+{% endfor %}
+</div>
+{% endblock %}
