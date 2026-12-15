@@ -1,8 +1,8 @@
 # Shamba Yetu Lands
 
 A one-page site for selling and leasing land in Kenya, with farm produce,
-shared lorries and team checks. It runs as a claude.ai artifact:
-https://claude.ai/artifact/3tqHmajgxqF4vPYPqrXbaU
+shared lorries and team checks. It runs on PythonAnywhere (Django), with M-Pesa
+payments to the Delight Care Plus till.
 
 ## Files
 
@@ -11,9 +11,10 @@ https://claude.ai/artifact/3tqHmajgxqF4vPYPqrXbaU
 | `index.html` | The whole site: page, styles and script |
 | `locations.json` | All 47 counties, their constituencies and wards, plus towns and trading centres |
 | `photos/` | Sample listing photos from Wikimedia Commons (credits below) |
-| `data/` | Sample listings and produce the tests load |
+| `data/` | Starting listings (`seed.json`) and the sample data the tests load |
 | `tests/` | Playwright smoke tests that take screenshots |
-| `pay/`, `site_config/`, `manage.py` | The M-Pesa pay page (Django), hosted on PythonAnywhere |
+| `store/` | The site's data store and the bridge script for the page |
+| `pay/`, `site_config/`, `manage.py` | The M-Pesa pay page and the Django project |
 | `deploy/pythonanywhere.sh` | Sets up or updates the pay page on PythonAnywhere |
 
 ## What the site does
@@ -33,12 +34,25 @@ https://claude.ai/artifact/3tqHmajgxqF4vPYPqrXbaU
 - Lorry owners can register to deliver; the team approves them.
 - A team desk, shown only to editors, for approvals, visits, orders and lorries.
 
-## Where data lives
+## Where it runs
 
-Listings, orders, photos and settings are saved in the artifact's own storage
-(`window.claude`), which only exists on claude.ai. So the land site runs only
-there. The copy of `index.html` in this repo is for safekeeping: opened
-anywhere else it shows no listings and saves nothing.
+The site runs on PythonAnywhere, at `https://<you>.pythonanywhere.com/`.
+The page was first written as a claude.ai artifact, so it talks to its storage
+through `window.claude`. On the server, `store/static/store/bridge.js` provides
+that same small API, backed by the Django app in `store/`:
+
+- Listings, produce, lorries, orders, transporters and the site details are
+  stored as documents (`store.Doc`). Photos and the logo are stored as
+  uploads (`store.Asset`) and served at `/_blob/<id>`.
+- Everyone can read listings, produce and lorries. Posts still waiting for
+  approval stay hidden. Orders and transporters are team-only.
+- Only the team can post, edit, approve or upload. The team signs in at
+  `/team/`; the page then shows **Post** and the team desk. Add team members
+  at `/admin/` (tick *Staff status*).
+- Sellers and farmers still send their posts by WhatsApp, and the team imports them.
+- `python manage.py load_seed` loads the starting listings and photos from
+  `data/seed.json` on an empty site, and sets the **Pay now** link to this
+  server's `/pay/` page.
 
 ## Pay page (`/pay/`)
 
@@ -54,7 +68,6 @@ payment at `/admin/`.
 - Safaricom's callback goes to `/pay/callback/?t=<MPESA_CALLBACK_TOKEN>`;
   calls without the token are refused.
 - Limits: 3 prompts per phone every 10 minutes, 10 per visitor every hour.
-- `/` sends visitors to the land site on claude.ai.
 
 ### Put it on PythonAnywhere
 
@@ -67,12 +80,12 @@ payment at `/admin/`.
    ```
 
    It asks for the Daraja consumer key, consumer secret and passkey for store
-   number 4701129, then for a team login for `/admin/`.
+   number 4701129, then for a team login.
 3. Back on the **Web** tab, set *Virtualenv* to `/home/<you>/.virtualenvs/shamba`,
    add a static files entry `/static/` -> `/home/<you>/shamba/staticfiles`,
    turn on *Force HTTPS*, and press **Reload**.
-4. In the land site's Business details, set the payment link to
-   `https://<you>.pythonanywhere.com/pay/?amount={amount}&ref={ref}`.
+4. Open `https://<you>.pythonanywhere.com/`. The **Pay now** link is already
+   set to this server.
 
 To update later, run `bash ~/shamba/deploy/pythonanywhere.sh` again.
 

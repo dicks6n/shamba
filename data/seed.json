@@ -1,0 +1,627 @@
+{
+ "docs": {
+  "listings/sample-kericho": {
+   "area": "Kipchimchim",
+   "basis": "per acre per year",
+   "constituency": "Ainamoi",
+   "county": "Kericho",
+   "created": 1796904569288,
+   "credits": [
+    {
+     "by": "SeanTwice",
+     "lic": "CC0",
+     "src": "https://commons.wikimedia.org/wiki/File:Tea_Farm_in_Kenya.jpg"
+    }
+   ],
+   "deed": "Lease agreement",
+   "desc": "Established tea available on a multi-year lease. The owner can show green leaf delivery records.",
+   "feats": [
+    "Red soil",
+    "Murram road access"
+   ],
+   "featured": false,
+   "kind": "lease",
+   "landmark": "Near a tea buying centre",
+   "locality": "",
+   "name": "Sales desk",
+   "neg": "yes",
+   "phone": "0700 000 000",
+   "photos": [
+    "556351a2cb4770377f108e0ce22c2e1f"
+   ],
+   "price": 30000,
+   "ref": "L035-SMP06",
+   "rep": true,
+   "sample": true,
+   "size": 5,
+   "status": "available",
+   "tarmac": 3,
+   "tenure": "Freehold",
+   "title": "5 acres of tea for lease, Kipchimchim",
+   "unit": "acres",
+   "use": "Agricultural",
+   "ward": "Kipchimchim"
+  },
+  "listings/sample-kimana": {
+   "area": "Kimana",
+   "basis": "per acre",
+   "constituency": "Kajiado South",
+   "county": "Kajiado",
+   "created": 1796929769288,
+   "credits": [
+    {
+     "by": "flightlog",
+     "lic": "CC BY 2.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Kajiado_2017_01.jpg"
+    }
+   ],
+   "deed": "Ready title deed",
+   "desc": "Open grazing land in the Amboseli ecosystem. Suits livestock, a conservancy partnership or a lodge.",
+   "feats": [
+    "Flat terrain",
+    "Murram road access",
+    "Borehole"
+   ],
+   "featured": true,
+   "kind": "sale",
+   "landmark": "Views of Kilimanjaro",
+   "locality": "",
+   "name": "Sales desk",
+   "neg": "yes",
+   "phone": "0700 000 000",
+   "photos": [
+    "28e2340d74d73040cfadc574c617f28e"
+   ],
+   "price": 220000,
+   "ref": "S034-SMP05",
+   "rep": true,
+   "sample": true,
+   "size": 40,
+   "status": "available",
+   "tarmac": 6,
+   "tenure": "Freehold",
+   "title": "40 acres of ranch land near Kimana",
+   "unit": "acres",
+   "use": "Ranch / grazing",
+   "ward": "Kimana"
+  },
+  "listings/sample-kitale": {
+   "area": "Kiminini",
+   "basis": "per acre per season",
+   "constituency": "Kiminini",
+   "county": "Trans Nzoia",
+   "created": 1796879369288,
+   "credits": [
+    {
+     "by": "Cut angles",
+     "lic": "CC BY-SA 4.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Maize_and_beans_farm.jpg"
+    }
+   ],
+   "deed": "Lease agreement",
+   "desc": "Ready-to-plant farmland for the long rains season. Tractor access along the boundary.",
+   "feats": [
+    "Red soil",
+    "Flat terrain",
+    "Murram road access"
+   ],
+   "featured": false,
+   "kind": "lease",
+   "landmark": "Off the Kitale–Webuye road",
+   "locality": "",
+   "name": "Sales desk",
+   "neg": "yes",
+   "phone": "0700 000 000",
+   "photos": [
+    "86941620a4a904ab4b95b71bf525e42a"
+   ],
+   "price": 12000,
+   "ref": "L026-SMP07",
+   "rep": true,
+   "sample": true,
+   "size": 10,
+   "status": "available",
+   "tarmac": 2.5,
+   "tenure": "Freehold",
+   "title": "10 acres for maize and beans, Kiminini",
+   "unit": "acres",
+   "use": "Agricultural",
+   "ward": "Kiminini"
+  },
+  "listings/sample-kitengela": {
+   "area": "Kitengela",
+   "basis": "per plot",
+   "checks": {
+    "docs": "2026-12-11",
+    "kyc": "2026-12-12",
+    "search": "2026-12-11",
+    "visit": "2026-12-10"
+   },
+   "constituency": "Kajiado East",
+   "county": "Kajiado",
+   "created": 1797030569288,
+   "credits": [
+    {
+     "by": "Rotsee",
+     "lic": "CC BY-SA 4.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Kitengela_plains,_view_towards_Nairobi.jpg"
+    }
+   ],
+   "deed": "Ready title deed",
+   "desc": "Residential plots in a growing neighbourhood, with homes already built nearby. Water and power lines run along the access road. Individual title deeds ready for transfer.",
+   "feats": [
+    "Electricity nearby",
+    "Murram road access",
+    "Beacons in place",
+    "Flat terrain",
+    "Near town"
+   ],
+   "featured": true,
+   "kind": "sale",
+   "landmark": "About 1.5 km off Namanga Road",
+   "locality": "",
+   "name": "Sales desk",
+   "neg": "yes",
+   "phone": "0700 000 000",
+   "photos": [
+    "e51f5fd2f538601a6a3072bd1d6ca97e"
+   ],
+   "price": 850000,
+   "ref": "S034-SMP01",
+   "rep": true,
+   "review": "verified",
+   "sample": true,
+   "size": 1,
+   "status": "available",
+   "tarmac": 1.5,
+   "tenure": "Freehold",
+   "title": "50 × 100 plots off Namanga Road, Kitengela",
+   "unit": "plots",
+   "use": "Residential",
+   "verifiedBy": "Sample check",
+   "ward": "Kitengela"
+  },
+  "listings/sample-limuru": {
+   "area": "Ngecha",
+   "basis": "per acre",
+   "constituency": "Limuru",
+   "county": "Kiambu",
+   "created": 1797005369288,
+   "credits": [
+    {
+     "by": "Cmwaura",
+     "lic": "CC BY-SA 4.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Tea_Plantation_in_Kiambu_County_in_Kenya.jpg"
+    }
+   ],
+   "deed": "Ready title deed",
+   "desc": "Mature tea bushes on deep red soil, cool highland climate. Suitable for continued tea farming or a country home with a view.",
+   "feats": [
+    "Red soil",
+    "Water on site",
+    "Electricity nearby",
+    "Sloping / view",
+    "Fenced"
+   ],
+   "featured": true,
+   "kind": "sale",
+   "landmark": "10 minutes from Limuru town",
+   "locality": "",
+   "name": "Sales desk",
+   "neg": "yes",
+   "phone": "0700 000 000",
+   "photos": [
+    "3835220f3bcead6c6fef320b580be3bf"
+   ],
+   "price": 18000000,
+   "ref": "S022-SMP02",
+   "rep": true,
+   "sample": true,
+   "size": 2,
+   "status": "available",
+   "tarmac": 0.8,
+   "tenure": "Freehold",
+   "title": "2 acres of tea in Ngecha, Limuru",
+   "unit": "acres",
+   "use": "Agricultural",
+   "ward": "Ngecha tigoni"
+  },
+  "listings/sample-maaimahiu": {
+   "area": "Mai Mahiu",
+   "basis": "per acre",
+   "constituency": "Naivasha",
+   "county": "Nakuru",
+   "created": 1796980169288,
+   "credits": [
+    {
+     "by": "Roma Neus",
+     "lic": "CC BY 3.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Kenya_2013._The_road_Naivasha-Nairobi_near_Mai_Mahiu_-_panoramio.jpg"
+    }
+   ],
+   "deed": "Ready title deed",
+   "desc": "Road-facing land with escarpment views. Suits a commercial frontage with a home or farm behind.",
+   "feats": [
+    "Tarmac frontage",
+    "Electricity nearby",
+    "Sloping / view"
+   ],
+   "featured": true,
+   "kind": "sale",
+   "landmark": "Short drive from Mai Mahiu town",
+   "locality": "",
+   "name": "Sales desk",
+   "neg": "yes",
+   "phone": "0700 000 000",
+   "photos": [
+    "b1be7c35e85b0e2f3db7455de32e4857"
+   ],
+   "price": 1200000,
+   "ref": "S032-SMP03",
+   "rep": true,
+   "sample": true,
+   "size": 5,
+   "status": "available",
+   "tarmac": 0.3,
+   "tenure": "Freehold",
+   "title": "5 acres along the Mai Mahiu–Naivasha road",
+   "unit": "acres",
+   "use": "Mixed use",
+   "ward": "Maai-mahiu"
+  },
+  "listings/sample-mara": {
+   "area": "Mara",
+   "basis": "per acre per year",
+   "constituency": "Narok West",
+   "county": "Narok",
+   "created": 1796854169288,
+   "credits": [
+    {
+     "by": "Daniel Case",
+     "lic": "CC BY-SA 4.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Savanna_landscape_with_trees,_Northern_Mara,_Kenya.jpg"
+    }
+   ],
+   "deed": "Lease agreement",
+   "desc": "Open savanna for grazing or a conservancy-linked project. Long-term lease preferred.",
+   "feats": [
+    "River frontage",
+    "Flat terrain"
+   ],
+   "featured": false,
+   "kind": "lease",
+   "landmark": "Bordering conservancy land",
+   "locality": "",
+   "name": "Sales desk",
+   "neg": "yes",
+   "phone": "0700 000 000",
+   "photos": [
+    "57ce442ddd3e2baedbde56c3828a6cdd"
+   ],
+   "price": 4000,
+   "ref": "L033-SMP08",
+   "rep": true,
+   "sample": true,
+   "size": 100,
+   "status": "available",
+   "tarmac": 25,
+   "tenure": "Freehold",
+   "title": "100 acres grazing land near the Mara",
+   "unit": "acres",
+   "use": "Ranch / grazing",
+   "ward": "Mara"
+  },
+  "listings/sample-mavoko": {
+   "area": "Kinanie",
+   "basis": "per plot",
+   "constituency": "Mavoko",
+   "county": "Machakos",
+   "created": 1796954969288,
+   "credits": [
+    {
+     "by": "Consolata Ndunda",
+     "lic": "CC BY-SA 4.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Plain_view.jpg"
+    }
+   ],
+   "deed": "Mother title, subdivision ongoing",
+   "desc": "Flat plots in a fast-growing satellite area of Nairobi. Individual titles to be issued once subdivision is complete.",
+   "feats": [
+    "Flat terrain",
+    "Murram road access",
+    "Beacons in place",
+    "Near school"
+   ],
+   "featured": false,
+   "kind": "sale",
+   "landmark": "Near the Namanga Road and Mombasa Road junction",
+   "locality": "",
+   "name": "Sales desk",
+   "neg": "yes",
+   "phone": "0700 000 000",
+   "photos": [
+    "627bbeddd0b563a75439541ef312051c"
+   ],
+   "price": 1350000,
+   "ref": "S016-SMP04",
+   "rep": true,
+   "sample": true,
+   "size": 1,
+   "status": "available",
+   "tarmac": 2,
+   "tenure": "Freehold",
+   "title": "1/8 acre plots in Kinanie, Athi River",
+   "unit": "plots",
+   "use": "Residential",
+   "ward": "Kinanie"
+  },
+  "produce/sample-avocados": {
+   "area": "Ithiru",
+   "constituency": "Kandara",
+   "county": "Murang'a",
+   "created": 1797251216138,
+   "credits": [],
+   "crop": "Avocados",
+   "desc": "Hass avocados from smallholder farms, picked mature and graded for size.",
+   "grade": "Export grade",
+   "min": 100,
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "photos": [],
+   "price": 60,
+   "qty": 5000,
+   "ready": "2026-12-20",
+   "ref": "F021-SMP05",
+   "rep": false,
+   "sample": true,
+   "status": "available",
+   "unit": "kg",
+   "variety": "Hass",
+   "ward": "Ithiru"
+  },
+  "produce/sample-maize": {
+   "area": "Kiminini",
+   "constituency": "Kiminini",
+   "county": "Trans Nzoia",
+   "created": 1797305216138,
+   "credits": [
+    {
+     "by": "Cut angles",
+     "lic": "CC BY-SA 4.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Maize_and_beans_farm.jpg"
+    }
+   ],
+   "crop": "Maize",
+   "desc": "Dried to about 13% moisture and stored in a raised store. Moisture reading available on request.",
+   "grade": "Grade 1",
+   "min": 1,
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "photos": [
+    "86941620a4a904ab4b95b71bf525e42a"
+   ],
+   "price": 3600,
+   "qty": 300,
+   "ready": "2026-12-15",
+   "ref": "F026-SMP02",
+   "rep": true,
+   "sample": true,
+   "status": "available",
+   "unit": "bag (90 kg)",
+   "variety": "Dry white maize",
+   "ward": "Kiminini"
+  },
+  "produce/sample-onions": {
+   "area": "Kimana",
+   "constituency": "Kajiado South",
+   "county": "Kajiado",
+   "created": 1797269216138,
+   "credits": [],
+   "crop": "Onions",
+   "desc": "Cured red onions in 13 kg nets.",
+   "grade": "Grade 1",
+   "min": 1,
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "photos": [],
+   "price": 900,
+   "qty": 600,
+   "ready": "2026-12-18",
+   "ref": "F034-SMP04",
+   "rep": false,
+   "sample": true,
+   "status": "available",
+   "unit": "net",
+   "variety": "Red Creole",
+   "ward": "Kimana"
+  },
+  "produce/sample-potatoes": {
+   "area": "Njabini",
+   "constituency": "Kinangop",
+   "county": "Nyandarua",
+   "created": 1797323216138,
+   "credits": [],
+   "crop": "Potatoes",
+   "desc": "Freshly harvested Shangi, sorted and packed in 50 kg bags. Good for chips and home cooking.",
+   "grade": "Grade 1",
+   "min": 1,
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "photos": [],
+   "price": 2600,
+   "qty": 400,
+   "ready": "2026-12-17",
+   "ref": "F018-SMP01",
+   "rep": false,
+   "sample": true,
+   "status": "available",
+   "unit": "bag (50 kg)",
+   "variety": "Shangi",
+   "ward": "Njabini/kiburu"
+  },
+  "produce/sample-tomatoes": {
+   "area": "Rombo",
+   "constituency": "Kajiado South",
+   "county": "Kajiado",
+   "created": 1797287216138,
+   "credits": [],
+   "crop": "Tomatoes",
+   "desc": "Firm, red tomatoes from irrigated farms near Loitokitok. Picked to order.",
+   "grade": "Grade 1",
+   "min": 1,
+   "name": "Farm desk",
+   "phone": "0700 000 000",
+   "photos": [],
+   "price": 4600,
+   "qty": 150,
+   "ready": "2026-12-16",
+   "ref": "F034-SMP03",
+   "rep": false,
+   "sample": true,
+   "status": "available",
+   "unit": "crate",
+   "variety": "Anna F1",
+   "ward": "Rombo"
+  },
+  "pools/sample-lorry-maize": {
+   "capacity": 110,
+   "coordName": "Lorry desk",
+   "coordPhone": "0700 000 000",
+   "created": 1797312416138,
+   "credits": [],
+   "crop": "Maize",
+   "drops": [
+    {
+     "name": "Kitengela",
+     "time": "Tue 10am to 1pm",
+     "where": "Town bus park"
+    },
+    {
+     "name": "Mlolongo",
+     "time": "Tue 8am to 11am",
+     "where": "Mombasa Road stage"
+    },
+    {
+     "name": "Machakos town",
+     "time": "Tue 1pm to 4pm",
+     "where": "Main bus park"
+    }
+   ],
+   "fromArea": "Kiminini",
+   "fromCon": "Kiminini",
+   "fromCounty": "Trans Nzoia",
+   "fromWard": "Kiminini",
+   "leaves": "2026-12-22",
+   "photos": [],
+   "price1": 4300,
+   "price2": 4100,
+   "price3": 3900,
+   "produceId": "sample-maize",
+   "ref": "T026-SMP02",
+   "reserved": 110,
+   "sample": true,
+   "status": "open",
+   "t2": 10,
+   "t3": 40,
+   "unit": "bag (90 kg)",
+   "variety": "Dry white maize"
+  },
+  "pools/sample-lorry-potatoes": {
+   "capacity": 200,
+   "coordName": "Lorry desk",
+   "coordPhone": "0700 000 000",
+   "created": 1797323216138,
+   "credits": [],
+   "crop": "Potatoes",
+   "drops": [
+    {
+     "name": "Wakulima Market",
+     "time": "Sat 6am to 10am",
+     "where": "Nairobi CBD"
+    },
+    {
+     "name": "Githurai 45",
+     "time": "Sat 9am to 12pm",
+     "where": "Thika Road stage"
+    },
+    {
+     "name": "Kitengela",
+     "time": "Sat 11am to 2pm",
+     "where": "Town bus park"
+    }
+   ],
+   "fromArea": "Njabini",
+   "fromCon": "Kinangop",
+   "fromCounty": "Nyandarua",
+   "fromWard": "Njabini/kiburu",
+   "leaves": "2026-12-19",
+   "photos": [],
+   "price1": 3200,
+   "price2": 3000,
+   "price3": 2800,
+   "produceId": "sample-potatoes",
+   "ref": "T018-SMP01",
+   "reserved": 128,
+   "sample": true,
+   "status": "open",
+   "t2": 10,
+   "t3": 50,
+   "unit": "bag (50 kg)",
+   "variety": "Shangi"
+  },
+  "pools/sample-lorry-tomatoes": {
+   "capacity": 120,
+   "coordName": "Lorry desk",
+   "coordPhone": "0700 000 000",
+   "created": 1797301616138,
+   "credits": [],
+   "crop": "Tomatoes",
+   "drops": [
+    {
+     "name": "Wakulima Market",
+     "time": "Sat 6am to 10am",
+     "where": "Nairobi CBD"
+    },
+    {
+     "name": "Githurai 45",
+     "time": "Sat 9am to 12pm",
+     "where": "Thika Road stage"
+    }
+   ],
+   "fromArea": "Rombo",
+   "fromCon": "Kajiado South",
+   "fromCounty": "Kajiado",
+   "fromWard": "Rombo",
+   "leaves": "2026-12-17",
+   "photos": [],
+   "price1": 5500,
+   "price2": 5200,
+   "price3": 4900,
+   "produceId": "sample-tomatoes",
+   "ref": "T034-SMP03",
+   "reserved": 120,
+   "sample": true,
+   "status": "full",
+   "t2": 10,
+   "t3": 40,
+   "unit": "crate",
+   "variety": "Anna F1"
+  },
+  "site/info": {
+   "name": "Shamba Yetu Lands",
+   "tillName": "Delight Care Plus",
+   "till": "Till 4977609"
+  }
+ },
+ "assets": {
+  "e51f5fd2f538601a6a3072bd1d6ca97e": "photos/kitengela.jpg",
+  "28e2340d74d73040cfadc574c617f28e": "photos/kajiado1.jpg",
+  "3835220f3bcead6c6fef320b580be3bf": "photos/kiambutea.jpg",
+  "556351a2cb4770377f108e0ce22c2e1f": "photos/teacc0.jpg",
+  "b1be7c35e85b0e2f3db7455de32e4857": "photos/maimahiu.jpg",
+  "86941620a4a904ab4b95b71bf525e42a": "photos/maizebeans.jpg",
+  "627bbeddd0b563a75439541ef312051c": "photos/machakos.jpg",
+  "57ce442ddd3e2baedbde56c3828a6cdd": "photos/mara.jpg",
+  "5746c7416f21ec880ce047c22eb4caa4": "photos/tigoni.jpg"
+ }
+}

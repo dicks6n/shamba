@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set up (or update) the Shamba Yetu Lands pay page on PythonAnywhere.
+# Set up (or update) Shamba Yetu Lands on PythonAnywhere: the land site and its M-Pesa pay page.
 #
 # First time, in a PythonAnywhere Bash console:
 #   git clone https://github.com/dicks6n/shamba.git ~/shamba && bash ~/shamba/deploy/pythonanywhere.sh
@@ -52,8 +52,9 @@ else
     echo "     Keeping the existing .env"
 fi
 
-echo "4/6  Database and static files"
+echo "4/6  Database, listings and photos"
 "$VENV/bin/python" manage.py migrate --noinput -v0
+"$VENV/bin/python" manage.py load_seed
 "$VENV/bin/python" manage.py collectstatic --noinput -v0
 "$VENV/bin/python" manage.py check --deploy 2>/dev/null | tail -1 || true
 
@@ -90,7 +91,7 @@ fi
 
 if ! "$VENV/bin/python" manage.py shell -c "from django.contrib.auth import get_user_model as g; raise SystemExit(0 if g().objects.filter(is_superuser=True).exists() else 1)"; then
     echo
-    echo "Create the team login for https://$HOST/admin/ (payments are listed there):"
+    echo "Create the team login (used at https://$HOST/team/ and /admin/):"
     "$VENV/bin/python" manage.py createsuperuser
 fi
 
@@ -102,7 +103,7 @@ Done. On the Web tab, check once:
   Force HTTPS:   on
 Then press Reload.
 
-Test it:  https://$HOST/pay/?amount=1000&ref=TEST
-Payment link for the land site's Business details:
-  https://$HOST/pay/?amount={amount}&ref={ref}
+Your site:     https://$HOST/
+Team sign-in:  https://$HOST/team/   (then the page shows Post and the team desk)
+Pay page test: https://$HOST/pay/?amount=1000&ref=TEST
 DONE

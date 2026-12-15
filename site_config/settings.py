@@ -1,4 +1,4 @@
-"""Shamba Yetu Lands: the land page plus /pay/ (M-Pesa STK push to the Delight Care Plus till).
+"""Shamba Yetu Lands: the land site, its data store, and /pay/ (M-Pesa STK push to the Delight Care Plus till).
 
 Settings come from environment variables, or from a .env file next to manage.py (KEY=value lines).
 """
@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.humanize",
     "pay",
+    "store",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -64,6 +65,10 @@ TIME_ZONE = "Africa/Nairobi"
 USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_URL = "/media/"
+DATA_UPLOAD_MAX_MEMORY_SIZE = 12 * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = 12 * 1024 * 1024
 
 LOGGING = {
     "version": 1,
@@ -91,7 +96,7 @@ MPESA_CALLBACK_TOKEN = env("MPESA_CALLBACK_TOKEN")        # long random string; 
 PAY_AMOUNTS = {int(a) for a in env("PAY_AMOUNTS", "500,1000,1500,3000").split(",") if a.strip().isdigit()}
 PAY_LABEL = env("PAY_LABEL", "Shamba Yetu Lands")
 PAY_PAYEE = env("PAY_PAYEE", "Delight Care Plus")
-PAY_RETURN_URL = env("PAY_RETURN_URL", "https://claude.ai/artifact/3tqHmajgxqF4vPYPqrXbaU")
+PAY_RETURN_URL = env("PAY_RETURN_URL", SITE_URL + "/")
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

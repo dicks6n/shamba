@@ -1361,7 +1361,7 @@ let editing=null,photos=[];
 const drawThumbs=()=>{$('#pThumbs').innerHTML=photos.map((p,i)=>`<div><img src="${esc(p.url)}" alt=""><button type="button" data-rm="${i}" aria-label="Remove photo">×</button></div>`).join('')};
 $('#pThumbs').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){photos.splice(+b.dataset.rm,1);drawThumbs()}};
 function openPost(r){
-  if(!db){toast('Posting opens once the listings store connects. Sign in to Claude and reload.');return}
+  if(!db){toast('Posting opens once the listings store connects. Reload the page and try again.');return}
   if(canWrite===false){toast('Only the team can post land here.');return}
   editing=r||null;$('#pForm').reset();setBasis();$('#pMsg').textContent='';
   $('#pHead').textContent=r?'Edit listing':'Post land';$('#pSave').textContent=r?'Save changes':'Publish listing';
@@ -1673,7 +1673,7 @@ const tCas=cascade($('#tCounty'),$('#tCon'),$('#tWard'),'Choose constituency','C
 const setLoc=(pre,cas,c,k,w)=>{$('#'+pre+'County').value=c||'';cas.onC();$('#'+pre+'Con').value=k||'';cas.onK();$('#'+pre+'Ward').value=w||''};
 let qEditing=null,tEditing=null;
 function openProd(f){
-  if(!db){toast('Sign in to Claude and reload to post.');return}
+  if(!db){toast('Reload the page and try again.');return}
   qEditing=f||null;$('#qForm').reset();$('#qMsg').textContent='';$('#qHead').textContent=f?'Edit farm produce':'Post farm produce';$('#qSave').textContent=f?'Save changes':'Publish produce';
   $('#qReady').value=todayStr();
   if(f){const v={qCrop:f.crop,qVariety:f.variety,qUnit:f.unit,qPrice:f.price,qDPrice:f.dprice,qQty:f.qty,qMin:f.min,qReady:f.ready,qGrade:f.grade,qStatus:f.status,qReview:f.review||'approved',qDesc:f.desc,qArea:f.area,qName:f.name,qPhone:f.phone};for(const k in v)if(v[k]!=null)$('#'+k).value=v[k];
@@ -1691,7 +1691,7 @@ $('#qForm').onsubmit=async e=>{e.preventDefault();
   $('#qSave').disabled=true;
   try{await (qEditing?db.doc('produce/'+qEditing.id):db.collection('produce').doc()).set(d);$('#dProd').close();toast($('#qReview').value==='pending'?'Saved as waiting for approval. Approve it from the team desk.':qEditing?'Produce updated':'Produce published')}catch(err){writeFail(err)}finally{$('#qSave').disabled=false}};
 function openLorry(p,fromFarm){
-  if(!db){toast('Sign in to Claude and reload to post.');return}
+  if(!db){toast('Reload the page and try again.');return}
   tEditing=p||null;$('#tForm').reset();$('#tMsg').textContent='';$('#tHead').textContent=p?'Edit shared lorry':'Start a shared lorry';$('#tSave').textContent=p?'Save changes':'Publish lorry';
   $('#tProd').innerHTML='<option value="">None</option>'+produce.map(f=>`<option value="${esc(f.id)}">${esc(f.crop)}${f.variety?', '+esc(f.variety):''} · ${esc(f.ward||'')}, ${esc(f.county||'')}</option>`).join('');
   $('#tTruck').innerHTML='<option value="">Not assigned yet</option>'+trucks.filter(t=>t.status==='approved').map(t=>`<option value="${esc(t.id)}">${esc(t.name)} · ${esc(truckShort(t))}</option>`).join('');
@@ -2083,7 +2083,7 @@ fetch('locations.json').then(r=>r.json()).then(d=>{
 (async()=>{
   const timer=setTimeout(()=>{if(!rows.length)$('#lCount').textContent='Still loading listings…'},10000);
   try{db=await window.claude?.use?.('db')}catch{db=null}
-  if(!db){clearTimeout(timer);$('#lCount').textContent='Sign in to Claude to see listings.';applyRole();return}
+  if(!db){clearTimeout(timer);$('#lCount').textContent='Listings could not load. Reload the page.';applyRole();return}
   try{assets=await claude.use('assets')}catch{assets=null}
   try{const u=await claude.use('user');const w=u?await u.can('data.write'):null;canWrite=w==null?null:!!w;canAdmin=!!(u&&await u.canEdit?.())}catch{canWrite=null}
   applyRole();

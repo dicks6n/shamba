@@ -102,10 +102,3 @@ class CallbackTokenTests(TestCase):
         self.client.post("/pay/callback/?t=s3cret", json.dumps(body), content_type="application/json")
         qp.refresh_from_db()
         self.assertEqual((qp.status, qp.receipt), ("PAID", "FAKE000000"))
-
-
-class HomeTests(TestCase):
-    def test_home_sends_visitors_to_the_land_site(self):
-        r = self.client.get("/")
-        self.assertEqual(r.status_code, 302)
-        self.assertIn("claude.ai", r["Location"])
