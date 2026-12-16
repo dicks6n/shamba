@@ -243,7 +243,7 @@ def _rows(section, show, q):
                                                  x.get("basis"), x.get("ref")) if p)
             row["status_opts"] = LAND_STATUS
             row["checks"] = [(k, lab, (x.get("checks") or {}).get(k, "")) for k, lab in LAND_CHECKS]
-            row["view"] = f"/#l-{d.key}"
+            row["view"] = f"/land/#l-{d.key}"
         elif section == "produce":
             row["price"] = _kes(x.get("price")) + (f" / {x['unit']}" if x.get("unit") else "")
             row["sub"] = " · ".join(p for p in (f"{x.get('qty')} available" if x.get("qty") else "", x.get("grade"),
@@ -382,6 +382,12 @@ def act(request, section, key):
     if what == "status":
         data["status"] = request.POST.get("value", "")[:20]
         msg = "Status updated."
+        if coll == "orders" and data.get("paidBy") == "card":
+            from sacco.services import settle_card_order
+            note = settle_card_order(doc, data["status"])
+            data = {**data, **{k: v for k, v in (doc.data or {}).items() if k in ("refunded", "credited")}}
+            if note:
+                msg += " " + note
     elif what == "approve":
         data["review"] = "approved"
         msg = "Approved. It is now live."
@@ -463,7 +469,8 @@ def orders(request, visits=False):
         wa = "254" + digits[1:] if digits.startswith("0") else digits
         rows.append({"id": d.key, "kind": kind, "name": x.get("name", ""), "phone": x.get("phone", ""), "sub": sub,
                      "wa": wa if len(wa) == 12 and wa.startswith("254") else "",
-                     "code": x.get("code", ""), "fee": _kes(x.get("fee")) if is_visit else "",
+                     "code": x.get("code", "") or (f"Paid by Shamba Pay card •{x.get('cardLast4', '')}"
+                                                  if x.get("paidBy") == "card" else ""), "fee": _kes(x.get("fee")) if is_visit else "",
                      "status": x.get("status") or "pending", "opts": opts, "note": x.get("note", ""),
                      "created": datetime.fromtimestamp((x.get("created") or 0) / 1000,
                                                                 tz=timezone.get_current_timezone())

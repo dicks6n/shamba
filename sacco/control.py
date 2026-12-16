@@ -9,7 +9,7 @@ from django.views.decorators.http import require_POST
 from control.views import _ctx, team_only
 
 from . import services
-from .models import Entry, Loan, Member, Repayment, Sale
+from .models import Card, Entry, Loan, Member, Repayment, Sale
 
 
 def _who(request):
@@ -38,12 +38,13 @@ def overview(request):
         qs = qs.filter(Q(number__icontains=q) | Q(user__username__icontains=q) | Q(user__first_name__icontains=q))
     rows = [{"m": m, "st": services.standing(m, r)} for m in qs]
     rows.sort(key=lambda x: -x["st"]["score"])
-    deposits = Entry.objects.filter(kind="deposit", status="done").aggregate(s=Sum("amount"))["s"] or 0
-    out = Entry.objects.filter(kind="withdrawal", status="done").aggregate(s=Sum("amount"))["s"] or 0
+    deposits = Entry.objects.filter(kind__in=Entry.PLUS, status="done").aggregate(s=Sum("amount"))["s"] or 0
+    out = Entry.objects.exclude(kind__in=Entry.PLUS).filter(status="done").aggregate(s=Sum("amount"))["s"] or 0
     running = list(Loan.objects.filter(status="disbursed"))
     stats = [("Members", Member.objects.count()), ("Savings held", f"KES {deposits - out:,}"),
              ("Loans running", len(running)), ("Owed to the Sacco", f"KES {sum(ln.balance() for ln in running):,}"),
              ("Overdue loans", sum(1 for ln in running if ln.overdue())),
+             ("Cards active", Card.objects.filter(status="active").count()),
              ("Sales recorded", f"KES {Sale.objects.aggregate(s=Sum('amount'))['s'] or 0:,}")]
     return render(request, "sacco/control.html", _ctx(
         request, "sacco", r=r, rows=rows, q=q, stats=stats,
@@ -73,6 +74,16 @@ def member(request, pk):
         elif what == "delsale":
             Sale.objects.filter(member=m, pk=request.POST.get("id"), source="team").delete()
             messages.success(request, "Sale removed.")
+        elif what in ("freeze", "unfreeze", "cancelcard"):
+            c = m.cards.filter(pk=request.POST.get("id")).first()
+            if c:
+                c.status = {"freeze": "frozen", "unfreeze": "active", "cancelcard": "cancelled"}[what]
+                c.save(update_fields=["status"])
+                messages.success(request, f"Card ending {c.last4}: {c.get_status_display().lower()}.")
+        elif what == "resetpin":
+            m.pin = ""
+            m.save(update_fields=["pin"])
+            messages.success(request, "PIN cleared. The member sets a new one from their account.")
         elif what in ("active", "suspended"):
             m.status = what
             m.save(update_fields=["status"])
@@ -83,7 +94,8 @@ def member(request, pk):
     services.sync_sales([m])
     loans = list(m.loans.all())
     return render(request, "sacco/control_member.html", _ctx(
-        request, "sacco", m=m, st=services.standing(m), entries=m.entries.all(), sales=m.sales.all(), loans=loans,
+        request, "sacco", m=m, st=services.standing(m), entries=m.entries.select_related("card"),
+        cards=m.cards.all(), sales=m.sales.all(), loans=loans,
         today=timezone.localdate().isoformat()))
 
 

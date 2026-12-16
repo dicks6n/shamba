@@ -11,7 +11,7 @@ from pay.models import Payment
 from pay.views import handle_callback
 from store.models import Doc
 
-from .models import Entry, Loan, Member, Sale
+from .models import Card, Entry, Loan, Member, Sale
 from . import services
 
 
@@ -122,8 +122,8 @@ class SaccoTests(TestCase):
 
     def test_limits_and_withdrawal(self):
         m = self.join()
-        r = self.client.post("/sacco/loan/", {"amount": "1000", "months": "2", "purpose": "x"}, follow=True)
-        self.assertContains(r, "months as a member")
+        r = self.client.post("/sacco/loan/", {"amount": "1000", "months": "2", "purpose": "x"})
+        self.assertContains(r, "months as a member", status_code=400)
         self.assertEqual(Loan.objects.count(), 0)
         Entry.objects.create(member=m, kind="deposit", amount=3000)
         self.client.post("/sacco/withdraw/", {"amount": "5000"})
@@ -147,3 +147,105 @@ class SaccoTests(TestCase):
         r = self.client.get(f"/control/sacco/m/{m.pk}/")
         self.assertContains(r, "Maize to NCPB")
         self.assertContains(self.client.get("/control/site/"), "Loan interest")
+
+
+class BankingTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.a = User.objects.create_user("254722000011", password="pass-12345", first_name="Akinyi")
+        self.b = User.objects.create_user("254722000022", password="pass-12345", first_name="Baraka")
+        self.staff = User.objects.create_user("team", password="pass-12345", is_staff=True)
+        self.ma = services.join(self.a)
+        self.mb = services.join(self.b)
+        self.ma.set_pin("4826")
+        Entry.objects.create(member=self.ma, kind="deposit", amount=50000)
+        self.client.force_login(self.a)
+
+    def test_send_money_by_account_number_or_phone(self):
+        r = self.client.post("/sacco/send/", {"to": self.mb.number, "amount": "3000", "pin": "4826"})
+        self.assertRedirects(r, "/sacco/", fetch_redirect_response=False)
+        self.client.post("/sacco/send/", {"to": "0722000022", "amount": "1000", "pin": "4826"})
+        self.assertEqual(self.ma.savings(), 46000)
+        self.assertEqual(self.mb.savings(), 4000)
+        r = self.client.post("/sacco/send/", {"to": self.mb.number, "amount": "100", "pin": "0000"})
+        self.assertContains(r, "Wrong PIN", status_code=400)
+        r = self.client.post("/sacco/send/", {"to": self.mb.number, "amount": "999999", "pin": "4826"})
+        self.assertContains(r, "You can send up to", status_code=400)
+        r = self.client.post("/sacco/send/", {"to": "SY99999", "amount": "100", "pin": "4826"})
+        self.assertContains(r, "No member", status_code=400)
+        self.assertEqual(self.mb.savings(), 4000)
+
+    def test_cards_lock_limit_and_reveal(self):
+        self.client.post("/sacco/cards/", {"label": "House", "colour": "gold", "limit": "5000"})
+        c = Card.objects.get(member=self.ma)
+        self.assertEqual(len(c.number), 16)
+        self.assertTrue(c.number.startswith("9254"))
+        r = self.client.get("/sacco/cards/")
+        self.assertContains(r, c.masked)
+        self.assertNotContains(r, c.spaced)
+        r = self.client.post(f"/sacco/cards/{c.pk}/", {"do": "reveal", "pin": "4826"})
+        self.assertContains(r, c.spaced)
+        self.client.post(f"/sacco/cards/{c.pk}/", {"do": "freeze"})
+        c.refresh_from_db()
+        self.assertEqual(c.status, "frozen")
+        with self.assertRaises(services.BankError):
+            services.card_pay(c, 100, "4826", "test")
+        self.client.post(f"/sacco/cards/{c.pk}/", {"do": "unfreeze"})
+        c.refresh_from_db()
+        services.card_pay(c, 4000, "4826", "test")
+        with self.assertRaises(services.BankError):
+            services.card_pay(c, 2000, "4826", "test")      # over the daily limit
+        self.assertEqual(self.ma.savings(), 46000)
+
+    def test_pay_for_materials_by_card_then_refund_or_credit(self):
+        c = services.new_card(self.ma, limit=100000)
+        seller_user = self.b
+        Doc.objects.create(coll="materials", key="mat1", data={"cat": "ballast", "title": "Ballast", "price": 2000,
+                                                               "unit": "tonne", "review": "approved",
+                                                               "owner": seller_user.pk, "county": "Machakos"})
+        r = self.client.post("/materials/mat1/", {"qty": "5", "mode": "pickup", "pay": "card", "card": c.pk,
+                                                  "pin": "1111"})
+        self.assertContains(r, "Wrong PIN")
+        self.assertFalse(Doc.objects.filter(coll="orders").exists())
+        r = self.client.post("/materials/mat1/", {"qty": "5", "mode": "pickup", "pay": "card", "card": c.pk,
+                                                  "pin": "4826"})
+        self.assertRedirects(r, "/account/", fetch_redirect_response=False)
+        o = Doc.objects.get(coll="orders")
+        self.assertEqual(o.data["paidBy"], "card")
+        self.assertEqual(self.ma.savings(), 40000)
+        self.client.force_login(self.staff)
+        self.client.post(f"/control/orders/{o.key}/do/", {"do": "status", "value": "delivered"})
+        self.assertEqual(self.mb.savings(), 10000)                 # supplier paid into their Sacco account
+        self.client.post(f"/control/orders/{o.key}/do/", {"do": "status", "value": "delivered"})
+        self.assertEqual(self.mb.savings(), 10000)                 # only once
+        # a second order, cancelled: refunded
+        self.client.force_login(self.a)
+        self.client.post("/materials/mat1/", {"qty": "1", "mode": "pickup", "pay": "card", "card": c.pk, "pin": "4826"})
+        o2 = Doc.objects.filter(coll="orders").exclude(key=o.key).get()
+        self.client.force_login(self.staff)
+        self.client.post(f"/control/orders/{o2.key}/do/", {"do": "status", "value": "cancelled"})
+        self.assertEqual(self.ma.savings(), 40000)
+
+    def test_statement_and_csv(self):
+        services.send(self.ma, self.mb.number, 2500, "4826", "seeds")
+        r = self.client.get("/sacco/statement/")
+        self.assertContains(r, "Money sent")
+        self.assertContains(r, "47,500")
+        r = self.client.get("/sacco/statement/?csv=1")
+        self.assertEqual(r["Content-Type"], "text/csv")
+        self.assertIn("Money sent", r.content.decode())
+
+    def test_pin_rules(self):
+        self.client.force_login(self.b)
+        r = self.client.post("/sacco/pin/", {"new": "1234", "new2": "1234"})
+        self.assertContains(r, "harder to guess", status_code=400)
+        self.client.post("/sacco/pin/", {"new": "5093", "new2": "5093"})
+        self.mb.refresh_from_db()
+        self.assertTrue(self.mb.check_pin("5093"))
+        r = self.client.post("/sacco/pin/", {"password": "wrong", "new": "6021", "new2": "6021"})
+        self.assertContains(r, "password is wrong", status_code=400)
+
+    def test_bank_pages_render(self):
+        for url in ("/sacco/", "/sacco/save/", "/sacco/send/", "/sacco/withdraw/", "/sacco/loan/", "/sacco/pin/",
+                    "/sacco/cards/", "/sacco/statement/"):
+            self.assertEqual(self.client.get(url).status_code, 200, url)

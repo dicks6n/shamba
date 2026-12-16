@@ -133,6 +133,10 @@ def detail(request, key):
     form = {"qty": x.get("min") or 1, "mode": "delivery" if x.get("delivery") != "pickup" else "pickup",
             "county": x.get("county", ""), "address": "", "date": "", "note": ""}
     errors = []
+    sacco_cards = []
+    if request.user.is_authenticated:
+        from sacco.models import Card
+        sacco_cards = list(Card.objects.filter(member__user=request.user, status="active", member__status="active"))
     if request.method == "POST":
         if not request.user.is_authenticated:
             return redirect(f"/account/login/?next=/materials/{key}/")
@@ -146,21 +150,39 @@ def detail(request, key):
             errors.append("Tell us where to deliver.")
         if x.get("status") == "soldout":
             errors.append("This is sold out right now.")
+        pay_by = request.POST.get("pay", "later")
+        card = next((c for c in sacco_cards if str(c.pk) == request.POST.get("card")), None) if pay_by == "card" else None
+        if pay_by == "card" and not card:
+            errors.append("Choose your Shamba Pay card.")
         if not errors:
+            from django.db import transaction
             from members.models import Profile
+            from sacco.services import BankError, card_pay
             p = Profile.objects.filter(user=request.user).first()
             phone = ("0" + p.phone[3:]) if p else request.user.username
             price = _num(x.get("price")) or 0
             okey = "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(20))
-            Doc.objects.create(coll="orders", key=okey, data={
-                "kind": "material", "materialId": key, "title": x.get("title", ""), "cat": x.get("cat", ""),
-                "qty": qty, "unit": x.get("unit", ""), "price": price, "total": price * qty, "mode": form["mode"],
-                "county": form["county"], "addr": form["address"], "date": form["date"], "note": form["note"],
-                "supplier": x.get("name", ""), "supplierPhone": x.get("phone", ""), "supplierOwner": x.get("owner"),
-                "name": request.user.get_full_name() or phone, "phone": phone, "owner": request.user.pk,
-                "status": "pending", "created": int(timezone.now().timestamp() * 1000)})
-            messages.success(request, "Order sent. Our team will call you to confirm the price, transport and date.")
-            return redirect("/account/")
+            extra = {}
+            try:
+                with transaction.atomic():
+                    if card:
+                        e = card_pay(card, price * qty, request.POST.get("pin", ""), f"{qty} {x.get('unit', '')} {x.get('title', '')}", okey)
+                        extra = {"paidBy": "card", "paid": True, "cardMember": card.member_id, "cardEntry": e.pk,
+                                 "cardLast4": card.last4}
+                    Doc.objects.create(coll="orders", key=okey, data={**extra,
+                    "kind": "material", "materialId": key, "title": x.get("title", ""), "cat": x.get("cat", ""),
+                    "qty": qty, "unit": x.get("unit", ""), "price": price, "total": price * qty, "mode": form["mode"],
+                    "county": form["county"], "addr": form["address"], "date": form["date"], "note": form["note"],
+                    "supplier": x.get("name", ""), "supplierPhone": x.get("phone", ""), "supplierOwner": x.get("owner"),
+                    "name": request.user.get_full_name() or phone, "phone": phone, "owner": request.user.pk,
+                    "status": "pending", "created": int(timezone.now().timestamp() * 1000)})
+            except BankError as ex:
+                errors.append(str(ex))
+            if not errors:
+                messages.success(request, ("Paid with your card ending " + card.last4 + ". " if card else "")
+                                 + "Order sent. Our team will call you to confirm transport and the date.")
+                return redirect("/account/")
     more = [_item(o) for o in _live() if o.key != key and (o.data or {}).get("cat") == x.get("cat")][:3]
     return render(request, "materials/detail.html", {"item": item, "form": form, "errors": errors, "more": more,
-                                                      "counties": _counties(), "delivery": DELIVERY})
+                                                      "counties": _counties(), "delivery": DELIVERY,
+                                                      "sacco_cards": sacco_cards})

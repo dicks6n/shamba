@@ -1,0 +1,52 @@
+{% extends "members/base.html" %}{% load humanize %}
+{% block title %}{{ a.0 }} · {{ r.name }}{% endblock %}
+{% block brandsub %}{{ r.name }}{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "sacco/_bank.html" %}{% endblock %}
+{% block content %}
+<form method="post" class="panel formcard">{% csrf_token %}
+  <a class="back" href="/sacco/">← Back to my account</a>
+  <div><p class="kicker" style="margin:0">{{ a.1 }}</p><h1>{{ a.0 }}</h1><p class="soft" style="margin:6px 0 0">{{ a.2 }}</p></div>
+  {% if error %}<div class="errors"><p>{{ error }}</p></div>{% endif %}
+  {% if what != "pin" %}<div class="mini"><div><span>Available</span><b>KES {{ st.can_withdraw|intcomma }}</b></div><div><span>{% if what == "loan" %}Loan limit{% else %}Account{% endif %}</span><b>{% if what == "loan" %}KES {{ st.limit|intcomma }}{% else %}{{ m.number }}{% endif %}</b></div></div>{% endif %}
+
+  {% if what == "save" %}
+    <label class="f">How much? (KES)<input class="amountin" name="amount" type="number" min="10" max="150000" required value="{{ form.amount }}" inputmode="numeric" placeholder="0"></label>
+    <div class="chips"><button type="button" data-v="500">500</button><button type="button" data-v="1000">1,000</button><button type="button" data-v="2000">2,000</button><button type="button" data-v="5000">5,000</button></div>
+    <button class="btn" type="submit">Continue to M-Pesa</button>
+    <p class="soft small" style="margin:0">You get a prompt on your phone. Enter your M-Pesa PIN and the money shows here at once.</p>
+  {% elif what == "send" %}
+    <label class="f">To: account number or phone<input name="to" required value="{{ form.to }}" placeholder="SY00002 or 0712 345 678" autocomplete="off"></label>
+    <label class="f">How much? (KES)<input class="amountin" name="amount" type="number" min="10" required value="{{ form.amount }}" inputmode="numeric" placeholder="0"></label>
+    <label class="f">What for? (optional)<input name="note" value="{{ form.note }}" maxlength="200" placeholder="e.g. For the seeds"></label>
+    <label class="f">Your PIN<input class="pin" name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off"></label>
+    <button class="btn" type="submit" {% if not m.pin %}disabled{% endif %}>Send money</button>
+    {% if not m.pin %}<p class="small" style="margin:0"><a href="/sacco/pin/?next=/sacco/send/">Set your PIN first</a>.</p>{% else %}<p class="soft small" style="margin:0">Free. It arrives at once. Check the name before you send.</p>{% endif %}
+  {% elif what == "withdraw" %}
+    <label class="f">How much? (KES)<input class="amountin" name="amount" type="number" min="1" max="{{ st.can_withdraw }}" required value="{{ form.amount }}" inputmode="numeric" placeholder="0"></label>
+    <label class="f">Note (optional)<input name="note" value="{{ form.note }}" maxlength="200"></label>
+    {% if m.pin %}<label class="f">Your PIN<input class="pin" name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off"></label>{% endif %}
+    <button class="btn" type="submit" {% if not st.can_withdraw %}disabled{% endif %}>Send to my M-Pesa ({{ m.phone }})</button>
+    <p class="soft small" style="margin:0">Our team sends it and you get an M-Pesa message.{% if st.owed %} Money held for your loan stays in until the loan is paid.{% endif %}</p>
+  {% elif what == "loan" %}
+    {% if st.can_borrow %}
+    <label class="f">How much? (KES, up to {{ st.limit|intcomma }})<input class="amountin" name="amount" id="lAmt" type="number" min="500" max="{{ st.limit }}" step="100" required value="{{ form.amount }}" inputmode="numeric" placeholder="0"></label>
+    <label class="f">Pay back over<select name="months" id="lMon">{% for n in months %}<option value="{{ n }}" {% if n|stringformat:"s" == form.months %}selected{% endif %}>{{ n }} month{{ n|pluralize }}</option>{% endfor %}</select></label>
+    <label class="f">What is it for?<input name="purpose" required maxlength="200" value="{{ form.purpose }}" placeholder="e.g. seeds and fertiliser, a tipper deposit"></label>
+    <div class="panel" style="background:var(--tint);box-shadow:none" id="lSum" data-rate="{{ r.saccoRate }}"></div>
+    <button class="btn sun" type="submit">Ask for the loan</button>
+    <p class="soft small" style="margin:0">Interest is {{ r.saccoRate }}% a month on what you borrow. Our team checks and calls you, then sends the money to your M-Pesa.</p>
+    {% else %}<div class="errors">{% for w in st.why_not %}<p>{{ w }}</p>{% endfor %}</div><a class="btn light" href="/sacco/">Back</a>{% endif %}
+  {% elif what == "pin" %}
+    {% if m.pin %}<label class="f">Your login password<input name="password" type="password" required autocomplete="current-password"></label>{% endif %}
+    <label class="f">New PIN (4 numbers)<input class="pin" name="new" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off"></label>
+    <label class="f">Type it again<input class="pin" name="new2" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off"></label>
+    <button class="btn" type="submit">Save PIN</button>
+    <p class="soft small" style="margin:0">Never tell anyone your PIN, not even our team.</p>
+  {% endif %}
+</form>
+<script>
+document.querySelectorAll('.chips [data-v]').forEach(b=>b.onclick=()=>{document.querySelector('input[name=amount]').value=b.dataset.v});
+(function(){const a=document.getElementById('lAmt'),mo=document.getElementById('lMon'),s=document.getElementById('lSum');if(!a||!s)return;const r=+s.dataset.rate||0;
+const u=()=>{const n=+a.value||0,m=+mo.value||1,t=Math.round(n+n*r/100*m);s.innerHTML=n?`<div class="mini"><div><span>You pay back</span><b>KES ${t.toLocaleString('en-KE')}</b></div><div><span>Each month</span><b>KES ${Math.ceil(t/m).toLocaleString('en-KE')}</b></div></div>`:'<span class="soft">Type an amount to see what you pay back.</span>'};a.addEventListener('input',u);mo.addEventListener('change',u);u()})();
+</script>
+{% endblock %}

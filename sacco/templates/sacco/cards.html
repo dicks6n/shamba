@@ -1,0 +1,38 @@
+{% extends "members/base.html" %}{% load humanize %}
+{% block title %}My cards{% endblock %}
+{% block brandsub %}Shamba Pay cards{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "sacco/_bank.html" %}
+.cardrow{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:22px;align-items:start}
+.ctrl{display:grid;gap:12px}
+.ctrl form{margin:0}
+.det{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-family:ui-monospace,monospace}
+@media(max-width:760px){.cardrow{grid-template-columns:1fr}}
+{% endblock %}
+{% block content %}
+{% include "sacco/_icons.html" %}
+<a class="back" href="/sacco/">← Back to my account</a>
+<div class="head"><div><p class="kicker" style="margin:0">Kadi · Cards</p><h1>Shamba Pay cards</h1><p class="soft" style="margin:6px 0 0">Virtual cards that spend your Sacco money on this site: building materials, produce and fees. Lock a card any time.</p></div></div>
+{% for c in cards %}
+<section class="panel cardrow">
+  <div class="vcard {{ c.colour }} {% if c.status == 'frozen' %}frozen{% endif %}"><div class="ctop"><span>SHAMBA PAY</span><small>{{ c.label }}</small></div><span class="chip"></span>
+    <span class="num">{% if reveal == c.pk %}{{ c.spaced }}{% else %}{{ c.masked }}{% endif %}</span>
+    <div class="bot"><span><small>Card holder</small><b>{{ m.name|upper|truncatechars:22 }}</b></span><span><small>Expires</small><b>{{ c.expiry|date:"m/y" }}</b></span>{% if reveal == c.pk %}<span><small>CVV</small><b>{{ c.cvv }}</b></span>{% endif %}</div>{% if c.status == "frozen" %}<span class="flag">LOCKED</span>{% endif %}</div>
+  <div class="ctrl">
+    <form method="post" action="/sacco/cards/{{ c.pk }}/" class="lock">{% csrf_token %}<input type="hidden" name="do" value="{% if c.status == 'frozen' %}unfreeze{% else %}freeze{% endif %}"><input class="switch" type="checkbox" {% if c.status == "frozen" %}checked{% endif %} onchange="this.form.submit()" aria-label="Lock card"> {% if c.status == "frozen" %}Locked. Switch off to use it again.{% else %}Lock card{% endif %}</form>
+    <div class="mini"><div><span>Spent today</span><b>KES {{ c.spent_today|intcomma }}</b></div><div><span>Daily limit</span><b>KES {{ c.daily_limit|intcomma }}</b></div></div>
+    {% if reveal != c.pk %}<form method="post" action="/sacco/cards/{{ c.pk }}/" class="inline">{% csrf_token %}<input type="hidden" name="do" value="reveal"><input class="pin" name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" style="width:120px;font-size:18px!important" required aria-label="PIN"><button class="btn light sm">Show card number</button></form>{% else %}<p class="soft small" style="margin:0">Card details are showing. Don't share them.</p>{% endif %}
+    <form method="post" action="/sacco/cards/{{ c.pk }}/" class="inline">{% csrf_token %}<input type="hidden" name="do" value="limit"><input name="limit" type="number" min="100" max="150000" step="100" value="{{ c.daily_limit }}" style="width:130px" aria-label="Daily limit"><button class="btn light sm">Set daily limit</button></form>
+    <form method="post" action="/sacco/cards/{{ c.pk }}/" onsubmit="return confirm('Cancel this card for good?')">{% csrf_token %}<input type="hidden" name="do" value="cancel"><button class="btn ghost sm">Cancel card</button></form>
+  </div>
+</section>
+{% endfor %}
+{% if cards|length < 3 %}<form method="post" class="panel" style="max-width:560px">{% csrf_token %}
+  <h2>{% if cards %}Add another card{% else %}Get your free card{% endif %}</h2>
+  {% if not m.pin %}<p class="soft" style="margin:0">First <a href="/sacco/pin/?next=/sacco/cards/">set your 4-digit PIN</a>. You use it to pay.</p>{% endif %}
+  <label class="f">Name it<input name="label" maxlength="40" placeholder="e.g. Building my house" value=""></label>
+  <div class="f" style="font-weight:600;font-size:14px">Colour<div class="chips" style="justify-content:start;margin-top:6px">{% for k, l in colours %}<label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="radio" name="colour" value="{{ k }}" {% if forloop.first %}checked{% endif %}> {{ l }}</label>{% endfor %}</div></div>
+  <label class="f">Daily limit (KES)<input name="limit" type="number" min="100" max="150000" step="100" value="20000"></label>
+  <button class="btn dark" type="submit" style="justify-self:start">Create card</button>
+</form>{% endif %}
+<p class="soft small">Shamba Pay cards work on this site only. They are not Visa or Mastercard cards and can't be used in shops or ATMs.</p>
+{% endblock %}

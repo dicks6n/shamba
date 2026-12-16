@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A Kenyan land and farm produce marketplace. Buyers search plots for sale and lease across all 47 counties, 290 constituencies and 1,450 wards, and see which plots the company has verified by site visit, official search, document check and seller KYC. Farmers list harvests, and buyers share lorries, reserving from one bag to a full load at starter, trader or wholesale prices, then collect at drop-off points. Looks like a property portal with farm photos in deep green, murram red and sun yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d1712);--ink:light-dark(#14201a,#e8efe9);--soft:light-dark(#56635c,#a3b2a9);
@@ -403,6 +403,16 @@ body:has(.cartbar:not([hidden])) .toast{bottom:96px}
 .sfind{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:10px;margin-top:18px;align-items:end}
 @media(max-width:700px){.sfind{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.cartbar{bottom:calc(80px + env(safe-area-inset-bottom,0px))}body:has(.cartbar:not([hidden])) .toast{bottom:156px}}
+/* Site design: bold and simple, the same as the other pages */
+:root{--green:#111;--green2:#111;--red:#111;--line:light-dark(#e8e8e8,#2a2a2a);--tint:light-dark(#f5f5f5,#161616);--soft:light-dark(#6b6b6b,#a8a8a8);--shadow:none}
+:root{--bg:light-dark(#fff,#0b0b0b);--card:light-dark(#fff,#141414);--ink:light-dark(#111,#f2f2f2);--field:light-dark(#fff,#0b0b0b)}
+nav{background:color-mix(in srgb,#111 96%,transparent)!important}
+h1,h2{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;text-transform:uppercase;letter-spacing:-.005em;line-height:.95}
+.kicker{color:var(--soft);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:800}
+.btn{border-radius:99px}
+.btn.dark,.btn:not(.sun):not(.light):not(.ghost):not(.wa){background:light-dark(#111,#f2f2f2);color:light-dark(#fff,#111)}
+nav .btn.sun{background:#fff;color:#111}
+.card,.listing,.pcard{box-shadow:none}
 </style>
 </head>
 <body>
@@ -431,7 +441,7 @@ body:has(.cartbar:not([hidden])) .toast{bottom:96px}
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">
+    <a class="brand" href="/" title="Home">
       <svg id="brandSvg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f2b705"/><circle cx="27.5" cy="12.5" r="5" fill="#b8461f"/><path d="M0 24.5C9 19 18 17.5 40 21.5V40H0z" fill="#0f3a2a"/><path d="M3 32.5c8-4.6 17-6.2 34-3.6M9 39c6-3.2 13-4.4 31-2.6M2 27.6c9-4.9 18-6 36-3" fill="none" stroke="#f2b705" stroke-width="1.8" stroke-linecap="round"/></svg><img id="brandImg" alt="" hidden>
       <span id="brandName">Shamba Yetu Lands</span>
     </a>
@@ -2073,7 +2083,7 @@ $('.phero').style.setProperty('--pimg',`url("${B('86941620a4a904ab4b95b71bf525e4
 renderProduce();route();
 
 render();
-fetch('locations.json').then(r=>r.json()).then(d=>{
+fetch('/locations.json').then(r=>r.json()).then(d=>{
   LOC=d;
   const names=LOC.c.map(c=>c[0]).sort();
   fill($('#sCounty'),names,'All 47 counties');fill($('#pCounty'),names,'Choose county');

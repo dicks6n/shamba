@@ -9,6 +9,8 @@
   <label class="f">National ID number<input name="id_number" inputmode="numeric" required maxlength="20"></label>
   <label class="f">Next of kin<input name="kin" required maxlength="120" placeholder="Full name"></label>
   <label class="f">Next of kin phone<input name="kin_phone" type="tel" required maxlength="20"></label>
+  <label class="f">Choose a 4-digit PIN (for sending money and card payments)<input name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off"></label>
+  <label class="f">Type the PIN again<input name="pin2" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off"></label>
   <label class="check"><input type="checkbox" name="agree" required> I agree to the Sacco rules: savings are held as security while I have a loan, and the team may check my sales and ID.</label>
   <button class="btn" type="submit">Join{% if r.saccoFee %} and pay KES {{ r.saccoFee|intcomma }}{% endif %}</button>
 </form>

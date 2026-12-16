@@ -1,0 +1,157 @@
+{% extends "members/base.html" %}
+{% block title %}Land, produce, building materials and savings{% endblock %}
+{% block brandsub %}Ardhi · Mazao · Ujenzi · Akiba{% endblock %}
+{% block extrastyle %}{{ block.super }}
+.wide{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px)}
+/* stories */
+.stories{display:flex;gap:18px;overflow-x:auto;padding:18px 0 8px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:none;display:grid;justify-items:center;gap:6px;text-decoration:none;width:78px;text-align:center}
+.story .ring{width:74px;height:74px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#f2b705,#e8590c,#c2185b,#0f3a2a,#f2b705)}
+.story .ring>span{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #fff;overflow:hidden;background:#111;color:#fff;display:grid;place-items:center}
+.story img,.story svg{width:100%;height:100%;object-fit:cover}
+.story b{font-size:13px;line-height:1.1}.story small{font-size:11px;color:var(--soft);display:block}
+.story .ic{font-family:Archivo,sans-serif;font-weight:900;font-size:30px}
+/* hero */
+.hero{position:relative;min-height:min(78vh,680px);display:grid;align-items:end;color:#fff;background:#111 center/cover no-repeat;margin-top:10px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72))}
+.hero .in{position:relative;padding:clamp(22px,5vw,60px) max(3vw,14px);max-width:1320px;margin:0 auto;width:100%;display:grid;gap:14px}
+.hero .big{font-size:clamp(56px,11vw,150px)}
+.hero p{margin:0;font-size:clamp(17px,2vw,21px);max-width:44ch;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.white{background:#fff;color:#111}.btn.outw{background:transparent;color:#fff;border:1.5px solid #fff}
+/* section heads */
+.sh{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:clamp(34px,5vw,60px) 0 16px}
+.sh h2{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:clamp(30px,4vw,46px);line-height:.95}
+.sh .sp2{flex:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;color:#111}
+.filters button[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
+/* feed (posts) */
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.post{display:grid;text-decoration:none;color:#111}
+.post .who{display:flex;align-items:center;gap:10px;padding:0 0 10px}
+.post .av{width:34px;height:34px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.post .who b{font-size:14px;display:block;line-height:1.1}.post .who small{color:var(--soft);font-size:12px}
+.post .pic{aspect-ratio:1;background:var(--tint);overflow:hidden;border-radius:4px;position:relative}
+.post .pic img,.post .pic svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.post:hover .pic img{transform:scale(1.03)}
+.post .vf{position:absolute;left:10px;top:10px;background:#fff;color:#111;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800;display:flex;gap:4px;align-items:center}
+.post .bar2{display:flex;gap:14px;padding:10px 0 4px;align-items:center}
+.post .bar2 svg{width:24px;height:24px}
+.post .bar2 .sp2{flex:1}
+.post .price{font-family:Archivo,sans-serif;font-weight:900;font-size:20px}
+.post .price small{font-family:Figtree,sans-serif;font-weight:600;font-size:13px;color:var(--soft)}
+.post .cap{font-size:15px;line-height:1.35}
+.post .cap b{font-weight:800}
+.post .loc{color:var(--soft);font-size:13px}
+/* big tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{position:relative;aspect-ratio:4/5;overflow:hidden;color:#fff;text-decoration:none;background:#111}
+.tile img,.tile svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65));z-index:1}
+.tile .t{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;display:grid;gap:10px;justify-items:start}
+.tile .t b{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:clamp(30px,3.4vw,44px);line-height:.92}
+.tile .t small{font-size:15px;font-weight:600}
+/* sacco band */
+.sband{background:#0b0b0b;color:#fff;margin-top:clamp(34px,5vw,60px)}
+.sband .wide{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(36px,6vw,80px)}
+.sband .big{font-size:clamp(46px,7vw,96px)}
+.sband p{color:#bdbdbd;font-size:18px;max-width:46ch;margin:0}
+.cardstack{position:relative;height:clamp(220px,26vw,300px)}
+.vc{position:absolute;width:min(380px,88%);aspect-ratio:1.586;border-radius:18px;padding:20px;display:grid;grid-template-rows:auto 1fr auto;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.vc.a{background:linear-gradient(135deg,#d9a404,#7a5a00);right:0;top:0;transform:rotate(6deg)}
+.vc.b{background:linear-gradient(135deg,#2a2a2a,#050505);left:0;bottom:0;transform:rotate(-4deg);border:1px solid #333}
+.vc .t{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.06em;display:flex;justify-content:space-between}
+.vc .chip{width:44px;height:32px;border-radius:7px;background:linear-gradient(135deg,#f6dd8a,#b8902a);align-self:center}
+.vc .n{font-family:ui-monospace,monospace;letter-spacing:.1em;font-size:18px}
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:6px 0}
+.perks div{border-top:1px solid #333;padding-top:10px}
+.perks b{display:block;font-size:16px}.perks span{color:#9e9e9e;font-size:14px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-bottom:20px}
+.steps div{border-top:2px solid #111;padding-top:14px;display:grid;gap:6px;align-content:start}
+.steps b{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;font-size:28px;text-transform:uppercase;line-height:1}
+.steps span{color:var(--soft)}
+.foot{border-top:1px solid var(--line);margin-top:clamp(34px,5vw,60px);padding:30px 0 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;font-size:14px}
+.foot a{display:block;text-decoration:none;color:var(--soft);padding:3px 0}.foot a:hover{color:#111}
+.foot h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+@media(max-width:900px){.feed{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:1fr 1fr}.tiles .tile:last-child{grid-column:1/-1;aspect-ratio:16/10}.sband .wide{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.feed{grid-template-columns:1fr;gap:28px}.tiles{grid-template-columns:1fr}.tiles .tile{aspect-ratio:4/3}.tiles .tile:last-child{aspect-ratio:4/3}.hero{min-height:72vh}.perks{grid-template-columns:1fr}}
+{% endblock %}
+{% block full %}
+<div class="wide">
+  {% if messages %}<div class="msgs" style="padding-top:12px">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+  <nav class="stories" aria-label="Browse">
+    {% for name, sw, link, photo, art in stories %}<a class="story" href="{{ link }}"><span class="ring"><span>{% if photo %}<img src="{{ photo }}" alt="" loading="lazy">{% elif art %}{{ art }}{% elif name == "Sacco" %}<span class="ic">KSh</span>{% else %}<span class="ic">+</span>{% endif %}</span></span><b>{{ name }}<small>{{ sw }}</small></b></a>{% endfor %}
+  </nav>
+</div>
+
+<section class="hero" {% if hero %}style="background-image:url('{{ hero.photo }}')"{% endif %}>
+  <div class="in">
+    <span class="kicker" style="color:#fff!important">{{ counts.land }} plots · {{ counts.produce }} harvests · {{ counts.materials }} building materials</span>
+    <h1 class="display big">Ardhi yako.<br>Kesho yako.</h1>
+    <p>Your land, your future. Buy or lease land checked by our team, sell your harvest, build your home, and save as you go.</p>
+    <div class="row"><a class="btn white" href="/land/">Find land · Tafuta ardhi</a><a class="btn outw" href="/account/sell/">Sell · Uza</a></div>
+  </div>
+</section>
+
+<div class="wide">
+  <div class="sh"><h2>Just in<br><span style="color:var(--soft)">Mpya leo</span></h2><span class="sp2"></span>
+    <div class="filters" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-f="">All</button><button type="button" aria-pressed="false" data-f="land">Land</button><button type="button" aria-pressed="false" data-f="produce">Produce</button><button type="button" aria-pressed="false" data-f="materials">Materials</button></div></div>
+  <div class="feed" id="feed">
+  {% for f in feed %}
+    <a class="post" href="{{ f.link }}" data-k="{{ f.kind }}">
+      <div class="who"><span class="av">{{ f.who|first|upper }}</span><div><b>{{ f.who }}</b><small>{{ f.where|default:f.label }}</small></div></div>
+      <div class="pic">{% if f.photo %}<img src="{{ f.photo }}" alt="{{ f.title }}" loading="lazy">{% else %}{{ f.art }}{% endif %}{% if f.verified %}<span class="vf">✓ Verified</span>{% endif %}</div>
+      <div class="bar2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg><span class="sp2"></span><span class="price">{% if f.price %}KES {{ f.price }}{% endif %} <small>{{ f.per }}</small></span></div>
+      <div class="cap"><b>{{ f.label }}</b> {{ f.title }}</div>
+    </a>
+  {% empty %}<p class="soft">Nothing here yet. <a href="/account/sell/">Be the first to sell</a>.</p>{% endfor %}
+  </div>
+  <div class="row" style="justify-content:center;padding-top:26px"><a class="btn" href="/land/">See all land</a><a class="btn light" href="/materials/">See all materials</a></div>
+
+  <div class="sh"><h2>Everything to grow</h2></div>
+  <div class="tiles">
+    <a class="tile" href="/land/">{% if tile_land %}<img src="{{ tile_land }}" alt="" loading="lazy">{% endif %}<span class="t"><small>Nunua au kodisha ardhi</small><b>Buy land</b><span class="btn white sm">Shop land</span></span></a>
+    <a class="tile" href="/land/#farmproduce">{% if tile_produce %}<img src="{{ tile_produce }}" alt="" loading="lazy">{% endif %}<span class="t"><small>Uza mazao yako</small><b>Sell your harvest</b><span class="btn white sm">Farm produce</span></span></a>
+    <a class="tile" href="/materials/">{{ tile_art }}<span class="t"><small>Jenga nyumba yako</small><b>Build your home</b><span class="btn white sm">Ballast, sand, stones</span></span></a>
+  </div>
+</div>
+
+<section class="sband">
+  <div class="wide">
+    <div style="display:grid;gap:18px">
+      <span class="kicker" style="color:#9e9e9e!important">Shamba Yetu Sacco</span>
+      <h2 class="display big" style="font-weight:900">Save as you sell.<br>Borrow to grow.</h2>
+      <p>Open a free savings account. Save from KES 10 with M-Pesa, send money to other members, and pay on this site with your own virtual card. The more you sell here, the bigger your loan.</p>
+      <div class="perks"><div><b>Save · Weka akiba</b><span>From KES 10 by M-Pesa</span></div><div><b>Send · Tuma</b><span>Free and instant to members</span></div><div><b>Card · Kadi</b><span>Free virtual Shamba Pay card</span></div><div><b>Loan · Mkopo</b><span>Grows with your sales</span></div></div>
+      <div class="row"><a class="btn white" href="/sacco/">{% if user.is_authenticated %}Open my Sacco{% else %}Open an account{% endif %}</a></div>
+    </div>
+    <div class="cardstack" aria-hidden="true">
+      <div class="vc a"><span class="t"><span>SHAMBA PAY</span><span>GOLD</span></span><span class="chip"></span><span class="n">•••• 4821</span></div>
+      <div class="vc b"><span class="t"><span>SHAMBA PAY</span><span></span></span><span class="chip"></span><span class="n">•••• •••• •••• 0193</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wide">
+  <div class="sh"><h2>How it works</h2></div>
+  <div class="steps">
+    <div><b>1. Join</b><span>Sign up with your phone number. It's free.<br><i>Jiunge bure kwa namba ya simu.</i></span></div>
+    <div><b>2. Find or post</b><span>Look for land, produce or materials. Or post what you sell.<br><i>Tafuta au weka bidhaa zako.</i></span></div>
+    <div><b>3. We check</b><span>Our team checks every plot and seller before it goes live.<br><i>Tunakagua kila shamba.</i></span></div>
+    <div><b>4. Pay safely</b><span>Pay with M-Pesa or your Shamba Pay card.<br><i>Lipa kwa M-Pesa au kadi.</i></span></div>
+  </div>
+  <footer class="foot">
+    <div><h3>{{ site_name }}</h3><span class="soft">{{ site_info.tag|default:"Land, farm produce and building materials across Kenya." }}</span>{% if site_info.phone %}<a href="tel:{{ site_info.phone }}">Call {{ site_info.phone }}</a>{% endif %}</div>
+    <div><h3>Buy</h3><a href="/land/">Land for sale</a><a href="/land/">Land for lease</a><a href="/land/#farmproduce">Farm produce</a><a href="/materials/">Building materials</a></div>
+    <div><h3>Sell</h3><a href="/account/sell/land/">Sell land</a><a href="/account/sell/produce/">Sell produce</a><a href="/account/sell/materials/">Sell materials</a></div>
+    <div><h3>Money</h3><a href="/sacco/">Sacco savings</a><a href="/sacco/cards/">Shamba Pay card</a><a href="/sacco/loan/">Loans</a></div>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('#feed .post').forEach(p=>p.hidden=!!b.dataset.f&&p.dataset.k!==b.dataset.f)});
+</script>
+{% endblock %}

@@ -14,7 +14,6 @@
 @media(max-width:860px){.dgrid{grid-template-columns:1fr}.order{position:static}}
 {% endblock %}
 {% block content %}
-<nav class="secnav" aria-label="Sections"><a href="/">Land</a><a href="/#produce">Farm produce</a><a href="/materials/" aria-current="page">Building materials</a><a href="/sacco/">Sacco</a></nav>
 <p class="soft small" style="margin:0"><a href="/materials/">Building materials</a> › <a href="/materials/?cat={{ item.x.cat }}">{{ item.cat }}</a></p>
 <div class="dgrid">
   <div style="display:grid;gap:16px">
@@ -53,6 +52,12 @@
     <label class="f">When do you need it?<input name="date" type="date" value="{{ form.date }}"></label>
     <label class="f">Note<textarea name="note" style="min-height:70px">{{ form.note }}</textarea></label>
     <datalist id="mcounties">{% for c in counties %}<option value="{{ c }}">{% endfor %}</datalist>
+    {% if sacco_cards %}<fieldset style="display:grid;gap:8px"><legend>How will you pay? · Lipa vipi?</legend>
+      <label class="check"><input type="radio" name="pay" value="later" checked onchange="document.getElementById('cardPay').hidden=true"> M-Pesa or cash when we confirm</label>
+      <label class="check"><input type="radio" name="pay" value="card" onchange="document.getElementById('cardPay').hidden=false"> Pay now with my Shamba Pay card</label>
+      <div id="cardPay" hidden style="display:grid;gap:8px"><select name="card" aria-label="Card">{% for c in sacco_cards %}<option value="{{ c.pk }}">{{ c.label }} •{{ c.last4 }}</option>{% endfor %}</select>
+        <input name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Card PIN" autocomplete="off" aria-label="PIN"></div>
+    </fieldset>{% elif user.is_authenticated %}<p class="soft small" style="margin:0">Tip: <a href="/sacco/cards/">get a free Shamba Pay card</a> to pay from your Sacco savings.</p>{% endif %}
     {% if user.is_authenticated %}<button class="btn" type="submit" {% if item.x.status == "soldout" %}disabled{% endif %}>Send order</button>
     {% else %}<a class="btn" href="/account/login/?next=/materials/{{ item.id }}/">Log in to order</a><p class="soft small" style="margin:0">New here? <a href="/account/signup/?next=/materials/{{ item.id }}/">Create a free account</a>.</p>{% endif %}
     {% if site_info.phone %}<p class="soft small" style="margin:0">Questions? Call or WhatsApp {{ site_info.phone }}, reference {{ item.x.ref }}.</p>{% endif %}

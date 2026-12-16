@@ -70,7 +70,16 @@ that same small API, backed by the Django app in `store/`:
   `data/seed.json` on an empty site, and sets the **Pay now** link to this
   server's `/pay/` page.
 
+## Home page (`/`) and land page (`/land/`)
+
+- `/` is the front page: stories row, a big photo hero, a feed of new land, produce and building materials, the Sacco, and how it works, in simple English with Swahili.
+- The land and farm-produce page (index.html) is now at `/land/`.
+- On phones every page has a bottom tab bar: Home, Find, Sell, Sacco, Me.
+
 ## Sacco (`/sacco/`)
+
+- Banking: an account number (SY00001), available balance, Save (M-Pesa), Send to another member by account number or phone (free, instant, needs the 4-digit PIN), Withdraw to M-Pesa (the team sends it), and a statement for any dates that can be printed, saved as PDF or downloaded for Excel.
+- Shamba Pay cards: up to 3 free virtual cards a member, with a lock switch, daily limit and card number shown only after the PIN. They spend the Sacco balance on this site (closed loop): they are not Visa or Mastercard cards. Building materials can be paid by card; when the team marks the order delivered the supplier's Sacco account is paid, and a cancelled order is refunded.
 
 - Members join from their account and get a member number (SY00001…). A joining fee is optional (Business details).
 - Savings: any amount from KES 10 through Pay now (`SAVE-` reference). It is recorded when M-Pesa confirms. Withdrawals are requests the team sends by M-Pesa and records.

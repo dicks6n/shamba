@@ -1,75 +1,72 @@
 {% extends "members/base.html" %}{% load humanize %}
 {% block title %}{{ r.name }}{% endblock %}
 {% block brandsub %}{{ r.name }}{% endblock %}
-{% block extrastyle %}{{ block.super }}{% include "sacco/_style.html" %}{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "sacco/_bank.html" %}{% endblock %}
 {% block content %}
-<div class="head"><div><p class="kicker">{{ r.name }}</p><h1>{{ m.name }}</h1>
-  <p class="soft" style="margin:6px 0 0">Member {{ m.number }} · since {{ m.joined|date:"j M Y" }} · {% if m.status == "active" %}<span class="badge ok">Active</span>{% elif m.status == "pending" %}<span class="badge wait">Waiting for joining fee</span>{% else %}<span class="badge red">Suspended</span>{% endif %}</p></div>
-  <span class="sp"></span><a class="btn light" href="/account/">My account</a></div>
-
-{% if join_link %}<section class="card pad" style="display:grid;gap:10px"><h2>Pay the joining fee to start</h2><p class="soft" style="margin:0">KES {{ r.saccoFee|intcomma }}, once. Your membership opens as soon as M-Pesa confirms it.</p><a class="btn sun" style="justify-self:start" href="{{ join_link }}">Pay KES {{ r.saccoFee|intcomma }}</a></section>{% endif %}
-
-<div class="money">
-  <div class="card"><span>My savings</span><div class="big">KES {{ st.savings|intcomma }}</div><span>{% if st.owed %}KES {{ st.can_withdraw|intcomma }} free to withdraw{% else %}All free to withdraw{% endif %}</span></div>
-  <div class="card"><span>Sales on the site, last 6 months</span><div class="big">KES {{ st.sales6|intcomma }}</div><span>KES {{ st.sales_all|intcomma }} in total</span></div>
-  <div class="card"><span>Loan limit</span><div class="big">KES {{ st.limit|intcomma }}</div><span>{% if st.can_borrow %}You can apply now{% else %}{{ st.why_not.0 }}{% endif %}</span></div>
-  <div class="card"><span>Loan to repay</span><div class="big">KES {{ st.owed|intcomma }}</div><span>{% if st.overdue %}<b style="color:var(--red)">Overdue</b>{% elif st.owed %}Repay any time{% else %}Nothing owed{% endif %}</span></div>
-</div>
-
-<section class="card pad score">
-  <div class="ring" style="--p:{{ st.score }}"><div><span><b>{{ st.score }}</b><br><small class="soft">Grade {{ st.grade }}</small></span></div></div>
-  <div style="display:grid;gap:10px"><h2>My loan score</h2>
-    <div class="parts">{% for name, got, of, why in st.parts %}<div class="p"><div class="top2"><span>{{ name }}</span><span>{{ got }} / {{ of }}</span></div><div class="bar"><i style="width:{% widthratio got of 100 %}%"></i></div><small class="soft">{{ why }}</small></div>{% endfor %}</div>
-    <p class="soft small" style="margin:0">Limit: KES {{ st.savings|intcomma }} × {{ r.saccoTimes }} + {{ r.saccoSalesPct }}% of KES {{ st.sales6|intcomma }} in sales, up to KES {{ r.saccoMax|intcomma }}. Sell more on the site and save every month to raise it.</p>
+{% include "sacco/_icons.html" %}
+<section class="bankhead">
+  <div class="hi"><div><span class="muted">{% now "l j F" %}</span><h1>Habari, {{ m.user.get_short_name|default:m.name }}</h1></div><span class="sp"></span>
+    {% if m.status == "active" %}<span class="badge ok">Account open</span>{% elif m.status == "pending" %}<span class="badge wait">Pay joining fee to open</span>{% else %}<span class="badge red">Suspended</span>{% endif %}</div>
+  <div class="acct">
+    <div><div class="name">Akiba account <small>· {{ m.number }}</small> <button type="button" class="copy" data-copy="{{ m.number }}">Copy</button></div>
+      <div class="lab" style="margin-top:8px">Available balance · Pesa unayoweza kutumia</div>
+      <div class="bal">KES {{ st.can_withdraw|intcomma }}</div></div>
+    <div class="side"><span class="lab">Total savings</span><b>KES {{ st.savings|intcomma }}</b>{% if st.owed %}<span class="lab">Held for loan: KES {{ st.owed|intcomma }}</span>{% endif %}</div>
   </div>
+  <nav class="quick" aria-label="Quick actions">
+    <a href="/sacco/save/"><i><svg><use href="#b-save"/></svg></i>Save<small>Weka</small></a>
+    <a href="/sacco/send/"><i><svg><use href="#b-send"/></svg></i>Send<small>Tuma</small></a>
+    <a href="/sacco/withdraw/"><i><svg><use href="#b-out"/></svg></i>Withdraw<small>Toa</small></a>
+    <a href="/sacco/cards/"><i><svg><use href="#b-card"/></svg></i>Cards<small>Kadi</small></a>
+    <a href="/sacco/loan/"><i><svg><use href="#b-loan"/></svg></i>Loan<small>Mkopo</small></a>
+    <a href="/sacco/statement/"><i><svg><use href="#b-doc"/></svg></i>Statement<small>Taarifa</small></a>
+  </nav>
 </section>
 
-{% if m.status == "active" %}
-<div class="forms">
-  <form method="post" action="/sacco/save/" class="card pad">{% csrf_token %}<h2>Save</h2>
-    <label class="f">Amount (KES)<input name="amount" type="number" min="10" max="150000" step="1" required placeholder="e.g. 1000"></label>
-    <button class="btn" type="submit">Save with M-Pesa</button><small class="soft">Recorded the moment M-Pesa confirms.</small></form>
-  <form method="post" action="/sacco/loan/" class="card pad" id="loan">{% csrf_token %}<h2>Apply for a loan</h2>
-    {% if st.can_borrow %}
-    <label class="f">Amount (KES, up to {{ st.limit|intcomma }})<input name="amount" type="number" min="500" max="{{ st.limit }}" step="100" required id="lAmt"></label>
-    <label class="f">Repay over<select name="months" id="lMon">{% for n in months %}<option value="{{ n }}" {% if n == 6 %}selected{% endif %}>{{ n }} month{{ n|pluralize }}</option>{% endfor %}</select></label>
-    <label class="f">What is it for?<input name="purpose" required maxlength="200" placeholder="e.g. seeds and fertiliser, a tipper deposit"></label>
-    <p class="soft small" style="margin:0" id="lSum" data-rate="{{ r.saccoRate }}"></p>
-    <button class="btn sun" type="submit">Send application</button>
-    {% else %}<ul style="margin:0;padding-left:20px" class="soft">{% for w in st.why_not %}<li>{{ w }}</li>{% endfor %}</ul>{% endif %}
-  </form>
-  <form method="post" action="/sacco/withdraw/" class="card pad">{% csrf_token %}<h2>Withdraw savings</h2>
-    <label class="f">Amount (KES, up to {{ st.can_withdraw|intcomma }})<input name="amount" type="number" min="1" max="{{ st.can_withdraw }}" required></label>
-    <label class="f">Note<input name="note" maxlength="200" placeholder="Optional"></label>
-    <button class="btn light" type="submit" {% if not st.can_withdraw %}disabled{% endif %}>Ask to withdraw</button><small class="soft">The team sends it to your M-Pesa.</small></form>
+{% if join_link %}<section class="panel"><h2>Pay the joining fee to open your account</h2><p class="soft" style="margin:0">KES {{ r.saccoFee|intcomma }}, once. Your account opens as soon as M-Pesa confirms.</p><a class="btn sun" style="justify-self:start" href="{{ join_link }}">Pay KES {{ r.saccoFee|intcomma }}</a></section>{% endif %}
+{% if not m.pin %}<section class="panel" style="grid-template-columns:auto 1fr auto;align-items:center"><svg width="28" height="28"><use href="#b-lock"/></svg><div><b>Set your 4-digit PIN</b><div class="soft small">You need it to send money and pay with your card.</div></div><a class="btn sm" href="/sacco/pin/">Set PIN</a></section>{% endif %}
+
+<div class="bgrid">
+  <section class="panel">
+    <div class="ph"><h2>Recent activity</h2><span class="sp"></span><a href="/sacco/statement/">See all</a></div>
+    <div class="act">
+    {% for e in entries %}{% ifchanged %}<div class="day">{% if e.created|date:"Ymd" == today %}Today{% else %}{{ e.created|date:"D j M" }}{% endif %}</div>{% endifchanged %}{% include "sacco/_tx.html" %}
+    {% empty %}<p class="soft" style="margin:0">Nothing yet. Press <b>Save</b> to put in your first money.</p>{% endfor %}
+    </div>
+  </section>
+
+  <div style="display:grid;gap:18px">
+    <section class="panel">
+      <div class="ph"><h2>Cards</h2><span class="sp"></span><a href="/sacco/cards/">Manage</a></div>
+      {% with c=cards.0 %}{% if c %}
+        <div class="vcard {{ c.colour }} {% if c.status == 'frozen' %}frozen{% endif %}"><div class="ctop"><span>SHAMBA PAY</span><small>{{ c.label }}</small></div><span class="chip"></span><span class="num">{{ c.masked }}</span><div class="bot"><span><small>Card holder</small><b>{{ m.name|upper|truncatechars:22 }}</b></span><span><small>Expires</small><b>{{ c.expiry|date:"m/y" }}</b></span></div>{% if c.status == "frozen" %}<span class="flag">LOCKED</span>{% endif %}</div>
+        <form method="post" action="/sacco/cards/{{ c.pk }}/" class="lock">{% csrf_token %}<input type="hidden" name="do" value="{% if c.status == 'frozen' %}unfreeze{% else %}freeze{% endif %}"><input class="switch" type="checkbox" {% if c.status == "frozen" %}checked{% endif %} onchange="this.form.submit()" aria-label="Lock card"> Lock card</form>
+      {% else %}<p class="soft" style="margin:0">Get a free virtual card to pay for materials and produce on this site with your savings.</p><a class="btn dark" style="justify-self:start" href="/sacco/cards/">Get a card</a>{% endif %}{% endwith %}
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2>Loan health</h2><span class="sp"></span><a href="/sacco/loan/">Borrow</a></div>
+      <div class="gauge"><svg viewBox="0 0 200 110" role="img" aria-label="Loan score {{ st.score }} of 100"><path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="var(--line)" stroke-width="16" stroke-linecap="round" pathLength="100"/><path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="{% if st.score >= 70 %}#1d7a4a{% elif st.score >= 50 %}#f2b705{% elif st.score >= 30 %}#e8890c{% else %}#b8461f{% endif %}" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ st.score }} 100"/></svg>
+        <b style="margin-top:-56px">{{ st.score }}</b><span class="soft">Grade {{ st.grade }} · out of 100</span></div>
+      <div class="mini"><div><span>Loan limit</span><b>KES {{ st.limit|intcomma }}</b></div><div><span>Sales, 6 months</span><b>KES {{ st.sales6|intcomma }}</b></div></div>
+      <details><summary class="small" style="font-weight:700;cursor:pointer">What raises my score?</summary>
+        <div style="display:grid;gap:8px;margin-top:10px">{% for name, got, of, why in st.parts %}<div><div style="display:flex;justify-content:space-between;font-weight:600;font-size:14px"><span>{{ name }}</span><span>{{ got }}/{{ of }}</span></div><div class="bar" style="max-width:none"><i style="width:{% widthratio got of 100 %}%"></i></div><small class="soft">{{ why }}</small></div>{% endfor %}
+        <p class="soft small" style="margin:0">Limit = savings × {{ r.saccoTimes }} + {{ r.saccoSalesPct }}% of your sales in the last 6 months. Sell more and save every month.</p></div></details>
+    </section>
+  </div>
 </div>
-{% endif %}
 
-<section class="card pad" style="display:grid;gap:12px">
-  <h2>My loans</h2>
-  {% for ln in loans %}<div class="card item nophoto"><div><b>KES {{ ln.amount|intcomma }} over {{ ln.months }} month{{ ln.months|pluralize }}</b> <span class="soft">· {{ ln.purpose }}</span>
-    <div class="meta"><span class="badge {% if ln.status == 'repaid' %}ok{% elif ln.status == 'rejected' or ln.status == 'cancelled' %}red{% elif ln.overdue %}red{% else %}wait{% endif %}">{% if ln.overdue %}Overdue{% else %}{{ ln.get_status_display }}{% endif %}</span><span>Applied {{ ln.applied|date:"j M Y" }}</span><span>Total to repay KES {{ ln.total|intcomma }} (KES {{ ln.monthly|intcomma }} a month)</span>{% if ln.due %}<span>Due {{ ln.due|date:"j M Y" }}</span>{% endif %}{% if ln.status == "disbursed" %}<span><b style="color:var(--ink)">KES {{ ln.pay_left|intcomma }} left</b></span>{% endif %}</div>
-    {% if ln.note %}<p class="soft small" style="margin:6px 0 0">{{ ln.note }}</p>{% endif %}</div>
-    <div class="side-actions">{% if ln.status == "disbursed" %}<form method="post" action="/sacco/loan/{{ ln.pk }}/repay/" class="inline">{% csrf_token %}<input name="amount" type="number" min="10" max="{{ ln.pay_left }}" value="{{ ln.monthly|default:ln.pay_left }}" style="width:120px" aria-label="Amount"><button class="btn sun sm">Repay</button></form>{% elif ln.status == "applied" %}<form method="post" action="/sacco/loan/{{ ln.pk }}/cancel/">{% csrf_token %}<button class="btn ghost sm">Cancel</button></form>{% endif %}</div></div>
-  {% empty %}<p class="soft" style="margin:0">No loans yet.</p>{% endfor %}
-</section>
+{% if loans %}<section class="panel">
+  <div class="ph"><h2>My loans</h2></div>
+  {% for ln in loans %}<div class="tx" style="grid-template-columns:40px 1fr auto"><span class="ic"><svg><use href="#b-loan"/></svg></span>
+    <div><b>KES {{ ln.amount|intcomma }} · {{ ln.purpose }}</b><small>{% if ln.overdue %}<span class="badge red">Overdue</span>{% else %}{{ ln.get_status_display }}{% endif %} · {{ ln.months }} months · repay KES {{ ln.total|intcomma }} (KES {{ ln.monthly|intcomma }} a month){% if ln.due %} · due {{ ln.due|date:"j M Y" }}{% endif %}{% if ln.note %} · {{ ln.note }}{% endif %}</small></div>
+    <div>{% if ln.status == "disbursed" %}<form method="post" action="/sacco/loan/{{ ln.pk }}/repay/" class="inline">{% csrf_token %}<input name="amount" type="number" min="10" max="{{ ln.pay_left }}" value="{% if ln.monthly < ln.pay_left %}{{ ln.monthly }}{% else %}{{ ln.pay_left }}{% endif %}" style="width:110px" aria-label="Amount"><button class="btn sun sm">Repay</button></form><small class="soft">KES {{ ln.pay_left|intcomma }} left</small>{% elif ln.status == "applied" %}<form method="post" action="/sacco/loan/{{ ln.pk }}/cancel/">{% csrf_token %}<button class="btn ghost sm">Cancel</button></form>{% endif %}</div></div>{% endfor %}
+</section>{% endif %}
 
-<div class="split">
-<section class="card pad" style="display:grid;gap:10px;align-content:start">
-  <h2>Savings statement</h2>
-  {% if entries %}<div class="tablewrap"><table><thead><tr><th>Date</th><th>What</th><th>KES</th><th>Code</th></tr></thead><tbody>
-  {% for e in entries %}<tr><td>{{ e.created|date:"j M Y" }}</td><td>{{ e.get_kind_display }}{% if e.status == "pending" %} <span class="badge wait">Waiting</span> <form method="post" action="/sacco/loan/0/cancel/" style="display:inline">{% csrf_token %}<input type="hidden" name="entry" value="{{ e.pk }}"><button class="btn ghost sm" style="min-height:28px;padding:2px 8px">Cancel</button></form>{% elif e.status == "rejected" %} <span class="badge red">Turned down</span>{% endif %}</td><td>{% if e.kind == "withdrawal" %}−{% else %}+{% endif %}{{ e.amount|intcomma }}</td><td>{{ e.receipt }}</td></tr>{% endfor %}
-  </tbody></table></div>{% else %}<p class="soft" style="margin:0">No savings yet. Start with any amount.</p>{% endif %}
+<section class="panel">
+  <div class="ph"><h2>My sales record</h2><span class="sp"></span><span class="soft small">KES {{ st.sales_all|intcomma }} in total</span></div>
+  {% for s in sales %}<div class="tx"><span class="ic in"><svg><use href="#b-in"/></svg></span><div><b>{{ s.title }}</b><small>{{ s.get_source_display }} · {{ s.date|date:"j M Y" }}</small></div><span class="amt">{{ s.amount|intcomma }}</span></div>
+  {% empty %}<p class="soft" style="margin:0">Your sales show here when a plot you posted is sold, or your produce or materials are delivered. <a href="/account/sell/">Post something to sell</a>.</p>{% endfor %}
 </section>
-<section class="card pad" style="display:grid;gap:10px;align-content:start">
-  <h2>My sales record</h2>
-  {% if sales %}<div class="tablewrap"><table><thead><tr><th>Date</th><th>Sale</th><th>KES</th></tr></thead><tbody>
-  {% for s in sales %}<tr><td>{{ s.date|date:"j M Y" }}</td><td>{{ s.title }} <span class="soft small">· {{ s.get_source_display }}</span></td><td>{{ s.amount|intcomma }}</td></tr>{% endfor %}
-  </tbody></table></div>{% else %}<p class="soft" style="margin:0">Sales show here when a plot you posted is sold or leased, or your produce or materials are delivered to a buyer. <a href="/account/sell/">Post something to sell</a>.</p>{% endif %}
-</section>
-</div>
-<script>
-(function(){const a=document.getElementById('lAmt'),mo=document.getElementById('lMon'),s=document.getElementById('lSum');if(!a||!s)return;const r=+s.dataset.rate||0;
-const u=()=>{const n=+a.value||0,m=+mo.value||1,t=Math.round(n+n*r/100*m);s.textContent=n?`You repay KES ${t.toLocaleString('en-KE')} in total, about KES ${Math.ceil(t/m).toLocaleString('en-KE')} a month.`:''};a.addEventListener('input',u);mo.addEventListener('change',u);u()})();
-</script>
+<script>document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'})</script>
 {% endblock %}

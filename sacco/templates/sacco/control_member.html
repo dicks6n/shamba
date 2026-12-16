@@ -28,6 +28,12 @@
     <label class="f">What was sold<input name="note" required></label><label class="f">Date<input name="date" type="date" value="{{ today }}"></label>
     <button class="btn">Record sale</button></form>
 </div>
+<section class="card pad" style="display:grid;gap:10px"><h2>Cards and PIN</h2>
+  <p class="soft small" style="margin:0">PIN {% if m.pin %}set{% else %}not set{% endif %}.{% if m.pin %} <form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="do" value="resetpin"><button class="btn ghost sm" style="min-height:28px;padding:2px 8px" onclick="return confirm('Clear this member\'s PIN?')">Clear PIN</button></form>{% endif %}</p>
+  {% for c in cards %}<div class="meta"><b style="color:var(--ink)">{{ c.label }} {{ c.masked }}</b><span class="badge {% if c.status == 'active' %}ok{% elif c.status == 'frozen' %}wait{% else %}red{% endif %}">{{ c.get_status_display }}</span><span>Limit KES {{ c.daily_limit|intcomma }} a day</span><span>Expires {{ c.expiry|date:"m/y" }}</span>
+    {% if c.status != "cancelled" %}<form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="id" value="{{ c.pk }}"><input type="hidden" name="do" value="{% if c.status == 'frozen' %}unfreeze{% else %}freeze{% endif %}"><button class="btn ghost sm" style="min-height:28px;padding:2px 8px">{% if c.status == "frozen" %}Unfreeze{% else %}Freeze{% endif %}</button></form>{% endif %}</div>
+  {% empty %}<p class="soft" style="margin:0">No cards.</p>{% endfor %}
+</section>
 <section class="card pad" style="display:grid;gap:10px"><h2>Loans</h2>
   {% for ln in loans %}<div class="meta"><b style="color:var(--ink)">KES {{ ln.amount|intcomma }} · {{ ln.months }} months</b><span class="badge">{{ ln.get_status_display }}</span><span>{{ ln.purpose }}</span><span>Applied {{ ln.applied|date:"j M Y" }}</span>{% if ln.disbursed_ref %}<span>Sent {{ ln.disbursed_ref }}</span>{% endif %}{% if ln.status == "disbursed" %}<span>Left KES {{ ln.balance|intcomma }}</span>{% endif %}{% if ln.decided_by %}<span>by {{ ln.decided_by }}</span>{% endif %}</div>
     {% for p in ln.repayments.all %}<div class="meta" style="padding-left:18px"><span>Repaid KES {{ p.amount|intcomma }}</span><span>{{ p.created|date:"j M Y" }}</span><span>{{ p.receipt }}</span><span>{{ p.by }}</span></div>{% endfor %}
@@ -36,7 +42,7 @@
 <div class="grid">
 <section class="card pad" style="display:grid;gap:10px;align-content:start"><h2>Savings</h2>
   <div class="tablewrap"><table><thead><tr><th>Date</th><th>What</th><th>KES</th><th>Code</th></tr></thead><tbody>
-  {% for e in entries %}<tr><td>{{ e.created|date:"j M Y" }}</td><td>{{ e.get_kind_display }} <small class="soft">{{ e.get_via_display }}{% if e.status != "done" %} · {{ e.get_status_display }}{% endif %}</small></td><td>{% if e.kind == "withdrawal" %}−{% endif %}{{ e.amount|intcomma }}</td><td>{{ e.receipt }}</td></tr>{% empty %}<tr><td colspan="4" class="soft">None yet.</td></tr>{% endfor %}
+  {% for e in entries %}<tr><td>{{ e.created|date:"j M Y" }}</td><td>{{ e.get_kind_display }}{% if e.other %} · {{ e.other }}{% endif %} <small class="soft">{% if e.card %}card •{{ e.card.last4 }} · {% endif %}{{ e.get_via_display }}{% if e.status != "done" %} · {{ e.get_status_display }}{% endif %}</small></td><td>{% if e.plus %}+{% else %}−{% endif %}{{ e.amount|intcomma }}</td><td>{{ e.receipt }}</td></tr>{% empty %}<tr><td colspan="4" class="soft">None yet.</td></tr>{% endfor %}
   </tbody></table></div></section>
 <section class="card pad" style="display:grid;gap:10px;align-content:start"><h2>Sales</h2>
   <div class="tablewrap"><table><thead><tr><th>Date</th><th>Sale</th><th>KES</th><th></th></tr></thead><tbody>

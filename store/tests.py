@@ -18,8 +18,14 @@ class StoreTests(TestCase):
     def ids(self, coll):
         return sorted(d["id"] for d in self.client.get(f"/api/db/{coll}").json()["docs"])
 
-    def test_page_has_the_bridge_and_a_csrf_cookie(self):
+    def test_home_page_shows_the_feed(self):
         r = self.client.get("/")
+        self.assertContains(r, "Kesho yako")
+        self.assertContains(r, "Machine-cut stones 9x9")
+        self.assertContains(r, 'href="/sacco/"')
+
+    def test_page_has_the_bridge_and_a_csrf_cookie(self):
+        r = self.client.get("/land/")
         self.assertContains(r, "window.claude = { use:")
         self.assertContains(r, "Shamba Yetu")
         self.assertIn("csrftoken", r.cookies)

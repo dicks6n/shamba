@@ -1,0 +1,67 @@
+.page{max-width:1120px}
+.bankhead{background:linear-gradient(135deg,#0b0b0b 0%,#13261d 60%,#0f3a2a 100%);color:#fff;border-radius:24px;padding:clamp(20px,3.4vw,34px);display:grid;gap:18px;position:relative;overflow:hidden}
+.bankhead:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(242,183,5,.35),transparent 70%)}
+.bankhead .hi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;position:relative;z-index:1}
+.bankhead .hi h1{font-size:clamp(24px,3vw,32px)}
+.bankhead .hi .sp{flex:1}
+.bankhead .muted{color:#b9c7bf;font-size:14px}
+.acct{background:#fff;color:#111;border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:end;position:relative;z-index:1;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.acct .name{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.acct .name small{color:#666;font-weight:600}
+.acct .bal{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:1;letter-spacing:-.02em}
+.acct .lab{color:#666;font-size:13px;font-weight:600}
+.acct .side{text-align:right;display:grid;gap:2px}
+.copy{border:0;background:#f1f1f1;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;color:#111}
+.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative;z-index:1}
+.quick a{display:grid;justify-items:center;gap:6px;text-decoration:none;color:#fff;font-weight:700;font-size:14px;text-align:center;line-height:1.1}
+.quick a i{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background .15s}
+.quick a:hover i{background:var(--sun);color:#111}
+.quick a small{display:block;font-weight:500;color:#b9c7bf;font-size:12px}
+.quick svg{width:24px;height:24px}
+.bgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:12px;box-shadow:var(--shadow)}
+.panel .ph{display:flex;align-items:center;gap:10px}.panel .ph h2{font-size:19px}.panel .ph .sp{flex:1}
+.panel .ph a{font-weight:700;font-size:14px;color:var(--green2)}
+.act{display:grid}
+.act .day{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:10px 0 4px}
+.tx{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tx .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--tint)}
+.tx .ic svg{width:20px;height:20px}
+.tx .ic.in{background:light-dark(#dcefe3,#163626);color:var(--ok)}
+.tx b{font-weight:700;display:block;line-height:1.2}.tx small{color:var(--soft)}
+.tx .amt{font-family:Archivo,sans-serif;font-weight:800;text-align:right;white-space:nowrap}
+.tx .amt.in{color:var(--ok)}
+.vcard{aspect-ratio:1.586;border-radius:18px;padding:18px 20px;color:#fff;display:grid;grid-template-rows:auto 1fr auto auto;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:380px;width:100%}
+.vcard.black{background:linear-gradient(135deg,#232323,#050505)}
+.vcard.green{background:linear-gradient(135deg,#1d5a41,#0b2419)}
+.vcard.gold{background:linear-gradient(135deg,#d9a404,#7a5a00)}
+.vcard.red{background:linear-gradient(135deg,#c2410c,#5c1a04)}
+.vcard:before{content:"";position:absolute;right:-60px;bottom:-90px;width:240px;height:240px;border-radius:50%;border:34px solid rgba(255,255,255,.06)}
+.vcard.frozen{filter:grayscale(1) brightness(.8)}
+.vcard .ctop{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-family:Archivo,sans-serif;letter-spacing:.04em}
+.vcard .ctop small{font-family:Figtree,sans-serif;font-weight:600;letter-spacing:0;opacity:.8}
+.vcard .chip{width:42px;height:32px;border-radius:7px;background:linear-gradient(135deg,#f6dd8a,#b8902a);align-self:center}
+.vcard .num{font-family:ui-monospace,Menlo,monospace;font-size:clamp(17px,2.4vw,21px);letter-spacing:.08em;white-space:nowrap}
+.vcard .bot{display:flex;justify-content:space-between;align-items:end;font-size:12px;text-transform:uppercase;letter-spacing:.06em;gap:10px}
+.vcard .bot b{display:block;font-size:14px;letter-spacing:.04em}
+.vcard .flag{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.6);text-align:center;font-weight:800;padding:6px;font-size:13px;letter-spacing:.08em}
+.lock{display:flex;align-items:center;gap:10px;font-weight:700}
+.switch{appearance:none;width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.switch:checked{background:var(--green2)}
+.switch:before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch:checked:before{left:23px}
+.gauge{display:grid;justify-items:center;gap:4px}
+.gauge svg{width:220px;max-width:100%}
+.gauge b{font-family:Archivo,sans-serif;font-size:40px;line-height:1}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mini div{background:var(--tint);border-radius:14px;padding:12px 14px}
+.mini span{display:block;color:var(--soft);font-size:13px;font-weight:600}
+.mini b{font-family:Archivo,sans-serif;font-size:20px}
+.formcard{max-width:520px;margin:0 auto;width:100%;display:grid;gap:14px}
+.amountin{font-family:Archivo,sans-serif;font-size:36px!important;font-weight:800;text-align:center;min-height:68px!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+.pin{letter-spacing:.6em;text-align:center;font-size:24px!important;font-family:ui-monospace,monospace}
+.back{font-weight:700;text-decoration:none;color:var(--soft)}
+@media(max-width:860px){.bgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.quick{grid-template-columns:repeat(3,1fr);row-gap:16px}.acct{grid-template-columns:1fr}.acct .side{text-align:left}}

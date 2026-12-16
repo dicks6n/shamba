@@ -1,14 +1,22 @@
 {% extends "control/base.html" %}
 {% block brandlink %}/{% endblock %}
-{% block brandsub %}{% if user.is_authenticated %}My account{% else %}Land and farm produce{% endif %}{% endblock %}
+{% block brandsub %}{% if user.is_authenticated %}My account{% else %}Land · Produce · Building{% endif %}{% endblock %}
 {% block topright %}
-  <a class="btn sun sm" href="/"><span class="full">Browse land</span><span class="short">Land</span></a>
+  <nav class="mainnav" aria-label="Sections">
+    <a href="/land/">Land</a><a href="/land/#farmproduce">Produce</a>
+    <a href="/materials/" {% if tab == "materials" %}aria-current="page"{% endif %}>Materials</a>
+    <a href="/sacco/" {% if tab == "sacco" %}aria-current="page"{% endif %}>Sacco</a>
+  </nav>
+  <span style="flex:1"></span>
+  <a class="iconbtn hide-phone" href="/land/" aria-label="Search land"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <a class="btn sun sm hide-phone" href="/account/sell/">Sell · Uza</a>
   {% if user.is_authenticated %}
-  <a class="btn ghost sm" href="{% if user.is_staff %}/control/{% else %}/account/{% endif %}"><span class="full">{{ user.get_short_name|default:"My account" }}</span><span class="short">Account</span></a>
-  <form method="post" action="/account/logout/">{% csrf_token %}<button class="btn ghost sm" type="submit">Log out</button></form>
+  <a class="btn ghost sm" href="{% if user.is_staff %}/control/{% else %}/account/{% endif %}"><span class="full">{{ user.get_short_name|default:"My account" }}</span><span class="short">Me</span></a>
+  <form method="post" action="/account/logout/" class="hide-phone">{% csrf_token %}<button class="btn ghost sm" type="submit">Log out</button></form>
   {% else %}<a class="btn ghost sm" href="/account/login/">Log in</a>{% endif %}
 {% endblock %}
 {% block extrastyle %}
+.top .sp{display:none}
 .short{display:none}
 @media(max-width:600px){.top .full{display:none}.top .short{display:inline}.top .brand span{font-size:15px}}
 .page{max-width:1000px;margin:0 auto;padding:22px max(3vw,14px) 70px;display:grid;gap:18px}
@@ -19,19 +27,23 @@
 .plan b{font-family:Archivo,sans-serif;font-size:24px}
 .roles{display:grid;gap:8px}
 .roles label{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer}
-.roles label:has(input:checked){border-color:var(--green2);background:var(--tint)}
-.roles input{width:20px;height:20px;accent-color:var(--green2)}
+.roles label:has(input:checked){border-color:#111;background:var(--tint)}
+.roles input{width:20px;height:20px;accent-color:#111}
 .list{display:grid;gap:10px}
 .item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px}
 .item.nophoto{grid-template-columns:1fr auto}
 .item img,.item .ph{width:72px;height:56px;border-radius:10px;object-fit:cover;background:var(--tint)}
-.errors{background:light-dark(#f8e1d8,#3b1c12);color:var(--red);border-radius:12px;padding:12px 16px;font-weight:600}
+.errors{background:#fdecea;color:#b3261e;border-radius:12px;padding:12px 16px;font-weight:600}
 .errors p{margin:0}
 @media(max-width:760px){.split{grid-template-columns:1fr}.item{grid-template-columns:56px 1fr}.item img,.item .ph{width:56px;height:46px}.item .side-actions{grid-column:1/-1;justify-items:start;display:flex;flex-wrap:wrap}}
 {% endblock %}
 {% block body %}
+<script>document.body.classList.add('has-tabs')</script>
+{% block full %}
 <div class="page">
   {% if messages %}<div class="msgs">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
   {% block content %}{% endblock %}
 </div>
+{% endblock %}
+{% include "store/_tabbar.html" %}
 {% endblock %}

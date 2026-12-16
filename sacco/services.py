@@ -9,7 +9,7 @@ from django.utils import timezone
 
 from store.models import Doc
 
-from .models import Entry, Loan, Member, Repayment, Sale
+from .models import Card, Entry, Loan, Member, Repayment, Sale
 
 # Business details key -> (label, default). The team changes these in /control/site/.
 RULES = [
@@ -235,3 +235,136 @@ def standing(m, r=None):
             "score": score, "grade": grade, "limit": limit, "owed": owed, "overdue": overdue,
             "can_borrow": not why_not, "why_not": why_not,
             "can_withdraw": max(0, savings - owed) if m.status == "active" else 0, "rules": r}
+
+
+# --- banking: transfers, cards, card payments ------------------------------------------------
+class BankError(Exception):
+    """A payment or transfer that can't go through; the message is shown to the member."""
+
+
+def find_member(who):
+    """A member by account number (SY00001) or phone (0712…/2547…)."""
+    from pay.mpesa import format_phone
+    who = (who or "").strip().upper().replace(" ", "")
+    if not who:
+        return None
+    m = Member.objects.filter(number=who).select_related("user").first()
+    if not m:
+        phone = format_phone(who)
+        if phone:
+            m = Member.objects.filter(user__username=phone).select_related("user").first()
+    return m
+
+
+def available(m):
+    """Money the member may spend or send now: savings less what is held against a loan."""
+    return standing(m)["can_withdraw"]
+
+
+def _check_pin(m, pin):
+    if not m.pin:
+        raise BankError("Set your PIN first.")
+    if not m.check_pin(pin):
+        raise BankError("Wrong PIN.")
+
+
+@transaction.atomic
+def send(m, to, amount, pin, note=""):
+    m = Member.objects.select_for_update().get(pk=m.pk)
+    _check_pin(m, pin)
+    other = find_member(to)
+    if not other:
+        raise BankError("No member with that account number or phone.")
+    if other.pk == m.pk:
+        raise BankError("You can't send money to yourself.")
+    if other.status != "active" or m.status != "active":
+        raise BankError("Both accounts must be active.")
+    if amount < 10:
+        raise BankError("Send at least KES 10.")
+    if amount > available(m):
+        raise BankError(f"You can send up to KES {available(m):,}.")
+    note = note[:200]
+    out = Entry.objects.create(member=m, kind="transfer_out", amount=amount, via="team",
+                               other=f"{other.name} · {other.number}", note=note, by="Member")
+    Entry.objects.create(member=other, kind="transfer_in", amount=amount, via="team",
+                         other=f"{m.name} · {m.number}", note=note, by="Member")
+    return out, other
+
+
+def _card_number():
+    while True:
+        body = "9254" + "".join(secrets.choice(string.digits) for _ in range(11))
+        digits = [int(c) for c in body]
+        total = 0
+        for i, d in enumerate(reversed(digits)):
+            if i % 2 == 0:
+                d *= 2
+                d = d - 9 if d > 9 else d
+            total += d
+        num = body + str((10 - total % 10) % 10)
+        if not Card.objects.filter(number=num).exists():
+            return num
+
+
+def new_card(m, label="My card", colour="black", limit=20000):
+    if m.cards.exclude(status="cancelled").count() >= 3:
+        raise BankError("You can have up to 3 cards. Cancel one first.")
+    today = timezone.localdate()
+    return Card.objects.create(member=m, number=_card_number(), cvv="".join(secrets.choice(string.digits) for _ in range(3)),
+                               expiry=today.replace(year=today.year + 3, day=1), label=label[:40] or "My card",
+                               colour=colour if colour in dict(Card.COLOURS) else "black",
+                               daily_limit=max(100, min(int(limit or 20000), MAX_PAY)))
+
+
+@transaction.atomic
+def card_pay(card, amount, pin, what, order_key=""):
+    """Spend from the member's balance with a card. Returns the Entry."""
+    card = Card.objects.select_related("member__user").select_for_update().get(pk=card.pk)
+    m = card.member
+    _check_pin(m, pin)
+    if card.status != "active":
+        raise BankError("This card is frozen." if card.status == "frozen" else "This card is cancelled.")
+    if card.expiry < timezone.localdate():
+        raise BankError("This card has expired.")
+    if m.status != "active":
+        raise BankError("Your Sacco account is not active.")
+    if amount <= 0:
+        raise BankError("Nothing to pay.")
+    if card.spent_today() + amount > card.daily_limit:
+        raise BankError(f"Over this card's daily limit of KES {card.daily_limit:,}.")
+    if amount > available(m):
+        raise BankError(f"Not enough money. You have KES {available(m):,} free to spend.")
+    return Entry.objects.create(member=m, kind="card", amount=amount, via="team", card=card,
+                                other=what[:150], note=order_key[:200], by="Card")
+
+
+@transaction.atomic
+def settle_card_order(order_doc, status):
+    """A card-paid order changed status: refund the buyer if cancelled; pay the supplier's
+    Sacco account when delivered. Each happens once."""
+    x = dict(order_doc.data or {})
+    if x.get("paidBy") != "card":
+        return None
+    msg = None
+    if status == "cancelled" and not x.get("refunded") and not x.get("credited"):
+        buyer = Member.objects.filter(pk=x.get("cardMember")).first()
+        if buyer:
+            Entry.objects.create(member=buyer, kind="refund", amount=int(x.get("total") or 0), via="team",
+                                 other=f"Cancelled order: {x.get('title', '')}"[:150], note=order_doc.key)
+            x["refunded"] = True
+            msg = f"KES {int(x.get('total') or 0):,} refunded to the buyer's Sacco account."
+    elif status == "delivered" and not x.get("credited") and not x.get("refunded"):
+        seller = Member.objects.filter(user_id=x.get("supplierOwner")).first()
+        if seller and seller.status == "active":
+            Entry.objects.create(member=seller, kind="sale_in", amount=int(x.get("total") or 0), via="team",
+                                 other=f"Sold: {x.get('qty', '')} {x.get('unit', '')} {x.get('title', '')}"[:150],
+                                 note=order_doc.key)
+            x["credited"] = True
+            msg = f"KES {int(x.get('total') or 0):,} paid into the supplier's Sacco account."
+        else:
+            x["credited"] = "team"
+            msg = "Paid by card. The supplier has no Sacco account, so pay them from the business."
+    if msg:
+        order_doc.data = x
+        order_doc.save(update_fields=["data", "updated"])
+    return msg
