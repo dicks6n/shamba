@@ -58,7 +58,7 @@ echo "4/6  Database, listings and photos"
 "$VENV/bin/python" manage.py collectstatic --noinput -v0
 "$VENV/bin/python" manage.py check --deploy 2>/dev/null | tail -1 || true
 
-echo "5/6  Can this account reach Safaricom?"
+echo "5/6  Can this account reach Safaricom? (full check: python manage.py mpesa_check)"
 code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://api.safaricom.co.ke/oauth/v1/generate || true)
 if [ "$code" = "000" ] || [ "$code" = "403" ]; then
     echo "     NO: api.safaricom.co.ke is blocked (HTTP $code). Free accounts only reach allowed sites:"

@@ -29,8 +29,31 @@ def _token():
     auth = base64.b64encode(f"{key}:{secret}".encode()).decode()
     r = requests.get(f"{settings.MPESA_BASE_URL}/oauth/v1/generate?grant_type=client_credentials",
                      headers={"Authorization": f"Basic {auth}"}, timeout=30)
-    r.raise_for_status()
-    return r.json()["access_token"]
+    if r.status_code != 200:
+        raise MpesaError(f"M-Pesa login failed (HTTP {r.status_code}). Check the Daraja consumer key and secret, "
+                         "and that the app is live (production) for this store number.", r.text[:300])
+    try:
+        return r.json()["access_token"]
+    except (ValueError, KeyError):
+        raise MpesaError("M-Pesa login gave an unexpected answer.", r.text[:300])
+
+
+class MpesaError(Exception):
+    """A problem worth showing: the first argument is safe for customers, the second is detail for the logs."""
+
+
+def explain(exc):
+    """A short, safe reason for a failed request."""
+    if isinstance(exc, MpesaError):
+        return exc.args[0]
+    if isinstance(exc, RuntimeError):
+        return str(exc)
+    if isinstance(exc, (requests.exceptions.ProxyError, requests.exceptions.ConnectionError)):
+        return ("The server can't reach Safaricom. On a free PythonAnywhere account only allowed sites can be "
+                "reached; upgrade the account.")
+    if isinstance(exc, requests.exceptions.Timeout):
+        return "Safaricom took too long to answer. Please try again."
+    return "Could not reach M-Pesa. Please try again."
 
 
 def _password():
@@ -65,16 +88,25 @@ def stk_push(phone, amount, reference, description):
         }
         r = requests.post(f"{settings.MPESA_BASE_URL}/mpesa/stkpush/v1/processrequest", json=payload,
                           headers={"Authorization": f"Bearer {_token()}"}, timeout=30)
-        data = r.json()
+        try:
+            data = r.json()
+        except ValueError:
+            raise MpesaError(f"M-Pesa gave an unexpected answer (HTTP {r.status_code}).", r.text[:300])
         if r.status_code == 200 and str(data.get("ResponseCode")) == "0":
             return {"ok": True, "checkout_request_id": data["CheckoutRequestID"],
                     "merchant_request_id": data.get("MerchantRequestID", "")}
         logger.warning("STK push refused: %s", data)
-        return {"ok": False, "error": data.get("errorMessage") or data.get("ResponseDescription")
-                or "M-Pesa refused the request."}
+        msg = data.get("errorMessage") or data.get("ResponseDescription") or "M-Pesa refused the request."
+        code = str(data.get("errorCode", ""))
+        hint = {"400.002.02": " Check the store number, till and passkey settings.",
+                "404.001.03": " The Daraja app or passkey does not match this store number.",
+                "500.001.1001": " The passkey or store number is wrong, or the app is not live yet."}.get(code, "")
+        if "callback" in msg.lower():
+            hint = " SITE_URL in the .env file must be your https:// address."
+        return {"ok": False, "error": f"M-Pesa: {msg}.{hint}".replace("..", "."), "detail": data}
     except Exception as exc:  # network, settings, bad JSON
         logger.exception("STK push failed")
-        return {"ok": False, "error": str(exc) if settings.DEBUG else "Could not reach M-Pesa. Please try again."}
+        return {"ok": False, "error": explain(exc), "detail": getattr(exc, "args", [""])[-1]}
 
 
 def stk_query(checkout_request_id):
