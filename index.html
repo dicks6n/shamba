@@ -2090,6 +2090,16 @@ fetch('/locations.json').then(r=>r.json()).then(d=>{
   ['#qCounty','#tCounty','#eCounty','#kCounty','#rCounty','#gCounty','#hCounty'].forEach(s=>fill($(s),names,'Choose county'));if(typeof gUpd==='function')gUpd();fill($('#xCounty'),names,'All counties');
   $('#nLocal').textContent=LOC.c.reduce((s,c)=>s+c[7].length+c[7].reduce((t,l)=>t+l[1].length,0),0).toLocaleString('en-KE');
   renderRegions();render();
+  /* a search sent from the home page: /land/?county=Kajiado&kind=sale&q=Kitengela&verified=1 */
+  const u=new URLSearchParams(location.search);
+  if(u.get('county')||u.get('kind')||u.get('q')||u.get('verified')){
+    if(u.get('kind')&&['sale','lease'].includes(u.get('kind')))setKind(u.get('kind'));
+    if(u.get('county')&&names.includes(u.get('county'))){$('#sCounty').value=u.get('county');sCas.onC()}
+    $('#sText').value=(u.get('q')||'').slice(0,60);
+    if(u.get('verified')==='1'&&$('#fVer')){$('#fVer').value='1';$('#fVer').dispatchEvent(new Event('change'))}
+    Object.assign(st,{county:$('#sCounty').value,con:'',ward:'',text:$('#sText').value.trim(),saved:false});render();
+    setTimeout(()=>$('#listings').scrollIntoView(),300);
+  }
 }).catch(()=>{$('#ccards').innerHTML='<p class="soft">The location directory could not load. Reload the page to try again.</p>'});
 
 (async()=>{

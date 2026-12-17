@@ -72,7 +72,7 @@ that same small API, backed by the Django app in `store/`:
 
 ## Home page (`/`) and land page (`/land/`)
 
-- `/` is the front page: stories row, a big photo hero, a feed of new land, produce and building materials, the Sacco, and how it works, in simple English with Swahili.
+- `/` is the front page: a land search (county, buy or lease, town, verified only) on a big photo, six service boxes, checked land listings, how we check every plot, produce, building materials, the Sacco and selling, in simple English with Swahili. The search opens `/land/?county=…&kind=sale&q=…&verified=1`.
 - The land and farm-produce page (index.html) is now at `/land/`.
 - On phones every page has a bottom tab bar: Home, Find, Sell, Sacco, Me.
 

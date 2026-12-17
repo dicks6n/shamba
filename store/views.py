@@ -176,62 +176,59 @@ def produce_art(crop):
     from django.utils.safestring import mark_safe
     name = (crop or "Produce").strip()
     dark, light = next((v for k, v in PRODUCE_COLOURS.items() if k in name.lower()), ("#0f3a2a", "#9fc9a8"))
-    dots = "".join(f'<circle cx="{60 + (i * 53) % 200}" cy="{190 - (i * 29) % 70}" r="{26 + i % 3 * 4}" fill="{dark if i % 2 else light}"/>'
+    dots = "".join(f'<circle cx="{60 + (i * 53) % 200}" cy="{120 - (i * 29) % 70}" r="{26 + i % 3 * 4}" fill="{dark if i % 2 else light}"/>'
                    for i in range(9))
-    return mark_safe(f'<svg viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{escape(name)}">'
-                     f'<rect width="320" height="320" fill="#f1ede3"/>{dots}<rect y="236" width="320" height="84" fill="{dark}"/>'
-                     f'<text x="160" y="290" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
+    return mark_safe(f'<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{escape(name)}">'
+                     f'<rect width="320" height="240" fill="#f1ede3"/>{dots}<rect y="170" width="320" height="70" fill="{dark}"/>'
+                     f'<text x="160" y="217" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
                      f'font-size="34" fill="#fff">{escape(name.upper())}</text></svg>')
 
 
 def home(request):
-    """The front page: stories, a big hero, a feed of what's new, and the Sacco."""
+    """The front page: say what we do, let people search land at once, and show the best of each part."""
+    import json as _json
     from django.shortcuts import render
     from materials.views import _item as material_item, _live as live_materials
-    feed = []
+    land, produce, materials = [], [], []
     for d in Doc.objects.filter(coll="listings"):
         x = d.data or {}
         if x.get("review") == "pending" or x.get("status") in ("sold", "leased"):
             continue
-        feed.append({"kind": "land", "label": "Land for lease" if x.get("kind") == "lease" else "Land for sale",
-                     "sw": "Ardhi", "title": x.get("title", ""), "photo": _first_photo(x),
-                     "price": _kes(x.get("price")), "per": x.get("basis", "") if "per" in str(x.get("basis", "")) else "",
-                     "where": ", ".join(p for p in (x.get("area"), x.get("county")) if p),
-                     "who": x.get("name") or "Seller", "verified": x.get("review") == "verified" or len(x.get("checks") or {}) >= 4,
-                     "link": f"/land/#l-{d.key}", "created": x.get("created") or 0, "featured": x.get("featured")})
+        size = x.get("size")
+        land.append({"title": x.get("title", ""), "photo": _first_photo(x), "price": _kes(x.get("price")),
+                     "per": x.get("basis", "") if "per" in str(x.get("basis", "")) else "",
+                     "size": f"{size} {x.get('unit', 'acres')}" if size else "",
+                     "kind": "For lease" if x.get("kind") == "lease" else "For sale",
+                     "deed": x.get("deed", ""), "where": ", ".join(p for p in (x.get("area"), x.get("county")) if p),
+                     "verified": x.get("review") == "verified" or len(x.get("checks") or {}) >= 4,
+                     "featured": bool(x.get("featured")), "link": f"/land/#l-{d.key}", "created": x.get("created") or 0})
     for d in Doc.objects.filter(coll="produce"):
         x = d.data or {}
         if x.get("review") == "pending" or x.get("status") == "soldout":
             continue
-        feed.append({"kind": "produce", "label": "Farm produce", "sw": "Mazao",
-                     "title": " ".join(p for p in (x.get("crop"), x.get("variety")) if p), "photo": _first_photo(x),
-                     "art": produce_art(x.get("crop")),
-                     "price": _kes(x.get("price")), "per": f"per {x['unit']}" if x.get("unit") else "",
-                     "where": ", ".join(p for p in (x.get("area"), x.get("county")) if p), "who": x.get("name") or "Farmer",
-                     "link": "/land/#farmproduce", "created": x.get("created") or 0})
+        produce.append({"title": " ".join(p for p in (x.get("crop"), x.get("variety")) if p), "photo": _first_photo(x),
+                        "art": produce_art(x.get("crop")), "price": _kes(x.get("price")), "unit": x.get("unit", ""),
+                        "where": ", ".join(p for p in (x.get("area"), x.get("county")) if p),
+                        "link": "/land/#farmproduce", "created": x.get("created") or 0})
     for d in live_materials():
         i = material_item(d)
         x = i["x"]
-        feed.append({"kind": "materials", "label": i["cat"], "sw": "Vifaa vya ujenzi", "title": x.get("title", ""),
-                     "photo": i["photo"], "art": i["art"], "price": _kes(x.get("price")),
-                     "per": f"per {x['unit']}" if x.get("unit") else "", "where": i["where"],
-                     "who": x.get("name") or "Supplier", "link": f"/materials/{d.key}/", "created": x.get("created") or 0})
-    feed.sort(key=lambda f: (not f["photo"], -f["created"]))
-    land = [f for f in feed if f["kind"] == "land"]
+        materials.append({"title": x.get("title", ""), "cat": i["cat"], "photo": i["photo"], "art": i["art"],
+                          "price": _kes(x.get("price")), "unit": x.get("unit", ""), "where": i["where"],
+                          "link": f"/materials/{d.key}/", "created": x.get("created") or 0})
+    land.sort(key=lambda f: (not f["verified"], not f["featured"], not f["photo"], -f["created"]))
+    produce.sort(key=lambda f: (not f["photo"], -f["created"]))
+    materials.sort(key=lambda f: -f["created"])
     hero = next((f for f in land if f["featured"] and f["photo"]), None) or next((f for f in land if f["photo"]), None)
-    produce = next((f for f in feed if f["kind"] == "produce" and f["photo"]), None)
-    pic = lambda kind, n=0: ([f["photo"] for f in feed if f["kind"] == kind and f["photo"]] + [""] * 3)[n]
-    from materials.views import art
-    stories = [
-        ("Land", "Ardhi", "/land/", pic("land"), ""), ("Lease", "Kukodisha", "/land/", pic("land", 1), ""),
-        ("Produce", "Mazao", "/land/#farmproduce", pic("produce"), ""), ("Lorries", "Malori", "/land/#pools", pic("produce", 1), ""),
-        ("Quarry", "Machimbo", "/materials/?cat=quarry", "", art("ballast")),
-        ("Materials", "Ujenzi", "/materials/", "", art("stones")),
-        ("Sacco", "Akiba", "/sacco/", "", ""), ("Sell", "Uza", "/account/sell/", "", ""),
-    ]
-    counts = {"land": len(land), "produce": sum(1 for f in feed if f["kind"] == "produce"),
-              "materials": sum(1 for f in feed if f["kind"] == "materials")}
-    return render(request, "store/home.html", {"feed": feed[:12], "hero": hero, "produce": produce,
-                                               "stories": stories, "counts": counts,
-                                               "tile_land": pic("land", 2) or pic("land"),
-                                               "tile_produce": pic("produce") , "tile_art": art("ballast")})
+    try:
+        loc = _json.loads((Path(settings.BASE_DIR) / "locations.json").read_text(encoding="utf-8"))
+        counties = sorted(c[0] for c in loc["c"])
+    except (OSError, ValueError, KeyError):
+        counties = []
+    pic = lambda rows, n=0: ([r["photo"] for r in rows if r["photo"]] + [""] * 3)[n]
+    return render(request, "store/home.html", {
+        "hero": hero, "land": land[:6], "produce": produce[:4], "materials": materials[:4], "counties": counties,
+        "counts": {"land": len(land), "verified": sum(1 for f in land if f["verified"]), "produce": len(produce),
+                   "materials": len(materials)},
+        "pic_land": pic(land, 1) or pic(land), "pic_lease": pic(land, 2) or pic(land), "pic_produce": pic(produce),
+        "pic_lorry": pic(produce, 1) or pic(produce)})

@@ -20,7 +20,8 @@ class StoreTests(TestCase):
 
     def test_home_page_shows_the_feed(self):
         r = self.client.get("/")
-        self.assertContains(r, "Kesho yako")
+        self.assertContains(r, "Buy, sell and lease land in Kenya")
+        self.assertContains(r, "How we check every plot")
         self.assertContains(r, "Machine-cut stones 9x9")
         self.assertContains(r, 'href="/sacco/"')
 
