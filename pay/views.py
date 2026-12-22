@@ -24,8 +24,9 @@ from .models import Payment
 
 logger = logging.getLogger("pay")
 
-PHONE_LIMIT = (3, timedelta(minutes=10))   # prompts per phone
-IP_LIMIT = (10, timedelta(hours=1))        # prompts per visitor
+PHONE_LIMIT = (5, timedelta(minutes=10))   # prompts actually sent to one phone
+IP_LIMIT = (15, timedelta(hours=1))        # prompts actually sent from one visitor
+REUSE = timedelta(minutes=2)               # a prompt still waiting for the same payment is reused
 
 
 def _names():
@@ -131,11 +132,22 @@ def start(request):
 
     now = timezone.now()
     ip = _ip(request)
-    if Payment.objects.filter(phone=phone, created__gte=now - PHONE_LIMIT[1]).count() >= PHONE_LIMIT[0]:
-        ctx["error"] = "Too many prompts to this number. Wait 10 minutes and try again."
+    waiting = Payment.objects.filter(phone=phone, reference=ref, status="PENDING", created__gte=now - REUSE) \
+        .exclude(checkout_request_id="").order_by("-created").first()
+    if waiting:                                  # don't send a second prompt for the same payment
+        return redirect("pay:wait", pk=waiting.pk, key=_key(waiting.pk))
+    sent = Payment.objects.filter(phone=phone, created__gte=now - PHONE_LIMIT[1]).exclude(checkout_request_id="")
+    if sent.count() >= PHONE_LIMIT[0]:
+        oldest = sent.order_by("created")[sent.count() - PHONE_LIMIT[0]].created
+        mins = max(1, -(-int((oldest + PHONE_LIMIT[1] - now).total_seconds()) // 60))
+        last = Payment.objects.filter(phone=phone).exclude(result_desc="").order_by("-created").first()
+        ctx["error"] = (f"{PHONE_LIMIT[0]} M-Pesa prompts were sent to this number in the last 10 minutes. "
+                        f"To protect you, wait {mins} minute{'s' if mins > 1 else ''} and try again."
+                        + (f" Last time M-Pesa said: {last.result_desc}" if last else ""))
         return render(request, "pay/start.html", ctx, status=429)
-    if ip and Payment.objects.filter(ip=ip, created__gte=now - IP_LIMIT[1]).count() >= IP_LIMIT[0]:
-        ctx["error"] = "Too many payment attempts. Try again in an hour."
+    if ip and Payment.objects.filter(ip=ip, created__gte=now - IP_LIMIT[1]).exclude(checkout_request_id="") \
+            .count() >= IP_LIMIT[0]:
+        ctx["error"] = "Too many payment attempts from this device. Try again in an hour, or call us."
         return render(request, "pay/start.html", ctx, status=429)
 
     qp = Payment.objects.create(reference=ref, purpose=ctx["purpose"], amount=amount, phone=phone, ip=ip)

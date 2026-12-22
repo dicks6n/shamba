@@ -51,11 +51,26 @@ class QuickPayTests(TestCase):
 
     @mock.patch("pay.mpesa.stk_push", return_value={"ok": True, "checkout_request_id": "x", "merchant_request_id": "m"})
     def test_phone_rate_limit(self, push):
-        for _ in range(3):
-            self.client.post(self.url, {"amount": "1000", "ref": "VISIT-1", "phone": "0712345678"})
-        r = self.client.post(self.url, {"amount": "1000", "ref": "VISIT-1", "phone": "0712345678"})
+        for i in range(5):
+            self.client.post(self.url, {"amount": "1000", "ref": f"VISIT-{i}", "phone": "0712345678"})
+        r = self.client.post(self.url, {"amount": "1000", "ref": "VISIT-9", "phone": "0712345678"})
         self.assertEqual(r.status_code, 429)
-        self.assertEqual(push.call_count, 3)
+        self.assertContains(r, "wait 10 minutes", status_code=429)
+        self.assertEqual(push.call_count, 5)
+
+    @mock.patch("pay.mpesa.stk_push", return_value={"ok": True, "checkout_request_id": "x", "merchant_request_id": "m"})
+    def test_pressing_twice_reuses_the_waiting_prompt(self, push):
+        a = self.client.post(self.url, {"amount": "1000", "ref": "VISIT-1", "phone": "0712345678"})
+        b = self.client.post(self.url, {"amount": "1000", "ref": "VISIT-1", "phone": "0712345678"})
+        self.assertEqual(a["Location"], b["Location"])
+        self.assertEqual(push.call_count, 1)
+
+    @mock.patch("pay.mpesa.stk_push", return_value={"ok": False, "error": "M-Pesa is busy."})
+    def test_failed_sends_do_not_lock_the_phone(self, push):
+        for _ in range(6):
+            r = self.client.post(self.url, {"amount": "1000", "ref": "VISIT-1", "phone": "0712345678"})
+        self.assertEqual(r.status_code, 502)
+        self.assertEqual(push.call_count, 6)
 
     def test_wait_page_needs_the_right_key(self):
         qp = Payment.objects.create(reference="VISIT-1", amount=1000, phone="254712345678")
