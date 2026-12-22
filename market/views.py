@@ -327,7 +327,13 @@ def _pool(d):
 def lorry_list(request):
     rows = [_pool(d) for d in Doc.objects.filter(coll="pools") if (d.data or {}).get("review") != "pending"]
     rows.sort(key=lambda p: (p["status"] != "open", p["x"].get("leaves") or "9999"))
-    return render(request, "market/lorry_list.html", {"rows": rows, "mine": bool(_my_trucks(request)), **_help()})
+    county = request.GET.get("county", "")
+    trucks = _approved_trucks()
+    counties = sorted({t["x"].get("county") for t in trucks if t["x"].get("county")})
+    if county:
+        trucks = [t for t in trucks if t["x"].get("county") == county]
+    return render(request, "market/lorry_list.html", {"rows": rows, "mine": bool(_my_trucks(request)), "trucks": trucks,
+                                                      "tcounties": counties, "county": county, **_help()})
 
 
 def lorry_join(request, key):
@@ -428,7 +434,7 @@ def _approved_trucks():
         if x.get("status") == "approved":
             plate = (x.get("plate") or "").upper()
             out.append({"id": d.key, "x": x, "first": (x.get("name") or "Owner").split()[0],
-                        "plate": plate[:3] + " •••" if plate else "", "cap": x.get("cap") or 0})
+                        "plate": plate, "cap": x.get("cap") or 0, "sample": bool(x.get("sample"))})
     return sorted(out, key=lambda t: (t["x"].get("county") or "", -float(t["cap"] or 0)))
 
 
@@ -478,7 +484,7 @@ def lorry_start(request):
     produce = [f for f in produce if not f["soldout"]]
     trucks = _approved_trucks()
     me = _me(request)
-    form = {"produce": request.GET.get("produce", ""), "truck": "", "qty": "1", "drop": "", "dropWhere": "",
+    form = {"produce": request.GET.get("produce", ""), "truck": request.GET.get("truck", ""), "qty": "1", "drop": "", "dropWhere": "",
             "date": "", "name": me["name"], "phone": me["phone"], "note": ""}
     errors = []
     if request.method == "POST":

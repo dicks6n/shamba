@@ -21,7 +21,7 @@
     {% else %}<p style="margin:0">No produce is posted right now. <a href="/produce/">See produce</a> or call us.</p>{% endif %}</section>
   <section class="step"><h2><span class="n">2</span>Pick a lorry · Chagua lori</h2>
     {% if trucks %}<div class="pick">{% for t in trucks %}<label><input type="radio" name="truck" value="{{ t.id }}" {% if t.id == form.truck %}checked{% endif %}>
-      <span><b>🚚 {{ t.x.type }}</b><small>Carries {{ t.cap }} tonnes{% if t.plate %} · {{ t.plate }}{% endif %}</small><small>Owner: {{ t.first }} · based in {{ t.x.town|default:t.x.county }}</small>{% if t.x.routes %}<small>Routes: {{ t.x.routes }}</small>{% endif %}<small style="color:#11823b;font-weight:700">✓ Papers checked by our team</small></span></label>{% endfor %}</div>
+      <span><span class="plate">{{ t.plate|default:"No plate" }}</span>{% if t.sample %} <small style="display:inline;color:#7a5a00">Sample</small>{% endif %}<b>🚚 {{ t.x.type }}</b><small>Carries {{ t.cap }} tonne{{ t.cap|pluralize }}</small><small>Owner: {{ t.first }} · based in {{ t.x.town|default:t.x.county }}</small>{% if t.x.routes %}<small>Routes: {{ t.x.routes }}</small>{% endif %}<small style="color:#11823b;font-weight:700">✓ Papers checked by our team</small></span></label>{% endfor %}</div>
     {% else %}<p style="margin:0">No checked lorries yet. Call us and we will find one. Own a lorry? <a href="/transport/">Register it</a>.</p>{% endif %}</section>
   <section class="step"><h2><span class="n">3</span>Your part of the load</h2>
     <label class="f">How many units do you want for yourself?{% with unit="" %}{% include "market/_qty.html" %}{% endwith %}</label>

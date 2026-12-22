@@ -24,6 +24,12 @@
   </a>
 {% empty %}<div class="step" style="grid-column:1/-1"><h2>No lorries right now.</h2><p style="margin:0">Call us and tell us what you need. We start a new lorry when enough buyers ask. Or <a href="/produce/">order produce</a> on its own.</p></div>{% endfor %}
 </div>
+<section style="display:grid;gap:12px" id="fleet"><div><h2>Checked lorries you can use</h2><p class="soft" style="margin:4px 0 0">Every lorry here had its logbook, driving licence, insurance and inspection checked by our team. Press <b>Use this lorry</b> to start a load with it.</p></div>
+  {% if tcounties %}<div class="chips" aria-label="Lorries by county"><a href="/lorries/#fleet" {% if not county %}aria-current="page"{% endif %}>All counties</a>{% for c in tcounties %}<a href="?county={{ c|urlencode }}#fleet" {% if c == county %}aria-current="page"{% endif %}>{{ c }}</a>{% endfor %}</div>{% endif %}
+  <div class="fleet">{% for t in trucks %}<div class="t"><div><span class="plate">{{ t.plate|default:"No plate" }}</span>{% if t.sample %}<small style="color:#7a5a00;font-weight:700;margin-top:4px">Sample lorry</small>{% endif %}</div>
+    <div><b style="font-size:18px">🚚 {{ t.x.type }} · {{ t.cap }} tonne{{ t.cap|pluralize }}</b><small>Based in {{ t.x.town|default:"" }}{% if t.x.town %}, {% endif %}{{ t.x.county }} · Owner {{ t.first }}{% if t.x.ins %} · Insured with goods{% endif %}</small>{% if t.x.routes %}<small>Routes: {{ t.x.routes }}</small>{% endif %}{% if t.x.days %}<small>Works: {{ t.x.days }}</small>{% endif %}</div>
+    <a class="btn" href="/lorries/start/?truck={{ t.id }}">Use this lorry</a></div>
+  {% empty %}<p style="margin:0">No checked lorries{% if county %} in {{ county }}{% endif %} yet.</p>{% endfor %}</div></section>
 <div class="step" style="grid-template-columns:1fr auto;align-items:center"><div><h2>Do you own a lorry or pickup?</h2><p style="margin:0">Register and we send you loads to carry.</p></div><div style="display:grid;gap:8px"><a class="btn big" href="/transport/">Register my vehicle</a><a class="btn light" href="/lorries/mine/">Already registered? My lorry jobs</a></div></div>
 {% include "market/_help.html" %}
 {% endblock %}

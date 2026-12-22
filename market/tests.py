@@ -93,7 +93,7 @@ class SimplePages(TestCase):
         r = self.client.post("/transport/", {"name": "Kamau", "phone": "0733000222", "cap": "5", "county": "Nakuru",
                                              "routes": "Nakuru to Nairobi", "type": "Lorry (7 to 10 tonnes)", "agree": "1"})
         self.assertContains(r, "we have your details")
-        t = Doc.objects.get(coll="transporters")
+        t = Doc.objects.get(coll="transporters", data__source="transport page")
         self.assertEqual((t.data["status"], t.data["cap"], t.data["checks"]), ("pending", 5, {}))
 
 
@@ -167,3 +167,18 @@ class StartALorry(TestCase):
         r = self.client.post("/lorries/start/", {"produce": "spuds", "truck": "truck2", "qty": "2", "drop": "X",
                                                  "name": "A", "phone": "0722000111"})
         self.assertContains(r, "Choose a lorry", status_code=400)
+
+
+class SampleLorries(TestCase):
+    def test_sample_lorries_with_kenyan_plates(self):
+        import re
+        trucks = Doc.objects.filter(coll="transporters", key__startswith="smptruck")
+        self.assertEqual(trucks.count(), 10)
+        for t in trucks:
+            self.assertRegex(t.data["plate"], r"^K[A-Z]{2} \d{3}[A-Z]$")
+            self.assertEqual(t.data["status"], "approved")
+        r = self.client.get("/lorries/")
+        self.assertContains(r, "KDA 412B")
+        self.assertContains(r, "/lorries/start/?truck=smptruck01")
+        self.assertNotContains(self.client.get("/lorries/?county=Kisumu"), "KDA 412B")
+        self.assertContains(self.client.get("/lorries/start/?truck=smptruck03"), 'value="smptruck03" checked')
