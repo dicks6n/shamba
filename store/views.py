@@ -18,7 +18,7 @@ from .models import Asset, Doc
 
 PUBLIC = {"listings", "produce", "pools", "site", "materials"}
 TEAM_ONLY = {"orders", "transporters"}
-REVIEWED = {"listings", "produce", "materials"}         # pending posts stay hidden from the public
+REVIEWED = {"listings", "produce", "materials", "pools"}         # pending posts stay hidden from the public
 NAME = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 MAX_DOC = 200_000                           # bytes of JSON per document
 MAX_UPLOAD = 10 * 1024 * 1024

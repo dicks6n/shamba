@@ -15,6 +15,7 @@ form.steps{display:grid;gap:16px;max-width:760px}
     {% if x.desc %}<p style="margin:8px 0 0">{{ x.desc }}</p>{% endif %}</div></div>
 {% if f.soldout %}<div class="errors"><p>Sorry, this is sold out right now. <a href="/produce/">See other produce</a>.</p></div>{% else %}
 {% if pools %}<a class="step" href="/lorries/{{ pools.0.id }}/" style="text-decoration:none;color:#111;background:#f2fbf5;border-color:#11823b;max-width:760px"><b style="font-size:19px">🚚 Cheaper: a shared lorry of {{ pools.0.name }} is filling up</b><span>{{ pools.0.when }}. {{ pools.0.left }} {{ pools.0.unit }} left. Press here to join it instead.</span></a>{% endif %}
+{% if not pools %}<a class="step" href="/lorries/start/?produce={{ f.id }}" style="text-decoration:none;color:#111;background:#f2fbf5;border-color:#11823b;max-width:760px;grid-template-columns:auto 1fr;align-items:center"><span style="font-size:34px">🚚</span><span><b style="font-size:19px">Buying a lot? Start a lorry for this</b><br>Pick a checked lorry. When the owner accepts, others can join and share the cost.</span></a>{% endif %}
 {% if errors %}<div class="errors" role="alert"><p><b>Please fix this:</b></p><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
 <form class="steps" method="post" id="ord">{% csrf_token %}
   <section class="step"><h2><span class="n">1</span>How many? · Ngapi?</h2>{% with unit=x.unit %}{% include "market/_qty.html" %}{% endwith %}</section>

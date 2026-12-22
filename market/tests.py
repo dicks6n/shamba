@@ -95,3 +95,75 @@ class SimplePages(TestCase):
         self.assertContains(r, "we have your details")
         t = Doc.objects.get(coll="transporters")
         self.assertEqual((t.data["status"], t.data["cap"], t.data["checks"]), ("pending", 5, {}))
+
+
+class StartALorry(TestCase):
+    def setUp(self):
+        Doc.objects.create(coll="produce", key="spuds", data={
+            "crop": "Potatoes", "variety": "Shangi", "price": 2000, "unit": "bag (90 kg)", "county": "Nyandarua",
+            "area": "Ol Kalou", "name": "Farmer Njeri", "phone": "0711111111"})
+        Doc.objects.create(coll="transporters", key="truck1", data={
+            "name": "Kamau Mwangi", "phone": "0733000222", "type": "Lorry (7 to 10 tonnes)", "cap": 9, "plate": "KDA123A",
+            "county": "Nakuru", "status": "approved", "checks": {"logbook": 1, "dl": 1, "ins": 1, "id": 1}})
+        Doc.objects.create(coll="transporters", key="truck2", data={"name": "Not checked", "phone": "0733999999",
+                                                                   "cap": 5, "status": "pending"})
+
+    def start(self):
+        return self.client.post("/lorries/start/", {"produce": "spuds", "truck": "truck1", "qty": "20",
+                                                    "drop": "Kitengela", "name": "Achieng", "phone": "0722000111"})
+
+    def test_whole_flow(self):
+        page = self.client.get("/lorries/start/?produce=spuds")
+        self.assertContains(page, "Kamau")
+        self.assertNotContains(page, "Not checked")
+        self.assertNotContains(page, "0733000222")          # owner phone stays private
+        r = self.start()
+        self.assertEqual(r.status_code, 302)
+        pool = Doc.objects.get(coll="pools")
+        x = pool.data
+        self.assertEqual((x["status"], x["review"], x["capacity"], x["truckId"]), ("asked", "pending", 100, "truck1"))
+        self.assertContains(self.client.get(r["Location"]), "Your lorry request is sent")
+        # hidden from the public until the owner accepts
+        self.assertNotContains(self.client.get("/lorries/"), "Potatoes Shangi")
+        self.assertNotIn(pool.key, self.client.get("/api/db/pools").content.decode())
+        # a stranger cannot accept
+        owner_url = f"/lorries/{pool.key}/owner/"
+        self.assertEqual(self.client.post(owner_url, {"do": "accept"}).status_code, 302)
+        self.assertEqual(Doc.objects.get(coll="pools").data["status"], "asked")
+        self.assertEqual(self.client.get(owner_url + "?k=wrong").status_code, 302)
+        # the owner logs in with the phone they registered and sees the job
+        owner = get_user_model().objects.create_user("254733000222", password="pw-12345678")
+        self.client.force_login(owner)
+        self.assertContains(self.client.get("/lorries/mine/"), "Accept or say no")
+        self.assertContains(self.client.get("/account/"), "1 new load")
+        r = self.client.post(owner_url, {"do": "accept", "capacity": "100", "charge": "300", "off": "50",
+                                         "leaves": "2099-02-01"})
+        self.assertEqual(r.status_code, 302)
+        x = Doc.objects.get(coll="pools").data
+        self.assertEqual((x["status"], x["review"], x["price1"], x["price2"], x["price3"]), ("open", "approved", 2300, 2250, 2200))
+        starter = Doc.objects.get(coll="orders")
+        self.assertEqual((starter.data["tier"], starter.data["price"]), (2, 2250))
+        # now public; others can join
+        self.client.logout()
+        self.assertContains(self.client.get("/lorries/"), "Potatoes Shangi")
+        self.client.post(f"/lorries/{pool.key}/", {"qty": "5", "drop": "Kitengela", "name": "Wafula", "phone": "0700111222"})
+        self.client.force_login(owner)
+        for o in Doc.objects.filter(coll="orders"):
+            self.client.post(owner_url, {"do": "confirmed", "order": o.key})
+        self.assertEqual(Doc.objects.get(coll="pools").data["reserved"], 25)
+        for step in ("loading", "road", "delivered"):
+            self.client.post(owner_url, {"do": step})
+            self.assertEqual(Doc.objects.get(coll="pools").data["status"], step)
+
+    def test_private_link_and_decline(self):
+        self.start()
+        pool = Doc.objects.get(coll="pools")
+        url = f"/lorries/{pool.key}/owner/?k={pool.data['ownerKey']}"
+        self.assertContains(self.client.get(url), "Will you carry this load?")
+        self.client.post(url, {"do": "decline", "k": pool.data["ownerKey"]})
+        self.assertEqual(Doc.objects.get(coll="pools").data["status"], "declined")
+
+    def test_needs_a_checked_lorry(self):
+        r = self.client.post("/lorries/start/", {"produce": "spuds", "truck": "truck2", "qty": "2", "drop": "X",
+                                                 "name": "A", "phone": "0722000111"})
+        self.assertContains(r, "Choose a lorry", status_code=400)

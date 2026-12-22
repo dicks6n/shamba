@@ -28,7 +28,8 @@ LAND_CHECKS = [("visit", "Site visit", "Our team walked the land and found the b
                ("search", "Official search", "The land registry search matches the seller."),
                ("docs", "Documents checked", "We saw the title, survey map and rates clearance in original."),
                ("kyc", "Seller's ID checked", "The seller's ID and KRA PIN match the owner.")]
-POOL_STATUS = {"open": "Filling up", "full": "Full", "road": "On the road", "delivered": "Delivered"}
+POOL_STATUS = {"asked": "Waiting for the lorry owner", "open": "Filling up", "full": "Full", "loading": "Loading now",
+               "road": "On the road", "delivered": "Delivered", "declined": "Lorry owner said no"}
 TIERS = {1: "Starter", 2: "Trader", 3: "Wholesale"}
 BUYERS = [("home", "Me or my family"), ("school", "A school"), ("super", "A supermarket"),
           ("hotel", "A hotel or restaurant"), ("inst", "An institution (hospital, prison, college)"),
@@ -324,9 +325,9 @@ def _pool(d):
 
 
 def lorry_list(request):
-    rows = [_pool(d) for d in Doc.objects.filter(coll="pools")]
+    rows = [_pool(d) for d in Doc.objects.filter(coll="pools") if (d.data or {}).get("review") != "pending"]
     rows.sort(key=lambda p: (p["status"] != "open", p["x"].get("leaves") or "9999"))
-    return render(request, "market/lorry_list.html", {"rows": rows, **_help()})
+    return render(request, "market/lorry_list.html", {"rows": rows, "mine": bool(_my_trucks(request)), **_help()})
 
 
 def lorry_join(request, key):
@@ -375,14 +376,18 @@ def lorry_done(request, key):
         raise Http404
     p = _pool(d)
     x = o.data
+    asked = p["status"] == "asked"
     return render(request, "market/done.html", {
-        "title": "You have joined the lorry", "o": x, "lines": [
+        "title": "Your lorry request is sent" if asked else "You have joined the lorry", "o": x, "lines": [
             ("What", f"{x['qty']} {p['unit']} {p['name']}"),
-            ("Price", f"{_kes(x.get('price'))} each ({TIERS.get(x.get('tier'), '')} price)"),
+            ("Price", f"{_kes(x.get('price'))} each, farm price" if asked else f"{_kes(x.get('price'))} each ({TIERS.get(x.get('tier'), '')} price)"),
+            ("Lorry", p["x"].get("truck")),
             ("Total", _kes(x.get("total"))), ("Collect at", x.get("drop") or "We will tell you"),
             ("When", p["when"]), ("Your phone", x.get("phone", ""))],
-        "next": "Our team will call you to confirm your place and how to pay. "
-                "When the lorry is full it leaves, and we tell you when it reaches your drop-off point.",
+        "next": ("The lorry owner now looks at your request. When they accept, they set the transport charge and "
+                 "the day, and other buyers can join to fill the lorry. We call you before you pay anything.")
+        if asked else "Our team will call you to confirm your place and how to pay. "
+                      "When the lorry is full it leaves, and we tell you when it reaches your drop-off point.",
         "again": ("/lorries/", "See other lorries"), **_help()})
 
 
@@ -413,3 +418,191 @@ def transport(request):
     return render(request, "market/transport.html", {
         "form": form, "errors": errors, "done": done, "vehicles": VEHICLES, "counties": _counties(), **_help()},
         status=400 if errors else 200)
+
+
+# --- start a lorry from posted produce; the lorry owner accepts and loads ----------------------
+def _approved_trucks():
+    out = []
+    for d in Doc.objects.filter(coll="transporters"):
+        x = d.data or {}
+        if x.get("status") == "approved":
+            plate = (x.get("plate") or "").upper()
+            out.append({"id": d.key, "x": x, "first": (x.get("name") or "Owner").split()[0],
+                        "plate": plate[:3] + " •••" if plate else "", "cap": x.get("cap") or 0})
+    return sorted(out, key=lambda t: (t["x"].get("county") or "", -float(t["cap"] or 0)))
+
+
+def _kg_per_unit(unit):
+    import re
+    u = str(unit or "").lower()
+    m = re.search(r"(\d+(?:\.\d+)?)\s*kg", u)
+    if m:
+        return float(m.group(1))
+    if u.strip() in ("kg", "kgs", "kilo", "kilogram"):
+        return 1.0
+    if "tonne" in u or u.strip() == "ton":
+        return 1000.0
+    return None
+
+
+def _estimate_capacity(tonnes, unit):
+    kg = _kg_per_unit(unit)
+    try:
+        t = float(tonnes or 0)
+    except (TypeError, ValueError):
+        t = 0
+    return int(t * 1000 // kg) if kg and t else 0
+
+
+def _my_trucks(request):
+    """Transporters whose phone is the logged-in member's phone."""
+    if not request.user.is_authenticated or request.user.is_staff:
+        return []
+    me = request.user.username
+    return [d.key for d in Doc.objects.filter(coll="transporters")
+            if format_phone(str((d.data or {}).get("phone") or "")) == me]
+
+
+def _can_drive(request, x):
+    """The lorry owner (logged in, or with the private link) or the team."""
+    if request.user.is_staff:
+        return True
+    k = request.GET.get("k") or request.POST.get("k") or ""
+    if k and x.get("ownerKey") and secrets.compare_digest(k, x["ownerKey"]):
+        return True
+    return bool(x.get("truckId")) and x["truckId"] in _my_trucks(request)
+
+
+def lorry_start(request):
+    produce = [_produce(d) for d in _live_produce()]
+    produce = [f for f in produce if not f["soldout"]]
+    trucks = _approved_trucks()
+    me = _me(request)
+    form = {"produce": request.GET.get("produce", ""), "truck": "", "qty": "1", "drop": "", "dropWhere": "",
+            "date": "", "name": me["name"], "phone": me["phone"], "note": ""}
+    errors = []
+    if request.method == "POST":
+        form = {k: request.POST.get(k, "").strip()[:200] for k in form}
+        f = next((f for f in produce if f["id"] == form["produce"]), None)
+        t = next((t for t in trucks if t["id"] == form["truck"]), None)
+        qty = _int(form["qty"])
+        if not f:
+            errors.append("Choose the produce to load.")
+        if not t:
+            errors.append("Choose a lorry.")
+        if qty < 1:
+            errors.append("Write how many you want for yourself.")
+        if not form["drop"]:
+            errors.append("Write the town or stage where the lorry should drop it.")
+        _check_contact(form, errors)
+        if not errors:
+            x, tx = f["x"], t["x"]
+            key, okey = _new_id(), _new_id()
+            price = f["price"]
+            Doc.objects.create(coll="pools", key=key, data={
+                "crop": x.get("crop", ""), "variety": x.get("variety", ""), "produceId": f["id"], "unit": x.get("unit", ""),
+                "capacity": _estimate_capacity(tx.get("cap"), x.get("unit")), "reserved": 0,
+                "price1": price, "price2": price, "price3": price, "t2": 10, "t3": 50, "farmPrice": price,
+                "fromCounty": x.get("county", ""), "fromCon": x.get("constituency", ""), "fromWard": x.get("ward", ""),
+                "fromArea": x.get("area", ""), "leaves": form["date"],
+                "drops": [{"name": form["drop"], "where": form["dropWhere"], "time": ""}],
+                "truckId": t["id"], "truck": " ".join(p for p in (tx.get("type"), tx.get("plate")) if p),
+                "truckName": tx.get("name", ""), "truckPhone": tx.get("phone", ""),
+                "sellerName": x.get("name", ""), "sellerPhone": x.get("phone", ""),
+                "startedBy": form["name"], "startedPhone": form["phone"], "ownerKey": secrets.token_urlsafe(18),
+                "ref": "T" + key[:5].upper(), "status": "asked", "review": "pending", "source": "start page",
+                "created": _now_ms()})
+            Doc.objects.create(coll="orders", key=okey, data={
+                "poolId": key, "qty": qty, "tier": 1, "price": price, "total": price * qty, "drop": form["drop"],
+                "name": form["name"], "phone": form["phone"], "note": form["note"], "starter": True,
+                "owner": request.user.pk if request.user.is_authenticated else None, "source": "start page",
+                "status": "pending", "created": _now_ms()})
+            return redirect(f"/lorries/{key}/done/?o={okey}")
+    return render(request, "market/lorry_start.html", {
+        "produce": produce, "trucks": trucks, "form": form, "errors": errors, **_help()},
+        status=400 if errors else 200)
+
+
+def lorry_owner(request, key):
+    d = Doc.objects.filter(coll="pools", key=key).first()
+    if not d:
+        raise Http404
+    x = dict(d.data or {})
+    if not _can_drive(request, x):
+        return redirect(f"/account/login/?next=/lorries/{key}/owner/")
+    k = request.GET.get("k") or request.POST.get("k") or ""
+    back = f"/lorries/{key}/owner/" + (f"?k={quote(k)}" if k else "")
+    errors = []
+    if request.method == "POST":
+        what = request.POST.get("do", "")
+        now = _now_ms()
+        if what == "accept" and x.get("status") in ("asked", "declined"):
+            cap, charge, off = _int(request.POST.get("capacity")), _int(request.POST.get("charge"), -1), _int(request.POST.get("off"))
+            if cap < 1:
+                errors.append("Write how many units the lorry can carry.")
+            if charge < 0:
+                errors.append("Write your transport charge for each unit (write 0 if it is included).")
+            if not request.POST.get("leaves"):
+                errors.append("Choose the day the lorry leaves.")
+            if not errors:
+                p1 = _int(x.get("farmPrice") or x.get("price1")) + charge
+                x.update({"capacity": cap, "charge": charge, "price1": p1, "price2": max(p1 - off, 0),
+                          "price3": max(p1 - 2 * off, 0), "leaves": request.POST.get("leaves")[:10],
+                          "coordName": x.get("truckName", ""), "coordPhone": x.get("truckPhone", ""),
+                          "status": "open", "review": "approved", "acceptedAt": now})
+                for o in Doc.objects.filter(coll="orders"):
+                    od = o.data or {}
+                    if od.get("poolId") == key and od.get("tier") == 1:
+                        q = _int(od.get("qty"))
+                        t = _tier_of(x, q)
+                        o.data = {**od, "tier": t, "price": _price_at(x, t), "total": _price_at(x, t) * q}
+                        o.save()
+        elif what == "decline" and x.get("status") == "asked":
+            x.update({"status": "declined", "declinedAt": now})
+        elif what in ("loading", "road", "delivered", "open") and x.get("status") in ("open", "full", "loading", "road"):
+            x["status"] = what
+            x[what + "At"] = now
+        elif what in ("confirmed", "cancelled") and request.POST.get("order"):
+            o = Doc.objects.filter(coll="orders", key=request.POST["order"]).first()
+            if o and (o.data or {}).get("poolId") == key:
+                o.data = {**o.data, "status": what, "updated": now}
+                o.save()
+                from control.views import recount_pool
+                d.data = x
+                d.save()
+                recount_pool(key)
+                return redirect(back)
+        if not errors:
+            x["updated"] = now
+            d.data = x
+            d.save()
+            return redirect(back)
+    p = _pool(d)
+    buyers = []
+    for o in Doc.objects.filter(coll="orders"):
+        od = o.data or {}
+        if od.get("poolId") == key:
+            buyers.append({"id": o.key, **od, "wa": _wa(od.get("phone"))})
+    buyers.sort(key=lambda b: b.get("created") or 0)
+    truck = Doc.objects.filter(coll="transporters", key=x.get("truckId") or "-").first()
+    est = _estimate_capacity((truck.data or {}).get("cap") if truck else 0, x.get("unit"))
+    owner_link = request.build_absolute_uri(f"/lorries/{key}/owner/?k={x.get('ownerKey', '')}")
+    accept_msg = (f"Hello {x.get('sellerName') or ''}, your {p['name']} is going on a lorry ({x.get('truck', '')}), "
+                  f"leaving {x.get('leaves') or 'soon'}. Please have {p['res'] or 'the'} {p['unit']} ready for loading.")
+    return render(request, "market/lorry_owner.html", {
+        "p": p, "x": x, "buyers": buyers, "errors": errors, "k": k, "est": x.get("capacity") or est,
+        "taken": sum(_int(b.get("qty")) for b in buyers if b.get("status") in ("confirmed", "paid", "collected")),
+        "waiting": sum(_int(b.get("qty")) for b in buyers if b.get("status") == "pending"),
+        "seller_wa": _wa(x.get("sellerPhone"), accept_msg),
+        "owner_wa": _wa(x.get("truckPhone"), f"Hello {x.get('truckName') or ''}, a buyer wants your lorry to carry "
+                                              f"{p['name']} from {p['from']}. Open this to accept or say no: {owner_link}")
+        if request.user.is_staff else "", **_help()}, status=400 if errors else 200)
+
+
+def lorry_mine(request):
+    trucks = _my_trucks(request)
+    if not request.user.is_authenticated:
+        return redirect("/account/login/?next=/lorries/mine/")
+    rows = [_pool(d) for d in Doc.objects.filter(coll="pools") if (d.data or {}).get("truckId") in trucks]
+    rows.sort(key=lambda p: (p["status"] not in ("asked", "open", "full", "loading"), -_int(p["x"].get("created"))))
+    return render(request, "market/lorry_mine.html", {"rows": rows, "is_owner": bool(trucks), **_help()})

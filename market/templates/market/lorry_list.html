@@ -9,6 +9,8 @@
 <ol class="step" style="margin:0;padding:18px 20px 18px 44px;font-size:18px">
   <li><b>Choose a lorry</b> going your way.</li><li><b>Say how many</b> and where you will collect.</li>
   <li><b>We call you</b> to confirm and you pay.</li><li><b>When it is full it leaves</b>, and you collect at your drop-off point.</li></ol>
+<div class="step" style="grid-template-columns:1fr auto;align-items:center;background:#f2fbf5;border-color:#11823b"><div><h2>Start your own lorry</h2><p style="margin:0">Pick produce a farmer has posted and a checked lorry. The owner accepts, then others join and it loads.</p></div><a class="btn big" href="/lorries/start/">Start a lorry</a></div>
+{% if mine %}<a class="btn dark big" href="/lorries/mine/" style="justify-self:start">🚚 My lorry jobs (I own a lorry)</a>{% endif %}
 <div class="grid3">
 {% for p in rows %}
   <a class="big-card" href="/lorries/{{ p.id }}/">
@@ -22,6 +24,6 @@
   </a>
 {% empty %}<div class="step" style="grid-column:1/-1"><h2>No lorries right now.</h2><p style="margin:0">Call us and tell us what you need. We start a new lorry when enough buyers ask. Or <a href="/produce/">order produce</a> on its own.</p></div>{% endfor %}
 </div>
-<div class="step" style="grid-template-columns:1fr auto;align-items:center"><div><h2>Do you own a lorry or pickup?</h2><p style="margin:0">Register and we send you loads to carry.</p></div><a class="btn big" href="/transport/">Register my vehicle</a></div>
+<div class="step" style="grid-template-columns:1fr auto;align-items:center"><div><h2>Do you own a lorry or pickup?</h2><p style="margin:0">Register and we send you loads to carry.</p></div><div style="display:grid;gap:8px"><a class="btn big" href="/transport/">Register my vehicle</a><a class="btn light" href="/lorries/mine/">Already registered? My lorry jobs</a></div></div>
 {% include "market/_help.html" %}
 {% endblock %}

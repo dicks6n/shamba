@@ -254,8 +254,12 @@ def home(request):
         st = sacco_services.standing(sm)
         sacco = {"name": sacco_services.rules()["name"], "savings": st["savings"], "limit": st["limit"],
                  "score": st["score"]}
+    from market.views import _my_trucks
+    trucks = _my_trucks(request)
+    lorry_jobs = sum(1 for d in Doc.objects.filter(coll="pools")
+                     if (d.data or {}).get("truckId") in trucks and (d.data or {}).get("status") == "asked")
     return render(request, "members/home.html", {
-        "profile": profile, "phone": local, "posts": posts, "visits": visits, "orders": orders,
+        "trucks": bool(trucks), "lorry_jobs": lorry_jobs, "profile": profile, "phone": local, "posts": posts, "visits": visits, "orders": orders,
         "payments": payments, "sacco": sacco, "posting": posting_status(user), "plans": _plans(user),
         "seller": bool(posts) or (profile and profile.role in ("seller", "farmer"))})
 

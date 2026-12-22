@@ -25,7 +25,8 @@ team_only = user_passes_test(lambda u: u.is_active and u.is_staff, login_url="/c
 
 # Same labels the land page uses.
 LAND_STATUS = [("available", "Available"), ("reserved", "Reserved"), ("sold", "Sold"), ("leased", "Leased out")]
-LORRY_STATUS = [("open", "Filling"), ("full", "Full"), ("road", "On the road"), ("delivered", "Delivered")]
+LORRY_STATUS = [("asked", "Waiting for lorry owner"), ("open", "Filling"), ("full", "Full"), ("loading", "Loading"),
+                ("road", "On the road"), ("delivered", "Delivered"), ("declined", "Owner said no")]
 BASKET_STATUS = [("pending", "New"), ("confirmed", "Confirmed"), ("road", "Out for delivery"),
                  ("delivered", "Delivered"), ("cancelled", "Cancelled")]
 VISIT_STATUS = [("pending", "New, check payment"), ("confirmed", "Paid and confirmed"),
@@ -262,13 +263,14 @@ def _rows(section, show, q):
             row["fill"] = min(100, round(100 * float(res) / float(cap))) if cap else 0
             row["sub"] = f"{res} of {cap} taken · leaves {x.get('leaves') or 'date to be set'}"
             row["status_opts"] = LORRY_STATUS
+            row["view"] = f"/lorries/{d.key}/owner/"
         else:
             row["price"] = x.get("plate", "")
             row["sub"] = " · ".join(p for p in (x.get("type"), f"{x.get('cap')} t" if x.get("cap") else "",
                                                  x.get("phone")) if p)
             row["status_opts"] = TRUCK_STATUS
             row["checks"] = [(k, lab, (x.get("checks") or {}).get(k, "")) for k, lab in TRUCK_CHECKS]
-        row["status"] = x.get("status") or row["status_opts"][0][0]
+        row["status"] = x.get("status") or ("open" if section == "lorries" else row["status_opts"][0][0])
         rows.append(row)
     rows.sort(key=lambda r: (not r["pending"], -(r["data"].get("created") or 0)))
     return rows

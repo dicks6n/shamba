@@ -1,0 +1,36 @@
+{% extends "members/base.html" %}
+{% block title %}Start a lorry{% endblock %}
+{% block brandsub %}Lorries · Malori{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}form.steps{display:grid;gap:16px;max-width:820px}
+.pick{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.pick label{display:grid;grid-template-columns:24px 1fr;gap:12px;border:2px solid #d6d6d6;border-radius:16px;padding:14px;cursor:pointer;background:#fff;font-size:17px}
+.pick label:has(input:checked){border-color:#111;background:#f5f5f5;box-shadow:0 0 0 2px #111}
+.pick input{width:24px;height:24px;accent-color:#111}
+.pick .th{display:flex;gap:10px;align-items:center}.pick .th img,.pick .th svg{width:64px;height:48px;border-radius:8px;object-fit:cover;flex:none}
+.pick small{display:block;color:#555;font-size:15px}{% endblock %}
+{% block content %}
+<a class="back" href="/lorries/">← Shared lorries</a>
+<div><p class="kicker" style="margin:0">Anzisha lori · Start a lorry</p><h1>Start a lorry from the farm</h1>
+  <p class="lead">Choose produce a farmer has posted and a checked lorry. The <b>lorry owner accepts</b>, sets the transport charge and the day. Then other buyers join to fill it, and the owner starts loading at the farm.</p></div>
+{% if errors %}<div class="errors" role="alert"><p><b>Please fix this:</b></p><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form class="steps" method="post">{% csrf_token %}
+  <section class="step"><h2><span class="n">1</span>What should the lorry carry?</h2>
+    {% if produce %}<div class="pick">{% for f in produce %}<label><input type="radio" name="produce" value="{{ f.id }}" {% if f.id == form.produce %}checked{% endif %}>
+      <span><span class="th">{% if f.photos %}<img src="{{ f.photos.0 }}" alt="">{% else %}{{ f.art|safe }}{% endif %}<b>{{ f.name }}</b></span>
+      <small>KES {{ f.price }} per {{ f.x.unit }} at the farm</small><small>📍 {{ f.where }}{% if f.x.qty %} · {{ f.x.qty }} {{ f.x.unit }} ready{% endif %}</small></span></label>{% endfor %}</div>
+    {% else %}<p style="margin:0">No produce is posted right now. <a href="/produce/">See produce</a> or call us.</p>{% endif %}</section>
+  <section class="step"><h2><span class="n">2</span>Pick a lorry · Chagua lori</h2>
+    {% if trucks %}<div class="pick">{% for t in trucks %}<label><input type="radio" name="truck" value="{{ t.id }}" {% if t.id == form.truck %}checked{% endif %}>
+      <span><b>🚚 {{ t.x.type }}</b><small>Carries {{ t.cap }} tonnes{% if t.plate %} · {{ t.plate }}{% endif %}</small><small>Owner: {{ t.first }} · based in {{ t.x.town|default:t.x.county }}</small>{% if t.x.routes %}<small>Routes: {{ t.x.routes }}</small>{% endif %}<small style="color:#11823b;font-weight:700">✓ Papers checked by our team</small></span></label>{% endfor %}</div>
+    {% else %}<p style="margin:0">No checked lorries yet. Call us and we will find one. Own a lorry? <a href="/transport/">Register it</a>.</p>{% endif %}</section>
+  <section class="step"><h2><span class="n">3</span>Your part of the load</h2>
+    <label class="f">How many units do you want for yourself?{% with unit="" %}{% include "market/_qty.html" %}{% endwith %}</label>
+    <label class="f">Drop it at which town or stage?<input name="drop" value="{{ form.drop }}" required placeholder="e.g. Kitengela"></label>
+    <label class="f">Exact place (you can leave this empty)<input name="dropWhere" value="{{ form.dropWhere }}" placeholder="e.g. Town bus park"></label>
+    <label class="f">When would you like it? (the owner confirms the day)<input name="date" type="date" value="{{ form.date }}"></label></section>
+  {% with n=4 %}{% include "market/_contact.html" %}{% endwith %}
+  <button class="btn big" type="submit">Ask the lorry owner · Tuma ombi</button>
+  <p class="soft" style="margin:0">You do not pay now. Nothing moves until the lorry owner accepts and we call you.</p>
+</form>
+{% include "market/_help.html" %}
+{% endblock %}

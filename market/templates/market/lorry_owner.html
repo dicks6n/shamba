@@ -1,0 +1,54 @@
+{% extends "members/base.html" %}
+{% block title %}Lorry {{ x.ref }}: owner page{% endblock %}
+{% block brandsub %}Lorry owner · Mwenye lori{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}.narrow{display:grid;gap:16px;max-width:820px}
+.brow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.brow form{display:flex;gap:6px;flex-wrap:wrap}.state{display:flex;gap:6px;flex-wrap:wrap}
+.state span{padding:8px 14px;border-radius:99px;background:#eee;font-weight:700;font-size:15px}.state span.on{background:#111;color:#fff}
+@media(max-width:600px){.brow{grid-template-columns:1fr}}{% endblock %}
+{% block content %}
+<a class="back" href="/lorries/mine/">← My lorry jobs</a>
+<div class="narrow">
+  <div><p class="kicker" style="margin:0">{{ x.ref }} · {{ x.truck }}</p><h1>{{ p.name }} from {{ x.fromCounty }}</h1>
+    <p class="lead" style="font-weight:700">{{ p.status_name }}</p></div>
+  <div class="state" aria-label="Steps">
+    <span {% if x.status == "asked" %}class="on"{% endif %}>1 Accept</span><span {% if x.status == "open" or x.status == "full" %}class="on"{% endif %}>2 Fill up</span><span {% if x.status == "loading" %}class="on"{% endif %}>3 Load</span><span {% if x.status == "road" %}class="on"{% endif %}>4 Drive</span><span {% if x.status == "delivered" %}class="on"{% endif %}>5 Delivered</span></div>
+  <section class="step"><h2>The load</h2><dl class="facts">
+    <dt>Produce</dt><dd>{{ p.name }}, KES {{ x.farmPrice|default:x.price1 }} per {{ p.unit }} at the farm</dd>
+    <dt>Collect from the farm</dt><dd>{{ p.from }}</dd>
+    {% if x.sellerName %}<dt>Farmer</dt><dd>{{ x.sellerName }}{% if x.sellerPhone %} · <a href="tel:{{ x.sellerPhone }}">{{ x.sellerPhone }}</a>{% endif %}</dd>{% endif %}
+    <dt>Drop at</dt><dd>{% for d in p.drops %}{{ d.name }}{% if d.where %} ({{ d.where }}){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+    <dt>Started by</dt><dd>{{ x.startedBy }}{% if x.startedPhone %} · <a href="tel:{{ x.startedPhone }}">{{ x.startedPhone }}</a>{% endif %}</dd>
+    {% if x.leaves %}<dt>Leaves</dt><dd>{{ p.when }}</dd>{% endif %}
+    {% if x.charge != None %}<dt>Your charge</dt><dd>KES {{ x.charge }} per {{ p.unit }}</dd>{% endif %}</dl>
+    {% if p.cap %}<div class="fillbar"><i style="width:{{ p.pct }}%"></i></div><p style="margin:0"><b>{{ taken }} of {{ p.cap }} {{ p.unit }} confirmed.</b>{% if waiting %} {{ waiting }} more waiting for you to confirm.{% endif %}</p>{% endif %}
+  </section>
+  {% if errors %}<div class="errors" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+  {% if x.status == "asked" or x.status == "declined" %}
+  <form class="step" method="post">{% csrf_token %}<input type="hidden" name="k" value="{{ k }}">
+    <h2><span class="n">1</span>Will you carry this load?</h2>
+    <label class="f">How many {{ p.unit }} can your lorry carry?<input name="capacity" type="number" min="1" value="{{ est }}" required></label>
+    <label class="f">Your transport charge per {{ p.unit }} (KES)<input name="charge" type="number" min="0" required placeholder="e.g. 300"></label>
+    <label class="f">Discount per {{ p.unit }} for buyers of 10 or more (KES, can be 0)<input name="off" type="number" min="0" value="0"></label>
+    <label class="f">Day the lorry leaves the farm<input name="leaves" type="date" value="{{ x.leaves }}" required></label>
+    <p class="soft" style="margin:0">Buyers pay the farm price plus your charge. When you accept, other buyers can join to fill your lorry.</p>
+    <button class="btn big" name="do" value="accept">✓ Yes, I accept this load</button>
+    {% if x.status == "asked" %}<button class="btn light big" name="do" value="decline">No, I cannot</button>{% endif %}
+  </form>
+  {% else %}
+  <form class="step" method="post">{% csrf_token %}<input type="hidden" name="k" value="{{ k }}"><h2>What is happening now?</h2>
+    {% if x.status == "open" or x.status == "full" %}<p style="margin:0">When enough buyers are confirmed, go to the farm and press <b>Start loading</b>.</p><button class="btn big" name="do" value="loading">🚚 Start loading at the farm</button>{% endif %}
+    {% if x.status == "loading" %}<button class="btn big" name="do" value="road">Loaded. We are on the road</button><button class="btn light" name="do" value="open">Back: still taking buyers</button>{% endif %}
+    {% if x.status == "road" %}<button class="btn big" name="do" value="delivered">✓ Delivered to the drop-off</button>{% endif %}
+    {% if x.status == "delivered" %}<p style="margin:0">Done. Thank you!</p>{% endif %}
+    {% if seller_wa and x.status != "delivered" %}<a class="btn wa" href="{{ seller_wa }}" target="_blank" rel="noopener">Tell the farmer on WhatsApp</a>{% endif %}
+  </form>
+  {% endif %}
+  <section class="step"><h2>Buyers on this lorry ({{ buyers|length }})</h2>
+    {% for b in buyers %}<div class="brow"><div><b>{{ b.name }}</b>{% if b.starter %} (started it){% endif %} · {{ b.qty }} {{ p.unit }} · drop {{ b.drop|default:"to be set" }}<br><a href="tel:{{ b.phone }}">{{ b.phone }}</a> · <b>{{ b.status }}</b></div>
+      <form method="post">{% csrf_token %}<input type="hidden" name="k" value="{{ k }}"><input type="hidden" name="order" value="{{ b.id }}">{% if b.status == "pending" %}<button class="btn sm" name="do" value="confirmed">Confirm</button>{% endif %}{% if b.status != "cancelled" %}<button class="btn light sm" name="do" value="cancelled">Remove</button>{% endif %}{% if b.wa %}<a class="btn wa sm" href="{{ b.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}</form></div>
+    {% empty %}<p style="margin:0">No buyers yet.</p>{% endfor %}</section>
+  {% if owner_wa %}<div class="step" style="background:#f2fbf5"><h2>Team: send this to the lorry owner</h2><p style="margin:0">The owner gets a private link to accept, load and manage buyers. {{ x.truckName }}{% if x.truckPhone %} · {{ x.truckPhone }}{% endif %}</p><a class="btn wa big" href="{{ owner_wa }}" target="_blank" rel="noopener">Send to the owner on WhatsApp</a></div>{% endif %}
+</div>
+{% include "market/_help.html" %}
+{% endblock %}

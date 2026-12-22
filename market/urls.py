@@ -9,7 +9,10 @@ urlpatterns = [
     path("produce/<str:key>/", views.produce_order),
     path("produce/<str:key>/done/", views.produce_done),
     path("lorries/", views.lorry_list),
+    path("lorries/start/", views.lorry_start),
+    path("lorries/mine/", views.lorry_mine),
     path("lorries/<str:key>/", views.lorry_join),
+    path("lorries/<str:key>/owner/", views.lorry_owner),
     path("lorries/<str:key>/done/", views.lorry_done),
     path("transport/", views.transport),
 ]

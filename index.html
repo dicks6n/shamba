@@ -1510,7 +1510,7 @@ function openSell(){$('#eForm').reset();eBasisFill();sCasE.onC();updSell();$('#e
 /* ===== farm produce and shared lorries ===== */
 const CROPS=['Potatoes','Maize','Beans','Onions','Tomatoes','Cabbages','Carrots','Kale (sukuma wiki)','Avocados','Bananas','Mangoes','Oranges','Pineapples','Watermelons','Green grams','Sorghum','Rice','Other'];
 const PUNITS=['bag (50 kg)','bag (90 kg)','crate','net','kg','tonne','piece','bunch'];
-const PSTAT={open:'Filling',full:'Full',road:'On the road',delivered:'Delivered'};
+const PSTAT={asked:'Waiting for owner',open:'Filling',full:'Full',loading:'Loading',road:'On the road',delivered:'Delivered',declined:'Owner said no'};
 fill($('#qCrop'),CROPS);fill($('#tCrop'),CROPS);fill($('#qUnit'),PUNITS);fill($('#tUnit'),PUNITS);
 let produce=[],pools=[],orders=[],canAdmin=false;const pst={crop:'',county:''};
 const pad=n=>String(n).padStart(2,'0');

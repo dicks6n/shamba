@@ -1,0 +1,17 @@
+{% extends "members/base.html" %}
+{% block title %}My lorry jobs{% endblock %}
+{% block brandsub %}Lorry owner · Mwenye lori{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}{% endblock %}
+{% block content %}
+<a class="back" href="/lorries/">← Shared lorries</a>
+<div><p class="kicker" style="margin:0">Kazi za lori</p><h1>My lorry jobs</h1>
+  <p class="lead">Loads buyers asked your lorry to carry. Open one to accept it, confirm buyers and start loading.</p></div>
+{% if not is_owner %}<div class="step"><h2>No lorry under your phone number</h2><p style="margin:0">Log in with the same phone number you used to register your lorry. Not registered yet? <a href="/transport/">Register your lorry</a>. Your lorry gets jobs after our team checks the papers.</p></div>{% endif %}
+<div class="grid3">{% for p in rows %}
+  <a class="big-card" href="/lorries/{{ p.id }}/owner/"><div class="body"><span class="meta" style="font-weight:800;color:{% if p.status == 'asked' %}#b3261e{% else %}#111{% endif %}">{{ p.status_name }}</span>
+    <h3>{{ p.name }} from {{ p.from }}</h3><span class="meta">➜ {% for d in p.drops %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+    {% if p.cap %}<div class="fillbar"><i style="width:{{ p.pct }}%"></i></div><span class="meta">{{ p.res }} of {{ p.cap }} {{ p.unit }}</span>{% endif %}
+    <span class="cta">{% if p.status == "asked" %}Accept or say no{% else %}Open this job{% endif %}</span></div></a>
+{% empty %}{% if is_owner %}<div class="step" style="grid-column:1/-1"><h2>No jobs yet.</h2><p style="margin:0">When a buyer picks your lorry, the job shows here.</p></div>{% endif %}{% endfor %}</div>
+{% include "market/_help.html" %}
+{% endblock %}

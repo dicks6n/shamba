@@ -179,5 +179,12 @@ No account is needed to order: a name and phone number are enough.
 | `/transport/` | Lorry, canter and pickup owners register to carry loads |
 | `/explore/` | The old all-in-one page with the map and every filter |
 
+Start a lorry (`/lorries/start/`): a buyer picks produce a farmer has posted and a checked
+(approved) lorry. The lorry stays hidden until its owner accepts at `/lorries/<id>/owner/`, setting
+how much it carries, the transport charge per unit and the day. Then others can join. The owner
+confirms buyers, then presses Start loading, On the road and Delivered. Owners log in with the
+phone they registered and find their jobs at `/lorries/mine/`. The team can open any lorry's owner
+page from /control/lorries/ and send the owner a private link on WhatsApp.
+
 When the team confirms a lorry buyer in /control/orders/, the lorry's "units taken" updates by itself.
 Old links such as `/land/#l-<id>` still open the right page.
