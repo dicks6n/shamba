@@ -158,8 +158,14 @@ def action(request, what):
                 return redirect(request.GET.get("next") if request.GET.get("next", "").startswith("/sacco/") else "/sacco/")
         except BankError as e:
             error = str(e)
+    tries = []
+    if what == "save":
+        from pay.models import Payment
+        from pay.views import _key
+        for p in Payment.objects.filter(reference__startswith=f"SAVE-{m.number}-").order_by("-created")[:5]:
+            tries.append({"p": p, "check": f"/pay/{p.pk}/{_key(p.pk)}/" if p.status == "PENDING" else ""})
     return render(request, "sacco/action.html", {
-        "what": what, "a": ACTIONS[what], "m": m, "st": st, "r": r, "form": form, "error": error,
+        "tries": tries, "what": what, "a": ACTIONS[what], "m": m, "st": st, "r": r, "form": form, "error": error,
         "months": list(range(1, r["saccoMaxMonths"] + 1))}, status=400 if error else 200)
 
 

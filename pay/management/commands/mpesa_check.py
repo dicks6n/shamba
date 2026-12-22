@@ -81,7 +81,7 @@ class Command(BaseCommand):
 
         self.stdout.write("\n4. Recent payments")
         for p in Payment.objects.all()[:6]:
-            self.stdout.write(f"     {p.created:%d %b %H:%M}  {p.phone}  KES {p.amount}  {p.status}  {p.receipt or p.result_desc[:90]}")
+            self.stdout.write(f"     {p.created:%d %b %H:%M}  {p.reference}  {p.phone}  KES {p.amount}  {p.status}  {p.receipt or p.result_desc[:90]}")
 
         if phone:
             ph = mpesa.format_phone(phone)

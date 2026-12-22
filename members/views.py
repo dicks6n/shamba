@@ -227,6 +227,7 @@ def home(request):
                           "link": f"/land/{d.key}/" if kind == "land" else f"/materials/{d.key}/" if kind == "materials"
                           else f"/produce/{d.key}/"})
     posts.sort(key=lambda p: p["created"], reverse=True)
+    from market.views import _describe, _my_trucks
     visits, orders = [], []
     for d in Doc.objects.filter(coll="orders"):
         x = d.data or {}
@@ -241,8 +242,19 @@ def home(request):
             visits.append(item)
         else:
             item["status"] = ORDER_STATUS.get(x.get("status"), "New")
-            if x.get("kind") != "material":
-                item["track"] = f"/orders/{d.key}/"
+            info = _describe(d) if x.get("kind") != "material" else None
+            if info:
+                item.update(track=f"/orders/{d.key}/", what=info["what"], step=info["step"], pay_url=info["pay_url"],
+                            num=info["num"], total=info["total"], where=info["where"], waiting_owner=info["waiting_owner"],
+                            cancelled=info["cancelled"])
+            else:
+                item.update(what=f"{x.get('qty', '')} {x.get('unit', '')} {x.get('title', '')}".strip(),
+                            total=f"KES {int(_num(x.get('total'), 0)):,}" if x.get("total") else "",
+                            step={"pending": 0, "confirmed": 1, "road": 3, "delivered": 4}.get(x.get("status"), 0),
+                            cancelled=x.get("status") == "cancelled", num=d.key[:6].upper(), link=f"/materials/{x.get('materialId', '')}/"
+                            if x.get("materialId") else "")
+            item["pct"] = 100 if item.get("step", 0) >= 4 else 10 + item.get("step", 0) * 22
+            item["done"] = item.get("step", 0) >= 4 or x.get("status") in ("delivered", "collected")
             orders.append(item)
     visits.sort(key=lambda v: v["created"], reverse=True)
     orders.sort(key=lambda v: v["created"], reverse=True)
@@ -256,13 +268,37 @@ def home(request):
         st = sacco_services.standing(sm)
         sacco = {"name": sacco_services.rules()["name"], "savings": st["savings"], "limit": st["limit"],
                  "score": st["score"]}
-    from market.views import _my_trucks
     trucks = _my_trucks(request)
     lorry_jobs = sum(1 for d in Doc.objects.filter(coll="pools")
                      if (d.data or {}).get("truckId") in trucks and (d.data or {}).get("status") == "asked")
+    attention = []
+    for o in orders:
+        if o.get("pay_url"):
+            attention.append(("pay", f"Order {o['num']} is confirmed. Pay {o['total']} by M-Pesa.", o["pay_url"], "Pay now"))
+    for v in visits:
+        if v.get("pay"):
+            attention.append(("pay", f"Pay the viewing fee for {v['x'].get('title') or 'your site visit'}.", v["pay"], "Pay now"))
+    if lorry_jobs:
+        attention.append(("truck", f"{lorry_jobs} new load{'s' if lorry_jobs > 1 else ''} waiting for your lorry.",
+                          "/lorries/mine/", "Accept"))
+    waiting_posts = [p for p in posts if not p["live"]]
+    if waiting_posts:
+        attention.append(("wait", f"{len(waiting_posts)} post{'s' if len(waiting_posts) > 1 else ''} waiting for our team to check.",
+                          "#posts", "See"))
+    posting = posting_status(user)
+    if not posting["can"]:
+        attention.append(("plan", "Your free posts are used up. Choose a plan to post more.", "#posts", "See plans"))
+    name = user.get_full_name() or user.get_short_name() or ""
+    initials = "".join(w[0] for w in name.split()[:2]).upper() or "Me"
+    paid_total = sum(p.amount for p in payments if p.status == "PAID")
+    stats = [("Live posts", sum(1 for p in posts if p["live"]), "#posts"),
+             ("Waiting", len(waiting_posts), "#posts"),
+             ("Open orders", sum(1 for o in orders if not o.get("done") and not o.get("cancelled")), "#orders"),
+             ("Site visits", len(visits), "#visits")]
     return render(request, "members/home.html", {
+        "initials": initials, "attention": attention, "stats": stats, "paid_total": paid_total,
         "trucks": bool(trucks), "lorry_jobs": lorry_jobs, "profile": profile, "phone": local, "posts": posts, "visits": visits, "orders": orders,
-        "payments": payments, "sacco": sacco, "posting": posting_status(user), "plans": _plans(user),
+        "payments": payments, "sacco": sacco, "posting": posting, "plans": _plans(user),
         "seller": bool(posts) or (profile and profile.role in ("seller", "farmer"))})
 
 

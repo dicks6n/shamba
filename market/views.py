@@ -645,7 +645,7 @@ def _describe(o):
     step = ORDER_STEPS.get(status, 0)
     if paid:
         step = max(step, 2)
-    if lorry in ("loading", "road", "delivered") and step >= 1:
+    if lorry in ("loading", "road", "delivered") and step >= 2:
         step = max(step, {"loading": 3, "road": 3, "delivered": 4}[lorry])
     total = _int(x.get("total"))
     can_pay = status == "confirmed" and not paid and total > 0 and pd.get("status") != "asked"

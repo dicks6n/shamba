@@ -105,7 +105,12 @@ def on_payment(qp):
                 m.joined = timezone.now()
                 m.save(update_fields=["status", "joined"])
             return
-        if not Entry.objects.filter(payment=qp).exists():
+        done = Entry.objects.filter(payment=qp).first()
+        if done:
+            if qp.receipt and not done.receipt:          # the receipt came later with Safaricom's callback
+                done.receipt = qp.receipt
+                done.save(update_fields=["receipt"])
+        else:
             Entry.objects.create(member=m, kind="deposit", amount=amount, via="mpesa", receipt=qp.receipt,
                                  payment=qp, note=f"From {qp.phone}")
     elif kind == "LOAN":

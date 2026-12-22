@@ -42,7 +42,7 @@ class SaccoTests(TestCase):
         self.assertEqual(m.status, "active")
         self.assertTrue(m.number.startswith("SY"))
         self.assertContains(self.client.get("/sacco/"), m.number)
-        self.assertContains(self.client.get("/account/"), "Open Sacco")
+        self.assertContains(self.client.get("/account/"), "Loan limit")
 
     def test_joining_fee_activates_on_payment(self):
         Doc.objects.update_or_create(coll="site", key="info", defaults={"data": {"saccoFee": "500"}})
@@ -249,3 +249,35 @@ class BankingTests(TestCase):
         for url in ("/sacco/", "/sacco/save/", "/sacco/send/", "/sacco/withdraw/", "/sacco/loan/", "/sacco/pin/",
                     "/sacco/cards/", "/sacco/statement/"):
             self.assertEqual(self.client.get(url).status_code, 200, url)
+
+
+class SaveWithMpesa(TestCase):
+    def test_save_goes_to_mpesa_and_lands_in_savings(self):
+        from unittest import mock
+        from django.contrib.auth import get_user_model
+        from pay.models import Payment
+        from pay.views import after_paid
+        from sacco import services
+        from sacco.models import Member
+        u = get_user_model().objects.create_user("254722000111", password="pw-12345678", first_name="Wanjiku")
+        self.client.force_login(u)
+        self.client.post("/sacco/join/", {"pin": "4826", "pin2": "4826", "agree": "1"})
+        loc = self.client.post("/sacco/save/", {"amount": "500"})["Location"]
+        self.assertTrue(loc.startswith("/pay/?amount=500&ref=SAVE-"))
+        ref = loc.split("ref=")[1]
+        with mock.patch("pay.mpesa.stk_push", return_value={"ok": True, "checkout_request_id": "ws_1"}) as push:
+            r = self.client.post(loc, {"phone": "0722000111", "amount": "500", "ref": ref})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(push.call_args[0][:2], ("254722000111", 500))
+        self.assertContains(self.client.get("/sacco/save/"), "Waiting for M-Pesa")
+        qp = Payment.objects.get(reference=ref)
+        qp.status = "PAID"
+        qp.save()
+        after_paid(qp)                          # paid found by the status check, before the callback
+        qp.receipt = "QSAVE1"
+        qp.save()
+        after_paid(qp)                          # the callback arrives later with the receipt
+        m = Member.objects.get(user=u)
+        self.assertEqual(services.standing(m)["savings"], 500)
+        self.assertEqual(m.entries.get().receipt, "QSAVE1")
+        self.assertContains(self.client.get("/sacco/save/"), "✓ Saved · QSAVE1")

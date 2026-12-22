@@ -44,6 +44,14 @@
     <p class="soft small" style="margin:0">Never tell anyone your PIN, not even our team.</p>
   {% endif %}
 </form>
+{% if tries %}<section class="panel" style="display:grid;gap:8px"><h2 style="font-size:20px">Your last M-Pesa saves</h2>
+  {% for t in tries %}<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px">
+    <div><b>KES {{ t.p.amount|intcomma }}</b> · {{ t.p.created|date:"j M, H:i" }}<br>
+      {% if t.p.status == "PAID" %}<span style="color:#11823b;font-weight:700">✓ Saved{% if t.p.receipt %} · {{ t.p.receipt }}{% endif %}</span>
+      {% elif t.p.status == "FAILED" %}<span style="color:#b3261e;font-weight:700">Not paid</span><small class="soft" style="display:block">{{ t.p.result_desc|default:"M-Pesa did not complete." }}</small>
+      {% else %}<span style="color:#7a5a00;font-weight:700">Waiting for M-Pesa</span><small class="soft" style="display:block">Paid already? Press Check again.</small>{% endif %}</div>
+    {% if t.check %}<a class="btn sm" href="{{ t.check }}">Check again</a>{% endif %}</div>{% endfor %}
+</section>{% endif %}
 <script>
 document.querySelectorAll('.chips [data-v]').forEach(b=>b.onclick=()=>{document.querySelector('input[name=amount]').value=b.dataset.v});
 (function(){const a=document.getElementById('lAmt'),mo=document.getElementById('lMon'),s=document.getElementById('lSum');if(!a||!s)return;const r=+s.dataset.rate||0;

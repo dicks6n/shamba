@@ -33,7 +33,7 @@ class AccountTests(TestCase):
         self.client.post("/account/logout/")
         r = self.client.post("/account/login/", {"phone": "0712 345 678", "password": "shamba2026!"})
         self.assertRedirects(r, "/account/", fetch_redirect_response=False)
-        self.assertContains(self.client.get("/account/"), "Hello, Wanjiku")
+        self.assertContains(self.client.get("/account/"), "Karibu · Welcome back")
         self.assertEqual(self.client.get("/api/me").json(), {"staff": False, "member": True, "name": "Wanjiku Kamau"})
 
     def test_bad_signup_is_refused(self):

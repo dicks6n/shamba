@@ -1,48 +1,155 @@
 {% extends "members/base.html" %}{% load humanize %}
 {% block title %}My account{% endblock %}
+{% block extrastyle %}{{ block.super }}
+.page{max-width:1120px}
+/* profile band */
+.me{background:#0b0b0b;color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:1fr minmax(280px,360px);gap:24px;align-items:center;position:relative;overflow:hidden}
+.me:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(242,183,5,.25),transparent 70%)}
+.me .who{display:flex;gap:16px;align-items:center}
+.avatar{width:72px;height:72px;border-radius:50%;background:#f2b705;color:#111;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:28px;flex:none}
+.me h1{color:#fff;font-size:clamp(32px,4.4vw,52px);line-height:.95}
+.me .sub{color:#bbb;margin:6px 0 0;font-size:15px}
+.me .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.me .chips span{border:1px solid #444;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;color:#ddd}
+.me .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.me .acts .btn{background:#fff;color:#111}.me .acts .btn.ghost{background:transparent;color:#fff;border:1.5px solid #555}
+.mini{position:relative;z-index:1;border-radius:20px;padding:18px 20px;background:linear-gradient(135deg,#2a2a2a,#050505);border:1px solid #333;color:#fff;text-decoration:none;display:grid;gap:10px;aspect-ratio:1.6/1}
+.mini .row{display:flex;justify-content:space-between;align-items:center}
+.mini small{color:#aaa;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.mini b.big{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(26px,3vw,34px)}
+.mini .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-self:end}
+.mini .two b{display:block;font-size:17px}
+.mini.join{background:linear-gradient(135deg,#f2b705,#e08a00);color:#111;border:0}.mini.join small{color:#4a3500}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:#111;display:grid;gap:2px;background:#fff}
+.stat:hover{border-color:#111}
+.stat b{font-family:Archivo,sans-serif;font-weight:900;font-size:36px;line-height:1}
+.stat span{color:var(--soft);font-weight:700;font-size:14px}
+/* attention */
+.alert{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff8e1;border:1.5px solid #f2d27a}
+.alert.pay{background:#f2fbf5;border-color:#9fd3b2}
+.alert i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:22px;background:#fff}
+.alert p{margin:0;font-weight:700}
+/* quick actions */
+.quick{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.quick a{display:grid;justify-items:center;gap:8px;text-decoration:none;color:#111;font-weight:700;font-size:14px;text-align:center}
+.quick a i{width:60px;height:60px;border-radius:18px;background:var(--tint);display:grid;place-items:center;font-style:normal;font-size:26px;transition:transform .15s}
+.quick a:hover i{background:#111;transform:translateY(-2px)}
+.quick a.main i{background:#111}
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs a{padding:12px 16px;font-weight:800;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.tabs a[aria-current]{color:#111;border-color:#111}
+.tabs a em{font-style:normal;background:var(--tint);border-radius:99px;padding:1px 8px;font-size:12px}
+.pane{display:none;gap:14px}.pane.on{display:grid}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.post{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;display:grid}
+.post .pic{aspect-ratio:16/10;background:var(--tint) center/cover;position:relative;display:grid;place-items:center;font-size:40px}
+.post .pic .st{position:absolute;left:10px;top:10px;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800;background:#fff}
+.post .pic .st.live{background:#11823b;color:#fff}
+.post .pic .kind{position:absolute;right:10px;top:10px;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800;background:rgba(0,0,0,.65);color:#fff;text-transform:capitalize}
+.post .b{padding:12px 14px;display:grid;gap:6px}
+.post .b b{font-size:16px;line-height:1.3}
+.post .b small{color:var(--soft)}
+.post .b .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.new-post{border:2px dashed #ccc;border-radius:18px;display:grid;place-items:center;text-decoration:none;color:#111;min-height:220px;text-align:center;gap:6px;padding:16px}
+.new-post:hover{border-color:#111}.new-post b{font-size:40px;line-height:1}
+.ord{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:10px;background:#fff}
+.ord .top1{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.ord .num{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.06em;font-size:13px;color:var(--soft)}
+.ord b.what{font-size:17px;display:block}
+.ord .amt{font-family:Archivo,sans-serif;font-weight:900;font-size:22px}
+.prog{height:8px;border-radius:99px;background:#eee;overflow:hidden}.prog i{display:block;height:100%;background:#111}
+.prog.ok i{background:#11823b}.prog.no i{background:#b3261e}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);font-size:12px;font-weight:700;color:var(--soft)}
+.steps5 span.on{color:#111}
+.tx{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border-bottom:0}
+.tx i{width:44px;height:44px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-style:normal;font-size:20px}
+.tx small{display:block;color:var(--soft)}
+.tx .a{text-align:right;font-weight:800}
+.empty{text-align:center;padding:30px 16px;border:1.5px dashed #ddd;border-radius:18px;color:var(--soft)}
+.empty b{display:block;color:#111;font-size:18px;margin-bottom:4px}
+@media(max-width:900px){.me{grid-template-columns:1fr}.mini{aspect-ratio:auto}.posts{grid-template-columns:1fr 1fr}.quick{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.posts{grid-template-columns:1fr}.avatar{width:56px;height:56px;font-size:22px}.alert{grid-template-columns:36px 1fr}.alert i{width:36px;height:36px;font-size:18px}.alert .btn{grid-column:1/-1}.steps5{display:none}}
+{% endblock %}
 {% block content %}
-<div class="head"><div><p class="kicker">My account</p><h1>Hello, {{ user.get_short_name|default:phone }}</h1><p class="soft" style="margin:6px 0 0">{{ phone }}{% if profile %} · {{ profile.get_role_display }}{% endif %} · <a href="/account/password/">Change password</a></p>
-  <form method="post" action="/account/logout/" style="margin-top:10px">{% csrf_token %}<button class="btn light" type="submit">Log out · Toka</button></form></div><span class="sp"></span>
-  <a class="btn" href="/account/sell/land/">Post land</a><a class="btn light" href="/account/sell/produce/">Post produce</a><a class="btn light" href="/account/sell/materials/">Post materials</a></div>
-
-{% if trucks %}<a class="card pad" href="/lorries/mine/" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;text-decoration:none"><div><h2>🚚 My lorry jobs</h2><p class="soft" style="margin:4px 0 0">{% if lorry_jobs %}<b style="color:#b3261e">{{ lorry_jobs }} new load{{ lorry_jobs|pluralize }} waiting for you to accept.</b>{% else %}Accept loads, confirm buyers and start loading.{% endif %}</p></div><span class="sp" style="flex:1"></span><span class="btn sm">Open</span></a>{% endif %}
-{% if sacco %}<a class="card pad" href="/sacco/" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;text-decoration:none"><h2>{{ sacco.name }}</h2><span>Savings <b>KES {{ sacco.savings|intcomma }}</b></span><span>Loan limit <b>KES {{ sacco.limit|intcomma }}</b></span><span>Score <b>{{ sacco.score }}</b></span><span class="sp" style="flex:1"></span><span class="btn sun sm">Open Sacco</span></a>
-{% else %}<a class="card pad" href="/sacco/" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;text-decoration:none"><div><h2>Save and get loans as you sell</h2><p class="soft" style="margin:4px 0 0">Join our Sacco. Your sales on the site raise your loan limit.</p></div><span class="sp" style="flex:1"></span><span class="btn sun sm">Join the Sacco</span></a>{% endif %}
-<section class="card pad" style="display:grid;gap:12px">
-  <div class="head"><h2>My posts</h2><span class="sp"></span><span class="badge {% if posting.can %}ok{% else %}wait{% endif %}">{{ posting.why }}</span></div>
-  {% if posts %}<div class="list">{% for p in posts %}
-    <div class="card item">{% if p.photo %}<img src="{{ p.photo }}" alt="">{% else %}<div class="ph"></div>{% endif %}
-      <div><b>{{ p.title }}</b><div class="meta">{% if p.live %}<span class="badge ok">Live</span>{% else %}<span class="badge wait">{% if p.kind == "land" %}Waiting for our four checks{% else %}Waiting for approval{% endif %}</span>{% endif %}<span>{{ p.ref }}</span><span>Sent {{ p.created|date:"j M Y" }}</span></div></div>
-      <div class="side-actions">{% if p.live %}<a class="btn light sm" href="{{ p.link }}">View</a>{% endif %}
-        <form method="post" action="/account/posts/{{ p.kind }}/{{ p.id }}/remove/" onsubmit="return confirm('Remove this post from the site?')">{% csrf_token %}<button class="btn ghost sm">Remove</button></form></div>
-    </div>{% endfor %}</div>
-  {% else %}<p class="soft" style="margin:0">You haven't posted anything yet.{% if posting.free %} Your first {{ posting.free }} posts are free.{% endif %}</p>{% endif %}
-  {% if posting.plan %}<p style="margin:0"><b>Your plan: {{ posting.plan.name }}</b>, until {{ posting.plan.until|date:"j M" }}</p>{% endif %}
-  {% if not posting.can %}<div><h3 style="margin-bottom:8px">Choose a posting plan</h3>{% include "members/_plans.html" %}</div>{% endif %}
+<section class="me">
+  <div style="position:relative;z-index:1">
+    <div class="who"><div class="avatar" aria-hidden="true">{{ initials }}</div>
+      <div><p class="kicker" style="color:#999!important;margin:0">Karibu · Welcome back</p><h1>{{ user.get_short_name|default:"My account" }}</h1></div></div>
+    <p class="sub">{{ phone }} · Member since {{ user.date_joined|date:"F Y" }}</p>
+    <div class="chips">{% if profile %}<span>{{ profile.get_role_display }}</span>{% endif %}{% if seller %}<span>Seller</span>{% endif %}{% if trucks %}<span>🚚 Lorry owner</span>{% endif %}{% if sacco %}<span>Sacco member</span>{% endif %}</div>
+    <div class="acts"><a class="btn sm" href="/account/sell/">+ Post something</a><a class="btn ghost sm" href="/account/password/">Change password</a>
+      <form method="post" action="/account/logout/">{% csrf_token %}<button class="btn ghost sm" type="submit">Log out · Toka</button></form></div>
+  </div>
+  {% if sacco %}<a class="mini" href="/sacco/"><div class="row"><small>{{ sacco.name }}</small><small>Score {{ sacco.score }}</small></div>
+    <div><small>Savings</small><br><b class="big">KES {{ sacco.savings|intcomma }}</b></div>
+    <div class="two"><div><small>Loan limit</small><b>KES {{ sacco.limit|intcomma }}</b></div><div><small>Paid on site</small><b>KES {{ paid_total|intcomma }}</b></div></div></a>
+  {% else %}<a class="mini join" href="/sacco/"><small>Shamba Sacco</small><b class="big" style="font-size:26px">Save and get loans as you sell</b><span style="font-weight:700">Free account and Shamba Pay card. Your sales raise your loan limit.</span><span class="btn sm" style="justify-self:start;background:#111;color:#fff">Join the Sacco →</span></a>{% endif %}
 </section>
 
-<div class="split">
-<section class="card pad" style="display:grid;gap:12px;align-content:start">
-  <h2>My site visits</h2>
-  {% for v in visits %}<div class="card item nophoto"><div><b>{{ v.x.title|default:"Site visit" }}</b>
-    <div class="meta"><span>{{ v.x.date }} {{ v.x.time }}</span>{% if v.x.fee %}<span>KES {{ v.x.fee|intcomma }}</span>{% endif %}{% if v.x.code %}<span>M-Pesa {{ v.x.code }}</span>{% endif %}</div>
-    <div class="meta"><span class="badge {% if v.x.status == 'confirmed' or v.x.status == 'done' %}ok{% elif v.x.status == 'cancelled' %}red{% else %}wait{% endif %}">{{ v.status }}</span></div></div>
-    <div class="side-actions">{% if v.pay %}<a class="btn sun sm" href="{{ v.pay }}">Pay now</a>{% endif %}</div></div>
-  {% empty %}<p class="soft" style="margin:0">No visits yet. Open any plot on the site and press <b>Book a site visit</b>.</p>{% endfor %}
+<div class="stats">{% for label, n, link in stats %}<a class="stat" href="{{ link }}" data-tab="{{ link|slice:'1:' }}"><b>{{ n }}</b><span>{{ label }}</span></a>{% endfor %}</div>
+
+{% if attention %}<section style="display:grid;gap:8px"><h2>Needs your attention</h2>
+  {% for kind, text, link, btn in attention %}<div class="alert {{ kind }}"><i>{% if kind == "pay" %}💳{% elif kind == "truck" %}🚚{% elif kind == "plan" %}⭐{% else %}⏳{% endif %}</i><p>{{ text }}</p><a class="btn sm" href="{{ link }}" {% if link|first == "#" %}data-tab="{{ link|slice:'1:' }}"{% endif %}>{{ btn }}</a></div>{% endfor %}</section>{% endif %}
+
+<nav class="quick" aria-label="Quick actions">
+  <a class="main" href="/account/sell/land/"><i>🏡</i>Post land</a><a class="main" href="/account/sell/produce/"><i>🥑</i>Post harvest</a><a class="main" href="/account/sell/materials/"><i>🧱</i>Post materials</a>
+  <a href="/land/"><i>🔎</i>Find land</a><a href="/produce/"><i>🧺</i>Buy produce</a><a href="/lorries/"><i>🚚</i>Lorries</a>
+  {% if trucks %}<a href="/lorries/mine/"><i>🛻</i>Lorry jobs</a>{% else %}<a href="/orders/"><i>📦</i>Track orders</a>{% endif %}<a href="/sacco/"><i>💳</i>Sacco</a>
+</nav>
+
+<div>
+<nav class="tabs" role="tablist" aria-label="My things">
+  <a href="#posts" data-tab="posts" aria-current="true">My posts <em>{{ posts|length }}</em></a>
+  <a href="#orders" data-tab="orders">Orders <em>{{ orders|length }}</em></a>
+  <a href="#visits" data-tab="visits">Site visits <em>{{ visits|length }}</em></a>
+  <a href="#payments" data-tab="payments">Payments <em>{{ payments|length }}</em></a>
+</nav>
+
+<section class="pane on" id="posts" style="padding-top:16px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="badge {% if posting.can %}ok{% else %}wait{% endif %}">{{ posting.why }}</span>{% if posting.plan %}<span class="soft">Plan: <b>{{ posting.plan.name }}</b> until {{ posting.plan.until|date:"j M" }}</span>{% endif %}</div>
+  <div class="posts">
+    {% for p in posts %}<article class="post"><div class="pic" {% if p.photo %}style="background-image:url('{{ p.photo }}')"{% endif %}>{% if not p.photo %}{% if p.kind == "land" %}🏡{% elif p.kind == "produce" %}🥑{% else %}🧱{% endif %}{% endif %}
+        <span class="st {% if p.live %}live{% endif %}">{% if p.live %}● Live{% elif p.kind == "land" %}Waiting for our checks{% else %}Waiting for approval{% endif %}</span><span class="kind">{{ p.kind }}</span></div>
+      <div class="b"><b>{{ p.title }}</b><small>{{ p.ref }} · sent {{ p.created|date:"j M Y" }}</small>
+        <div class="row">{% if p.live %}<a class="btn sm" href="{{ p.link }}">View</a>{% endif %}
+          <form method="post" action="/account/posts/{{ p.kind }}/{{ p.id }}/remove/" onsubmit="return confirm('Remove this post from the site?')">{% csrf_token %}<button class="btn light sm">Remove</button></form></div></div></article>
+    {% endfor %}
+    <a class="new-post" href="/account/sell/"><span><b>+</b>Post land, harvest or materials<br><small class="soft">{% if posting.free %}First {{ posting.free }} posts free{% else %}Our team checks it, then buyers call you{% endif %}</small></span></a>
+  </div>
+  {% if not posting.can %}<div class="card pad"><h3 style="margin-bottom:8px">Choose a posting plan</h3>{% include "members/_plans.html" %}</div>{% endif %}
 </section>
-<section class="card pad" style="display:grid;gap:12px;align-content:start">
-  <h2>My orders</h2>
-  {% for o in orders %}<div class="card item nophoto"><div><b>{% if o.x.kind == "basket" %}Basket order{% if o.x.total %}, KES {{ o.x.total|intcomma }}{% endif %}{% elif o.x.kind == "material" %}{{ o.x.qty }} {{ o.x.unit }} {{ o.x.title }}{% if o.x.total %}, KES {{ o.x.total|intcomma }}{% endif %}{% else %}Lorry share: {{ o.x.qty }} units{% endif %}</b>
-    <div class="meta"><span>{{ o.created|date:"j M Y" }}</span>{% if o.x.drop %}<span>Drop-off {{ o.x.drop }}</span>{% endif %}</div>
-    <div class="meta"><span class="badge {% if o.x.status == 'delivered' or o.x.status == 'collected' or o.x.status == 'paid' %}ok{% elif o.x.status == 'cancelled' %}red{% else %}wait{% endif %}">{{ o.status }}</span>{% if o.track %}<a class="btn sm" href="{{ o.track }}">{% if o.x.status == "confirmed" and not o.x.paid %}Pay now{% else %}Track{% endif %}</a>{% endif %}</div></div></div>
-  {% empty %}<p class="soft" style="margin:0">No orders yet. Orders placed with your phone number show here.</p>{% endfor %}
+
+<section class="pane" id="orders" style="padding-top:16px">
+  {% for o in orders %}<article class="ord">
+    <div class="top1"><div><span class="num">ORDER {{ o.num }} · {{ o.created|date:"j M Y" }}</span><b class="what">{{ o.what|default:"Order" }}</b>{% if o.where %}<small class="soft">{{ o.where }}</small>{% endif %}</div>
+      <div style="text-align:right"><span class="amt">{{ o.total }}</span><br><span class="badge {% if o.cancelled %}red{% elif o.done or o.x.paid %}ok{% else %}wait{% endif %}">{% if o.waiting_owner %}Waiting for lorry owner{% else %}{{ o.status }}{% endif %}{% if o.x.paid and not o.done %} · Paid{% endif %}</span></div></div>
+    <div class="prog {% if o.cancelled %}no{% elif o.done %}ok{% endif %}"><i style="width:{% if o.cancelled %}100{% else %}{{ o.pct }}{% endif %}%"></i></div>
+    <div class="steps5"><span class="on">Sent</span><span {% if o.step >= 1 %}class="on"{% endif %}>Confirmed</span><span {% if o.step >= 2 %}class="on"{% endif %}>Paid</span><span {% if o.step >= 3 %}class="on"{% endif %}>On the way</span><span {% if o.step >= 4 %}class="on"{% endif %}>Delivered</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">{% if o.pay_url %}<a class="btn sm" href="{{ o.pay_url }}" style="background:#11823b">Pay {{ o.total }}</a>{% endif %}{% if o.track %}<a class="btn light sm" href="{{ o.track }}">Track order</a>{% elif o.link %}<a class="btn light sm" href="{{ o.link }}">See item</a>{% endif %}</div>
+  </article>
+  {% empty %}<div class="empty"><b>No orders yet</b>Buy <a href="/produce/">farm produce</a>, join a <a href="/lorries/">shared lorry</a> or order <a href="/materials/">building materials</a>.</div>{% endfor %}
+</section>
+
+<section class="pane" id="visits" style="padding-top:16px">
+  {% for v in visits %}<article class="ord"><div class="top1"><div><span class="num">{{ v.x.date }} {{ v.x.time }}</span><b class="what">{{ v.x.title|default:"Site visit" }}</b>{% if v.x.meet %}<small class="soft">Meet at {{ v.x.meet }}</small>{% endif %}</div>
+    <div style="text-align:right">{% if v.x.fee %}<span class="amt">KES {{ v.x.fee|intcomma }}</span><br>{% endif %}<span class="badge {% if v.x.status == 'confirmed' or v.x.status == 'done' %}ok{% elif v.x.status == 'cancelled' %}red{% else %}wait{% endif %}">{{ v.status }}</span></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">{% if v.pay %}<a class="btn sm" href="{{ v.pay }}" style="background:#11823b">Pay now</a>{% endif %}{% if v.x.code %}<span class="soft">M-Pesa {{ v.x.code }}</span>{% endif %}</div></article>
+  {% empty %}<div class="empty"><b>No site visits yet</b>Open any plot and press <b>Book a visit to see it</b>. <a href="/land/">Find land</a></div>{% endfor %}
+</section>
+
+<section class="pane" id="payments" style="padding-top:16px">
+  {% if payments %}<div class="card pad">{% for p in payments %}<div class="tx"><i>{% if p.status == "PAID" %}✓{% elif p.status == "FAILED" %}✕{% else %}…{% endif %}</i>
+    <div><b>{{ p.purpose|default:"Payment" }}</b><small>{{ p.created|date:"j M Y, H:i" }}{% if p.receipt %} · {{ p.receipt }}{% endif %}</small></div>
+    <div class="a">KES {{ p.amount|intcomma }}<small>{% if p.status == "PAID" %}<span style="color:#11823b">Paid</span>{% elif p.status == "FAILED" %}<span style="color:#b3261e">Not paid</span>{% else %}Waiting{% endif %}</small></div></div>{% endfor %}</div>
+  {% else %}<div class="empty"><b>No payments yet</b>M-Pesa payments from {{ phone }} show here.</div>{% endif %}
 </section>
 </div>
-
-<section class="card pad" style="display:grid;gap:12px">
-  <h2>My M-Pesa payments</h2>
-  {% if payments %}<div class="tablewrap"><table><thead><tr><th>When</th><th>For</th><th>Amount</th><th>Status</th><th>M-Pesa code</th></tr></thead><tbody>
-  {% for p in payments %}<tr><td>{{ p.created|date:"j M Y, H:i" }}</td><td>{{ p.purpose }}</td><td>KES {{ p.amount|intcomma }}</td><td>{% if p.status == "PAID" %}<span class="badge ok">Paid</span>{% elif p.status == "FAILED" %}<span class="badge red">Not paid</span>{% else %}<span class="badge wait">Waiting</span>{% endif %}</td><td><b>{{ p.receipt }}</b></td></tr>{% endfor %}
-  </tbody></table></div>{% else %}<p class="soft" style="margin:0">No payments from {{ phone }} yet.</p>{% endif %}
-</section>
+<script>(function(){var tabs=document.querySelectorAll('.tabs a');function show(id){if(!document.getElementById(id))return;
+tabs.forEach(function(t){t.toggleAttribute('aria-current',t.dataset.tab===id)});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===id)})}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-tab]');if(!a||!document.getElementById(a.dataset.tab))return;e.preventDefault();show(a.dataset.tab);history.replaceState(null,'','#'+a.dataset.tab);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})});
+if(location.hash)show(location.hash.slice(1))})()</script>
 {% endblock %}
