@@ -241,6 +241,8 @@ def home(request):
             visits.append(item)
         else:
             item["status"] = ORDER_STATUS.get(x.get("status"), "New")
+            if x.get("kind") != "material":
+                item["track"] = f"/orders/{d.key}/"
             orders.append(item)
     visits.sort(key=lambda v: v["created"], reverse=True)
     orders.sort(key=lambda v: v["created"], reverse=True)

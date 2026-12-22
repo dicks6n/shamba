@@ -9,6 +9,7 @@ Orders are saved straight to the team's desk (the control panel). No account is 
 name and phone number are enough. If the buyer is logged in, their details are filled in.
 """
 import json
+import re
 import secrets
 import string
 from datetime import date, datetime
@@ -118,6 +119,10 @@ def _check_contact(form, errors):
         errors.append("Write your name.")
     if not format_phone(form.get("phone", "")):
         errors.append("Write a correct phone number, like 0712 345 678.")
+
+
+def _pay_ref(okey):
+    return "ORD-" + okey.upper()
 
 
 def _help(text=""):
@@ -265,7 +270,7 @@ def produce_order(request, key):
                 "lpo": "", "mode": form["mode"], "kMode": "stage" if form["mode"] == "stage" else "gate",
                 "county": form["county"], "place": form["place"], "date": form["date"], "freq": form["often"],
                 "pay": form["pay"], "name": form["name"], "phone": form["phone"], "note": form["note"],
-                "owner": request.user.pk if request.user.is_authenticated else None, "source": "produce page",
+                "owner": request.user.pk if request.user.is_authenticated else None, "source": "produce page", "payRef": _pay_ref(okey),
                 "status": "pending", "created": _now_ms()})
             return redirect(f"/produce/{key}/done/?o={okey}")
     pools = [_pool(p) for p in Doc.objects.filter(coll="pools")
@@ -290,7 +295,7 @@ def produce_done(request, key):
             ("Your phone", o.data.get("phone", ""))],
         "next": "Our team will call you on this phone to confirm the price, the day and the transport. "
                 "You pay when we confirm (M-Pesa or cash).",
-        "again": ("/produce/", "Order something else"), **_help()})
+        "again": ("/produce/", "Order something else"), "okey": o.key, "num": o.key[:6].upper(), **_help()})
 
 
 # --- shared lorries ------------------------------------------------------------------------------
@@ -364,7 +369,7 @@ def lorry_join(request, key):
             Doc.objects.create(coll="orders", key=okey, data={
                 "poolId": key, "qty": qty, "tier": t, "price": _price_at(x, t), "total": _price_at(x, t) * qty,
                 "drop": form["drop"], "name": form["name"], "phone": form["phone"], "note": form["note"],
-                "owner": request.user.pk if request.user.is_authenticated else None, "source": "lorry page",
+                "owner": request.user.pk if request.user.is_authenticated else None, "source": "lorry page", "payRef": _pay_ref(okey),
                 "status": "pending", "created": _now_ms()})
             return redirect(f"/lorries/{key}/done/?o={okey}")
     text = f"Hello, I want to join the {p['name']} lorry (ref {x.get('ref', '')})."
@@ -394,7 +399,7 @@ def lorry_done(request, key):
                  "the day, and other buyers can join to fill the lorry. We call you before you pay anything.")
         if asked else "Our team will call you to confirm your place and how to pay. "
                       "When the lorry is full it leaves, and we tell you when it reaches your drop-off point.",
-        "again": ("/lorries/", "See other lorries"), **_help()})
+        "again": ("/lorries/", "See other lorries"), "okey": o.key, "num": o.key[:6].upper(), **_help()})
 
 
 # --- transporters --------------------------------------------------------------------------------
@@ -522,7 +527,7 @@ def lorry_start(request):
                 "poolId": key, "qty": qty, "tier": 1, "price": price, "total": price * qty, "drop": form["drop"],
                 "name": form["name"], "phone": form["phone"], "note": form["note"], "starter": True,
                 "owner": request.user.pk if request.user.is_authenticated else None, "source": "start page",
-                "status": "pending", "created": _now_ms()})
+                "payRef": _pay_ref(okey), "status": "pending", "created": _now_ms()})
             return redirect(f"/lorries/{key}/done/?o={okey}")
     return render(request, "market/lorry_start.html", {
         "produce": produce, "trucks": trucks, "form": form, "errors": errors, **_help()},
@@ -612,3 +617,78 @@ def lorry_mine(request):
     rows = [_pool(d) for d in Doc.objects.filter(coll="pools") if (d.data or {}).get("truckId") in trucks]
     rows.sort(key=lambda p: (p["status"] not in ("asked", "open", "full", "loading"), -_int(p["x"].get("created"))))
     return render(request, "market/lorry_mine.html", {"rows": rows, "is_owner": bool(trucks), **_help()})
+
+
+# --- check an order and pay for it ---------------------------------------------------------------
+ORDER_STEPS = {"pending": 0, "confirmed": 1, "paid": 2, "road": 3, "loading": 3, "delivered": 4, "collected": 4}
+
+
+def _describe(o):
+    """What, where, total and the next step of an order, in plain words."""
+    x = o.data or {}
+    pool = Doc.objects.filter(coll="pools", key=x.get("poolId") or "-").first()
+    pd = (pool.data if pool else None) or {}
+    if x.get("poolId"):
+        what = f"{x.get('qty')} {pd.get('unit', '')} {' '.join(p for p in (pd.get('crop'), pd.get('variety')) if p)} on a shared lorry"
+        where = f"Collect at {x.get('drop')}" if x.get("drop") else ""
+        lorry = pd.get("status", "")
+    elif x.get("kind") == "basket":
+        it = (x.get("items") or [{}])[0]
+        what = ", ".join(f"{i.get('qty')} {i.get('unit', '')} {i.get('crop', '')} {i.get('variety', '')}".strip()
+                         for i in x.get("items") or [])
+        where = ("Collect at " if x.get("mode") == "stage" else "Bring to ") + (x.get("place") or "")
+        lorry = ""
+    else:
+        return None
+    status = x.get("status") or "pending"
+    paid = bool(x.get("paid")) or status in ("paid", "collected")
+    step = ORDER_STEPS.get(status, 0)
+    if paid:
+        step = max(step, 2)
+    if lorry in ("loading", "road", "delivered") and step >= 1:
+        step = max(step, {"loading": 3, "road": 3, "delivered": 4}[lorry])
+    total = _int(x.get("total"))
+    can_pay = status == "confirmed" and not paid and total > 0 and pd.get("status") != "asked"
+    return {"key": o.key, "x": x, "num": o.key[:6].upper(), "what": what, "where": where, "total": _kes(total),
+            "status": status, "paid": paid, "step": step, "cancelled": status == "cancelled",
+            "lorry": POOL_STATUS.get(lorry, "") if lorry else "", "lorry_when": _when(pd.get("leaves")) if pool else "",
+            "truck": pd.get("truck", ""), "waiting_owner": pd.get("status") == "asked",
+            "pay_url": f"/pay/?{urlencode({'amount': total, 'ref': x.get('payRef') or _pay_ref(o.key)})}" if can_pay else ""}
+
+
+def order_page(request, key):
+    o = Doc.objects.filter(coll="orders", key=key).first()
+    info = _describe(o) if o else None
+    if not info:
+        raise Http404
+    if info["pay_url"] and not (o.data or {}).get("payRef"):     # orders saved before payRef existed
+        o.data = {**o.data, "payRef": _pay_ref(o.key)}
+        o.save()
+    return render(request, "market/order.html", {"o": info, **_help(
+        f"Hello, I am asking about my order number {info['num']}.")})
+
+
+def order_find(request):
+    num = re.sub(r"[^A-Za-z0-9]", "", request.GET.get("num", "")).lower()[:6]
+    phone = format_phone(request.GET.get("phone", ""))
+    error = ""
+    if request.GET:
+        if len(num) < 6 or not phone:
+            error = "Write your order number (6 letters and numbers) and your phone number."
+        else:
+            for o in Doc.objects.filter(coll="orders", key__startswith=num):
+                if format_phone(str((o.data or {}).get("phone") or "")) == phone and _describe(o):
+                    return redirect(f"/orders/{o.key}/")
+            error = "We could not find that order. Check the number, or call us."
+    mine = []
+    if request.user.is_authenticated and not request.user.is_staff:
+        for o in Doc.objects.filter(coll="orders"):
+            x = o.data or {}
+            if (x.get("owner") == request.user.pk or format_phone(str(x.get("phone") or "")) == request.user.username):
+                d = _describe(o)
+                if d:
+                    mine.append(d)
+        mine.sort(key=lambda d: -_int(d["x"].get("created")))
+    return render(request, "market/order_find.html", {"error": error, "num": request.GET.get("num", ""),
+                                                      "phone": request.GET.get("phone", ""), "mine": mine, **_help()},
+                  status=400 if error else 200)

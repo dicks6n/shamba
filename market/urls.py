@@ -15,4 +15,6 @@ urlpatterns = [
     path("lorries/<str:key>/owner/", views.lorry_owner),
     path("lorries/<str:key>/done/", views.lorry_done),
     path("transport/", views.transport),
+    path("orders/", views.order_find),
+    path("orders/<str:key>/", views.order_page),
 ]

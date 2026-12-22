@@ -119,7 +119,7 @@ class StartALorry(TestCase):
         self.assertNotContains(page, "0733000222")          # owner phone stays private
         r = self.start()
         self.assertEqual(r.status_code, 302)
-        pool = Doc.objects.get(coll="pools")
+        pool = Doc.objects.get(coll="pools", data__source="start page")
         x = pool.data
         self.assertEqual((x["status"], x["review"], x["capacity"], x["truckId"]), ("asked", "pending", 100, "truck1"))
         self.assertContains(self.client.get(r["Location"]), "Your lorry request is sent")
@@ -129,7 +129,7 @@ class StartALorry(TestCase):
         # a stranger cannot accept
         owner_url = f"/lorries/{pool.key}/owner/"
         self.assertEqual(self.client.post(owner_url, {"do": "accept"}).status_code, 302)
-        self.assertEqual(Doc.objects.get(coll="pools").data["status"], "asked")
+        self.assertEqual(Doc.objects.get(coll="pools", data__source="start page").data["status"], "asked")
         self.assertEqual(self.client.get(owner_url + "?k=wrong").status_code, 302)
         # the owner logs in with the phone they registered and sees the job
         owner = get_user_model().objects.create_user("254733000222", password="pw-12345678")
@@ -139,7 +139,7 @@ class StartALorry(TestCase):
         r = self.client.post(owner_url, {"do": "accept", "capacity": "100", "charge": "300", "off": "50",
                                          "leaves": "2099-02-01"})
         self.assertEqual(r.status_code, 302)
-        x = Doc.objects.get(coll="pools").data
+        x = Doc.objects.get(coll="pools", data__source="start page").data
         self.assertEqual((x["status"], x["review"], x["price1"], x["price2"], x["price3"]), ("open", "approved", 2300, 2250, 2200))
         starter = Doc.objects.get(coll="orders")
         self.assertEqual((starter.data["tier"], starter.data["price"]), (2, 2250))
@@ -150,18 +150,18 @@ class StartALorry(TestCase):
         self.client.force_login(owner)
         for o in Doc.objects.filter(coll="orders"):
             self.client.post(owner_url, {"do": "confirmed", "order": o.key})
-        self.assertEqual(Doc.objects.get(coll="pools").data["reserved"], 25)
+        self.assertEqual(Doc.objects.get(coll="pools", data__source="start page").data["reserved"], 25)
         for step in ("loading", "road", "delivered"):
             self.client.post(owner_url, {"do": step})
-            self.assertEqual(Doc.objects.get(coll="pools").data["status"], step)
+            self.assertEqual(Doc.objects.get(coll="pools", data__source="start page").data["status"], step)
 
     def test_private_link_and_decline(self):
         self.start()
-        pool = Doc.objects.get(coll="pools")
+        pool = Doc.objects.get(coll="pools", data__source="start page")
         url = f"/lorries/{pool.key}/owner/?k={pool.data['ownerKey']}"
         self.assertContains(self.client.get(url), "Will you carry this load?")
         self.client.post(url, {"do": "decline", "k": pool.data["ownerKey"]})
-        self.assertEqual(Doc.objects.get(coll="pools").data["status"], "declined")
+        self.assertEqual(Doc.objects.get(coll="pools", data__source="start page").data["status"], "declined")
 
     def test_needs_a_checked_lorry(self):
         r = self.client.post("/lorries/start/", {"produce": "spuds", "truck": "truck2", "qty": "2", "drop": "X",
@@ -182,3 +182,45 @@ class SampleLorries(TestCase):
         self.assertContains(r, "/lorries/start/?truck=smptruck01")
         self.assertNotContains(self.client.get("/lorries/?county=Kisumu"), "KDA 412B")
         self.assertContains(self.client.get("/lorries/start/?truck=smptruck03"), 'value="smptruck03" checked')
+
+
+class OrdersAndPay(TestCase):
+    def setUp(self):
+        Doc.objects.create(coll="pools", key="lorryp", data={
+            "crop": "Maize", "unit": "bag", "capacity": 100, "reserved": 0, "status": "open", "price1": 4000,
+            "price2": 3900, "price3": 3800, "t2": 10, "t3": 40, "leaves": "2099-01-01", "drops": [{"name": "Kitengela"}]})
+
+    def test_track_confirm_and_pay(self):
+        r = self.client.post("/lorries/lorryp/", {"qty": "2", "drop": "Kitengela", "name": "Otieno", "phone": "0722000111"})
+        o = Doc.objects.get(coll="orders")
+        num = o.key[:6].upper()
+        self.assertContains(self.client.get(r["Location"]), num)
+        page = self.client.get(f"/orders/{o.key}/")
+        self.assertContains(page, "Order sent")
+        self.assertNotContains(page, "Pay KES")
+        # cannot pay before it is confirmed
+        ref = o.data["payRef"]
+        self.assertContains(self.client.get(f"/pay/?amount=8000&ref={ref}"), "not valid", status_code=400)
+        # find it by number and phone; a wrong phone finds nothing
+        self.assertRedirects(self.client.get(f"/orders/?num={num.lower()}&phone=+254722000111"), f"/orders/{o.key}/")
+        self.assertContains(self.client.get(f"/orders/?num={num}&phone=0700999999"), "could not find", status_code=400)
+        # the team confirms; the buyer can pay exactly the total
+        o.data = {**o.data, "status": "confirmed"}
+        o.save()
+        self.assertContains(self.client.get(f"/orders/{o.key}/"), "Pay KES 8,000 with M-Pesa")
+        self.assertContains(self.client.get(f"/pay/?amount=8000&ref={ref}"), "Order")
+        self.assertContains(self.client.get(f"/pay/?amount=10&ref={ref}"), "not valid", status_code=400)
+        # M-Pesa says paid: order is paid and the lorry counts it
+        from pay.models import Payment
+        from pay.views import after_paid
+        qp = Payment.objects.create(amount=8000, phone="254722000111", reference=ref, status="PAID", receipt="QAB12CD")
+        after_paid(qp)
+        o.refresh_from_db()
+        self.assertEqual((o.data["status"], o.data["paid"], o.data["code"]), ("paid", True, "QAB12CD"))
+        self.assertEqual(Doc.objects.get(key="lorryp").data["reserved"], 2)
+        self.assertContains(self.client.get(f"/orders/{o.key}/"), "Payment received (QAB12CD)")
+
+    def test_sample_loads_have_lorries(self):
+        self.assertEqual(Doc.objects.get(key="smpload01").data["status"], "loading")
+        self.assertIn("KCB 233L", Doc.objects.get(key="smpload01").data["truck"])
+        self.assertContains(self.client.get("/lorries/"), "Loading now")

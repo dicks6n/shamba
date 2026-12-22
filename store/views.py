@@ -229,6 +229,10 @@ def home(request):
     return render(request, "store/home.html", {
         "hero": hero, "land": land[:6], "produce": produce[:4], "materials": materials[:4], "counties": counties,
         "counts": {"land": len(land), "verified": sum(1 for f in land if f["verified"]), "produce": len(produce),
-                   "materials": len(materials)},
+                   "materials": len(materials),
+                   "lorries": sum(1 for d in Doc.objects.filter(coll="pools")
+                                  if (d.data or {}).get("status") in ("open", "loading", "road")
+                                  and (d.data or {}).get("review") != "pending"),
+                   "trucks": sum(1 for d in Doc.objects.filter(coll="transporters") if (d.data or {}).get("status") == "approved")},
         "pic_land": pic(land, 1) or pic(land), "pic_lease": pic(land, 2) or pic(land), "pic_produce": pic(produce),
         "pic_lorry": pic(produce, 1) or pic(produce)})

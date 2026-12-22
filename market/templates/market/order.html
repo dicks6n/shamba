@@ -1,0 +1,37 @@
+{% extends "members/base.html" %}
+{% block title %}Order {{ o.num }}{% endblock %}
+{% block brandsub %}My order · Oda yangu{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}.narrow{display:grid;gap:16px;max-width:760px}
+.track{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.track li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding-bottom:18px;position:relative}
+.track li:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:3px;background:#e0e0e0}
+.track li.done:not(:last-child)::before{background:#11823b}
+.track i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;background:#e0e0e0;color:#555;font-size:18px}
+.track li.done i{background:#11823b;color:#fff}.track li.now i{background:#111;color:#fff}
+.track b{display:block;font-size:19px}.track span{color:#555;font-size:16px}{% endblock %}
+{% block content %}
+<a class="back" href="/orders/">← My orders</a>
+<div class="narrow">
+  <div><p class="kicker" style="margin:0">Order number</p><h1>{{ o.num }}</h1><p class="lead" style="margin:4px 0 0">{{ o.what }}</p></div>
+  <section class="step"><dl class="facts">
+    {% if o.where %}<dt>Where</dt><dd>{{ o.where }}</dd>{% endif %}
+    {% if o.total %}<dt>Total</dt><dd>{{ o.total }}</dd>{% endif %}
+    {% if o.truck %}<dt>Lorry</dt><dd><span class="plate" style="font-size:16px">{{ o.truck }}</span></dd>{% endif %}
+    {% if o.lorry %}<dt>Lorry now</dt><dd>{{ o.lorry }}{% if o.lorry_when and o.lorry != "Delivered" %} · {{ o.lorry_when }}{% endif %}</dd>{% endif %}
+    <dt>Your phone</dt><dd>{{ o.x.phone }}</dd></dl></section>
+  {% if o.cancelled %}<div class="errors"><p>This order was cancelled. Call us if this is a mistake.</p></div>
+  {% else %}
+  {% if o.pay_url %}<div class="step" style="border-color:#11823b;background:#f2fbf5"><h2>✓ Confirmed. You can pay now.</h2>
+    <p style="margin:0">Press the button. A message comes to your phone: type your M-Pesa PIN.</p>
+    <a class="btn big" href="{{ o.pay_url }}" style="background:#11823b">Pay {{ o.total }} with M-Pesa</a></div>{% endif %}
+  <section class="step"><h2>Where is my order?</h2><ol class="track">
+    <li class="{% if o.step > 0 %}done{% else %}now{% endif %}"><i>{% if o.step > 0 %}✓{% else %}1{% endif %}</i><div><b>Order sent</b><span>{% if o.waiting_owner %}Waiting for the lorry owner to accept.{% elif o.step == 0 %}Our team or the lorry owner will call you to confirm.{% else %}We have it.{% endif %}</span></div></li>
+    <li class="{% if o.step > 1 %}done{% elif o.step == 1 %}now{% endif %}"><i>{% if o.step > 1 %}✓{% else %}2{% endif %}</i><div><b>Confirmed</b><span>{% if o.step == 1 %}Confirmed. Pay with the green button above.{% else %}The price and day are agreed.{% endif %}</span></div></li>
+    <li class="{% if o.step > 2 %}done{% elif o.step == 2 %}now{% endif %}"><i>{% if o.step > 2 %}✓{% else %}3{% endif %}</i><div><b>Paid</b><span>{% if o.paid %}Payment received{% if o.x.code %} ({{ o.x.code }}){% endif %}. Asante!{% else %}You pay after it is confirmed.{% endif %}</span></div></li>
+    <li class="{% if o.step > 3 %}done{% elif o.step == 3 %}now{% endif %}"><i>{% if o.step > 3 %}✓{% else %}4{% endif %}</i><div><b>On the way</b><span>The lorry is loaded and coming.</span></div></li>
+    <li class="{% if o.step >= 4 %}done{% endif %}"><i>{% if o.step >= 4 %}✓{% else %}5{% endif %}</i><div><b>Delivered</b><span>{{ o.where|default:"At your drop-off point" }}</span></div></li>
+  </ol></section>{% endif %}
+  <p class="soft" style="margin:0">Keep this page: add it to your home screen or bookmarks. You can also find it again with your order number <b>{{ o.num }}</b> and your phone at <a href="/orders/">/orders/</a>.</p>
+</div>
+{% include "market/_help.html" %}
+{% endblock %}

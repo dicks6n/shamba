@@ -1,7 +1,8 @@
 {% extends "members/base.html" %}{% load humanize %}
 {% block title %}My account{% endblock %}
 {% block content %}
-<div class="head"><div><p class="kicker">My account</p><h1>Hello, {{ user.get_short_name|default:phone }}</h1><p class="soft" style="margin:6px 0 0">{{ phone }}{% if profile %} · {{ profile.get_role_display }}{% endif %} · <a href="/account/password/">Change password</a></p></div><span class="sp"></span>
+<div class="head"><div><p class="kicker">My account</p><h1>Hello, {{ user.get_short_name|default:phone }}</h1><p class="soft" style="margin:6px 0 0">{{ phone }}{% if profile %} · {{ profile.get_role_display }}{% endif %} · <a href="/account/password/">Change password</a></p>
+  <form method="post" action="/account/logout/" style="margin-top:10px">{% csrf_token %}<button class="btn light" type="submit">Log out · Toka</button></form></div><span class="sp"></span>
   <a class="btn" href="/account/sell/land/">Post land</a><a class="btn light" href="/account/sell/produce/">Post produce</a><a class="btn light" href="/account/sell/materials/">Post materials</a></div>
 
 {% if trucks %}<a class="card pad" href="/lorries/mine/" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;text-decoration:none"><div><h2>🚚 My lorry jobs</h2><p class="soft" style="margin:4px 0 0">{% if lorry_jobs %}<b style="color:#b3261e">{{ lorry_jobs }} new load{{ lorry_jobs|pluralize }} waiting for you to accept.</b>{% else %}Accept loads, confirm buyers and start loading.{% endif %}</p></div><span class="sp" style="flex:1"></span><span class="btn sm">Open</span></a>{% endif %}
@@ -33,7 +34,7 @@
   <h2>My orders</h2>
   {% for o in orders %}<div class="card item nophoto"><div><b>{% if o.x.kind == "basket" %}Basket order{% if o.x.total %}, KES {{ o.x.total|intcomma }}{% endif %}{% elif o.x.kind == "material" %}{{ o.x.qty }} {{ o.x.unit }} {{ o.x.title }}{% if o.x.total %}, KES {{ o.x.total|intcomma }}{% endif %}{% else %}Lorry share: {{ o.x.qty }} units{% endif %}</b>
     <div class="meta"><span>{{ o.created|date:"j M Y" }}</span>{% if o.x.drop %}<span>Drop-off {{ o.x.drop }}</span>{% endif %}</div>
-    <div class="meta"><span class="badge {% if o.x.status == 'delivered' or o.x.status == 'collected' or o.x.status == 'paid' %}ok{% elif o.x.status == 'cancelled' %}red{% else %}wait{% endif %}">{{ o.status }}</span></div></div></div>
+    <div class="meta"><span class="badge {% if o.x.status == 'delivered' or o.x.status == 'collected' or o.x.status == 'paid' %}ok{% elif o.x.status == 'cancelled' %}red{% else %}wait{% endif %}">{{ o.status }}</span>{% if o.track %}<a class="btn sm" href="{{ o.track }}">{% if o.x.status == "confirmed" and not o.x.paid %}Pay now{% else %}Track{% endif %}</a>{% endif %}</div></div></div>
   {% empty %}<p class="soft" style="margin:0">No orders yet. Orders placed with your phone number show here.</p>{% endfor %}
 </section>
 </div>

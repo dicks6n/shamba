@@ -67,8 +67,23 @@ def _purpose(ref):
         return "Site viewing fee"
     if ref.startswith("SUB-"):
         return "Posting plan"
+    if ref.startswith("ORD-"):
+        return f"Order {ref[4:10]}"
     from sacco.services import purpose
     return purpose(ref) or "Payment"
+
+
+def _order_amount(ref):
+    """The amount still owed on a confirmed produce or lorry order, or None."""
+    from store.models import Doc
+    o = Doc.objects.filter(coll="orders", key=ref[4:].lower()).first()
+    x = (o.data or {}) if o else {}
+    if not o or x.get("payRef") != ref or x.get("paid") or x.get("status") != "confirmed":
+        return None
+    try:
+        return int(float(x.get("total") or 0))
+    except (TypeError, ValueError):
+        return None
 
 
 def _clean(request):
@@ -82,6 +97,8 @@ def _clean(request):
     from sacco import services as sacco
     if sacco.allows_any_amount(ref):
         ok = 10 <= amount <= sacco.MAX_PAY
+    elif ref.startswith("ORD-"):
+        ok = _order_amount(ref) == amount > 0
     elif ref.startswith("JOIN-"):
         ok = amount > 0 and amount == sacco.join_fee()
     else:
@@ -230,6 +247,13 @@ def _mark_booking_paid(qp):
     for d in Doc.objects.filter(coll="orders"):
         x = d.data or {}
         if x.get("payRef") == qp.reference and not x.get("paid"):
-            d.data = {**x, "paid": True, "code": qp.receipt, "status": "confirmed" if x.get("status") == "pending"
-                      else x.get("status")}
+            status = x.get("status")
+            if status == "pending":
+                status = "confirmed"
+            if x.get("poolId") and status == "confirmed":
+                status = "paid"
+            d.data = {**x, "paid": True, "code": qp.receipt, "status": status}
             d.save(update_fields=["data", "updated"])
+            if x.get("poolId"):
+                from control.views import recount_pool
+                recount_pool(x["poolId"])

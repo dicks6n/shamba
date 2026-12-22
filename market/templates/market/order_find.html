@@ -1,0 +1,17 @@
+{% extends "members/base.html" %}
+{% block title %}My orders{% endblock %}
+{% block brandsub %}My order · Oda yangu{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}form.step{max-width:620px}{% endblock %}
+{% block content %}
+<a class="back" href="/">← Home</a>
+<div><p class="kicker" style="margin:0">Oda yangu</p><h1>Check my order</h1><p class="lead">See if your order is confirmed, pay for it, and see where it is.</p></div>
+{% if mine %}<section style="display:grid;gap:10px;max-width:760px"><h2>Your orders</h2>{% for o in mine %}
+  <a class="step" href="/orders/{{ o.key }}/" style="text-decoration:none;color:#111;grid-template-columns:1fr auto;align-items:center"><span><b>{{ o.num }}</b> · {{ o.what }}<br><span class="soft">{{ o.total }} · {% if o.cancelled %}Cancelled{% elif o.pay_url %}<b style="color:#11823b">Confirmed: pay now</b>{% elif o.paid %}Paid{% elif o.waiting_owner %}Waiting for the lorry owner{% elif o.step == 0 %}Waiting to be confirmed{% else %}{{ o.status|capfirst }}{% endif %}</span></span><span class="btn sm">Open</span></a>
+{% endfor %}</section>{% endif %}
+{% if error %}<div class="errors" role="alert"><p>{{ error }}</p></div>{% endif %}
+<form class="step" method="get"><h2>{% if mine %}Another order{% else %}Find your order{% endif %}</h2>
+  <label class="f">Order number (on your confirmation page)<input name="num" value="{{ num }}" maxlength="10" placeholder="e.g. 4KX9QB" style="text-transform:uppercase" autocomplete="off" required></label>
+  <label class="f">The phone number you ordered with<input name="phone" type="tel" inputmode="tel" value="{{ phone }}" placeholder="0712 345 678" required></label>
+  <button class="btn big" type="submit">Show my order</button></form>
+{% include "market/_help.html" %}
+{% endblock %}

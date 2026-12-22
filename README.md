@@ -188,3 +188,14 @@ page from /control/lorries/ and send the owner a private link on WhatsApp.
 
 When the team confirms a lorry buyer in /control/orders/, the lorry's "units taken" updates by itself.
 Old links such as `/land/#l-<id>` still open the right page.
+
+## Orders: track and pay
+
+Every produce and lorry order gets a 6-character order number and its own page at `/orders/<id>/`
+showing five steps: sent, confirmed, paid, on the way, delivered. Buyers find it again at `/orders/`
+with the order number and their phone (or see all their orders there when logged in). Once the team or
+the lorry owner confirms an order, a "Pay with M-Pesa" button appears (reference `ORD-<id>`, amount
+fixed to the order total). When M-Pesa confirms, the order is marked paid and the lorry count updates.
+
+Sample data: 10 checked lorries with Kenyan plates (`smptruck01`-`10`) and two sample loads
+(`smpload01` loading, `smpload02` on the road). Delete them in /control/ when real ones exist.

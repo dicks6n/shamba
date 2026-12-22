@@ -12,12 +12,13 @@
   <a class="btn sun sm hide-phone" href="/account/sell/">Sell · Uza</a>
   {% if user.is_authenticated %}
   <a class="btn ghost sm" href="{% if user.is_staff %}/control/{% else %}/account/{% endif %}"><span class="full">{{ user.get_short_name|default:"My account" }}</span><span class="short">Me</span></a>
-  <form method="post" action="/account/logout/" class="hide-phone">{% csrf_token %}<button class="btn ghost sm" type="submit">Log out</button></form>
+  <form method="post" action="/account/logout/" class="logout">{% csrf_token %}<button class="btn ghost sm" type="submit" aria-label="Log out"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="full">Log out</span></button></form>
   {% else %}<a class="btn ghost sm" href="/account/login/">Log in</a>{% endif %}
 {% endblock %}
 {% block extrastyle %}
 .top .sp{display:none}
 .short{display:none}
+.logout .btn{display:inline-flex;gap:6px;align-items:center}
 @media(max-width:600px){.top .full{display:none}.top .short{display:inline}.top .brand span{font-size:15px}}
 .page{max-width:1000px;margin:0 auto;padding:22px max(3vw,14px) 70px;display:grid;gap:18px}
 .narrow{max-width:520px;margin:0 auto;width:100%}
