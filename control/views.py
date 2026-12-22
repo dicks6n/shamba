@@ -243,7 +243,7 @@ def _rows(section, show, q):
                                                  x.get("basis"), x.get("ref")) if p)
             row["status_opts"] = LAND_STATUS
             row["checks"] = [(k, lab, (x.get("checks") or {}).get(k, "")) for k, lab in LAND_CHECKS]
-            row["view"] = f"/land/#l-{d.key}"
+            row["view"] = f"/land/{d.key}/"
         elif section == "produce":
             row["price"] = _kes(x.get("price")) + (f" / {x['unit']}" if x.get("unit") else "")
             row["sub"] = " · ".join(p for p in (f"{x.get('qty')} available" if x.get("qty") else "", x.get("grade"),
@@ -422,6 +422,8 @@ def act(request, section, key):
     data["updated"] = int(timezone.now().timestamp() * 1000)
     doc.data = data
     doc.save()
+    if coll == "orders" and data.get("poolId"):
+        recount_pool(data["poolId"])
     messages.success(request, msg)
     return redirect(back)
 
@@ -483,6 +485,32 @@ def orders(request, visits=False):
             r["paid"] = found.get(r["code"])
     section = "visits" if visits else "orders"
     return render(request, "control/orders.html", _ctx(request, section, rows=rows, tab=tab, visits=visits))
+
+
+def recount_pool(pid):
+    """Units taken on a shared lorry = confirmed, paid and collected shares (as the land page does)."""
+    pool = Doc.objects.filter(coll="pools", key=pid).first()
+    if not pool:
+        return
+    x = dict(pool.data or {})
+    q = 0
+    for o in Doc.objects.filter(coll="orders"):
+        o = o.data or {}
+        if o.get("poolId") == pid and o.get("status") in ("confirmed", "paid", "collected"):
+            try:
+                q += int(float(o.get("qty") or 0))
+            except (TypeError, ValueError):
+                pass
+    cap = int(float(x.get("capacity") or 0))
+    old = (x.get("reserved"), x.get("status"))
+    x["reserved"] = q
+    if x.get("status") == "open" and cap and q >= cap:
+        x["status"] = "full"
+    elif x.get("status") == "full" and q < cap:
+        x["status"] = "open"
+    if (x.get("reserved"), x.get("status")) != old:
+        pool.data = x
+        pool.save()
 
 
 # --- Payments ------------------------------------------------------------------------------

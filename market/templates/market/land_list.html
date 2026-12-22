@@ -1,0 +1,40 @@
+{% extends "members/base.html" %}
+{% block title %}Land for sale and lease{% endblock %}
+{% block brandsub %}Land · Ardhi{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}{% endblock %}
+{% block content %}
+<script>(function(h){var m;if(!h)return;if(m=h.match(/^#l-(.+)/))location.replace('/land/'+encodeURIComponent(m[1])+'/');
+else if(m=h.match(/^#f-(.+)/))location.replace('/produce/'+encodeURIComponent(m[1])+'/');else if(m=h.match(/^#p-(.+)/))location.replace('/lorries/'+encodeURIComponent(m[1])+'/');
+else if(/^#(farm)?produce$/.test(h))location.replace('/produce/');else if(/^#(pools|lorries)$/.test(h))location.replace('/lorries/');else if(/^#(transport|trucks?)$/.test(h))location.replace('/transport/');
+else if(h!=='#listings')location.replace('/explore/'+h)})(location.hash)</script>
+<a class="back" href="/">← Home</a>
+<div><p class="kicker" style="margin:0">Ardhi · Land</p><h1>Land for sale and lease</h1>
+  <p class="lead">Choose what you want, then press <b>Show land</b>. Plots with a green <b style="color:#11823b">✓ Checked</b> sign passed all four of our checks.</p></div>
+<div class="chips" role="navigation" aria-label="Buy or lease">
+  <a href="?{% if county %}county={{ county|urlencode }}{% endif %}" {% if not kind %}aria-current="page"{% endif %}>All land</a>
+  <a href="?kind=sale{% if county %}&amp;county={{ county|urlencode }}{% endif %}" {% if kind == "sale" %}aria-current="page"{% endif %}>To buy · Kununua</a>
+  <a href="?kind=lease{% if county %}&amp;county={{ county|urlencode }}{% endif %}" {% if kind == "lease" %}aria-current="page"{% endif %}>To lease · Kukodisha</a>
+</div>
+<form class="filters" method="get">{% if kind %}<input type="hidden" name="kind" value="{{ kind }}">{% endif %}
+  <label>County<select name="county"><option value="">All 47 counties</option>{% for c in counties %}<option {% if c == county %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <label>Town or area<input name="q" value="{{ q }}" placeholder="e.g. Kitengela"></label>
+  <label>Highest price<select name="max"><option value="">Any price</option>{% for v, l in prices %}<option value="{{ v }}" {% if v == max %}selected{% endif %}>Up to {{ l }}</option>{% endfor %}</select></label>
+  <label>Show first<select name="sort"><option value="">Checked land first</option><option value="cheap" {% if sort == "cheap" %}selected{% endif %}>Lowest price</option><option value="dear" {% if sort == "dear" %}selected{% endif %}>Highest price</option></select></label>
+  <label class="check" style="align-self:center"><input type="checkbox" name="verified" value="1" {% if verified %}checked{% endif %}> Checked land only</label>
+  <button class="btn big" type="submit">Show land</button>
+</form>
+<p style="margin:0;font-weight:700">{{ total }} plot{{ total|pluralize }} found{% if county %} in {{ county }}{% endif %}. {% if kind or county or q or verified or max %}<a href="/land/">Clear and show all</a>{% endif %}</p>
+<div class="grid3">
+{% for r in page %}
+  <a class="big-card" href="/land/{{ r.id }}/">
+    <div class="pic">{% if r.photos %}<img src="{{ r.photos.0 }}" alt="{{ r.x.title }}" loading="lazy">{% endif %}<div class="tags"><span>{{ r.kind }}</span>{% if r.verified %}<span class="v">✓ Checked</span>{% endif %}{% if r.sold %}<span class="r">{{ r.x.status|capfirst }}</span>{% elif r.reserved %}<span class="r">Reserved</span>{% endif %}</div></div>
+    <div class="body"><span class="price">{{ r.price }} <small>{{ r.per }}</small></span><h3>{{ r.x.title }}</h3>
+      <span class="meta">📍 {{ r.where }}</span>{% if r.size %}<span class="meta">📐 {{ r.size }}</span>{% endif %}{% if r.x.deed %}<span class="meta">📄 {{ r.x.deed }}</span>{% endif %}
+      <span class="cta">See this land</span></div>
+  </a>
+{% empty %}<div class="step" style="grid-column:1/-1"><h2>No land matches.</h2><p style="margin:0">Try another county, or <a href="/land/">show all land</a>. You can also call us and we will look for you.</p></div>{% endfor %}
+</div>
+{% if page.has_other_pages %}<div class="toolbar" style="justify-content:center">{% if page.has_previous %}<a class="btn light big" href="?{{ keep }}&amp;page={{ page.previous_page_number }}">← Back</a>{% endif %}<span style="font-weight:700">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn big" href="?{{ keep }}&amp;page={{ page.next_page_number }}">More land →</a>{% endif %}</div>{% endif %}
+{% include "market/_help.html" %}
+<p class="soft small" style="margin:0">Want the map, all filters and county directory? <a href="/explore/">Open advanced search</a>.</p>
+{% endblock %}

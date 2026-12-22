@@ -1,0 +1,12 @@
+{% extends "members/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}{% endblock %}
+{% block content %}
+<div class="step" style="max-width:720px;border-color:#11823b">
+  <div style="width:72px;height:72px;border-radius:50%;background:#11823b;color:#fff;display:grid;place-items:center;font-size:40px;font-weight:900">✓</div>
+  <h1>{{ title }}</h1><p class="lead" style="margin:0">Asante! {{ next }}</p>
+  <dl class="facts">{% for k, v in lines %}{% if v %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endif %}{% endfor %}</dl>
+  <div class="toolbar"><a class="btn big" href="{{ again.0 }}">{{ again.1 }}</a><a class="btn light big" href="/">Back to home</a></div>
+</div>
+{% include "market/_help.html" %}
+{% endblock %}

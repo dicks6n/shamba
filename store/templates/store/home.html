@@ -120,7 +120,9 @@
     <a class="svc" href="/land/?kind=sale"><div class="im">{% if pic_land %}<img src="{{ pic_land }}" alt="" loading="lazy">{% endif %}</div><div class="tx"><small>Nunua ardhi</small><b>Buy land</b><p>Plots, shambas and ranches with ready title deeds. Book a site visit online.</p><span class="go">Find land →</span></div></a>
     <a class="svc" href="/land/?kind=lease"><div class="im">{% if pic_lease %}<img src="{{ pic_lease }}" alt="" loading="lazy">{% endif %}</div><div class="tx"><small>Kodisha ardhi</small><b>Lease land</b><p>Farm land by the acre, by the season or by the year.</p><span class="go">Find land to lease →</span></div></a>
     <a class="svc" href="/account/sell/land/"><div class="im"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span></div><div class="tx"><small>Uza ardhi yako</small><b>Sell your land</b><p>Post it free. We check it and bring you serious buyers.</p><span class="go">Post your land →</span></div></a>
-    <a class="svc" href="/land/#farmproduce"><div class="im">{% if pic_produce %}<img src="{{ pic_produce }}" alt="" loading="lazy">{% endif %}</div><div class="tx"><small>Mazao ya shamba</small><b>Farm produce</b><p>Buy straight from farmers. Schools, hotels and traders order in bulk.</p><span class="go">Order produce →</span></div></a>
+    <a class="svc" href="/produce/"><div class="im">{% if pic_produce %}<img src="{{ pic_produce }}" alt="" loading="lazy">{% endif %}</div><div class="tx"><small>Mazao ya shamba</small><b>Farm produce</b><p>Buy straight from farmers. Schools, hotels and traders order in bulk.</p><span class="go">Order produce →</span></div></a>
+    <a class="svc" href="/lorries/"><div class="im">{% if pic_lorry %}<img src="{{ pic_lorry }}" alt="" loading="lazy">{% else %}<span class="ico">🚚</span>{% endif %}</div><div class="tx"><small>Shiriki lori</small><b>Share a lorry</b><p>Join other buyers on one lorry from the farm and pay the farm price.</p><span class="go">Join a lorry →</span></div></a>
+    <a class="svc" href="/transport/"><div class="im"><span class="ico" style="font-size:44px">🛻</span></div><div class="tx"><small>Sajili gari</small><b>Carry loads</b><p>Own a lorry, canter or pickup? Register and we send you farm loads.</p><span class="go">Register my vehicle →</span></div></a>
     <a class="svc" href="/materials/"><div class="im">{{ materials.0.art }}</div><div class="tx"><small>Vifaa vya ujenzi</small><b>Building materials</b><p>Ballast, sand, machine-cut stones, murram, cement and steel to your site.</p><span class="go">Order materials →</span></div></a>
     <a class="svc" href="/sacco/"><div class="im"><span class="ico" style="background:linear-gradient(135deg,#2a2a2a,#050505)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span></div><div class="tx"><small>Akiba na mikopo</small><b>Save and borrow</b><p>A free Sacco account and card. Your sales raise your loan limit.</p><span class="go">Open an account →</span></div></a>
   </div>
@@ -147,7 +149,7 @@
   </div>
 
   {% if produce %}
-  <div class="sh"><div><h2>Fresh from the farm</h2><p>Mazao kutoka shambani. Share a lorry with other buyers for the best price.</p></div><span class="sp2"></span><a class="more" href="/land/#farmproduce">All produce</a></div>
+  <div class="sh"><div><h2>Fresh from the farm</h2><p>Mazao kutoka shambani. Share a lorry with other buyers for the best price.</p></div><span class="sp2"></span><a class="more" href="/produce/">All produce</a></div>
   <div class="cards four">
   {% for f in produce %}<a class="lc" href="{{ f.link }}"><div class="pic">{% if f.photo %}<img src="{{ f.photo }}" alt="{{ f.title }}" loading="lazy">{% else %}{{ f.art }}{% endif %}</div>
     <div class="body"><span class="price">KES {{ f.price }} <small>/ {{ f.unit }}</small></span><h3>{{ f.title }}</h3><span class="meta">{{ f.where }}</span></div></a>{% endfor %}
@@ -188,7 +190,7 @@
   </div>
   <footer class="foot">
     <div><h3>{{ site_name }}</h3><span class="soft">{{ site_info.tag|default:"Land, farm produce and building materials across Kenya." }}</span>{% if site_info.phone %}<a href="tel:{{ site_info.phone }}">Call or WhatsApp {{ site_info.phone }}</a>{% endif %}{% if site_info.office %}<span class="soft" style="display:block">{{ site_info.office }}</span>{% endif %}</div>
-    <div><h3>Buy</h3><a href="/land/?kind=sale">Land for sale</a><a href="/land/?kind=lease">Land for lease</a><a href="/land/#farmproduce">Farm produce</a><a href="/materials/">Building materials</a></div>
+    <div><h3>Buy</h3><a href="/land/?kind=sale">Land for sale</a><a href="/land/?kind=lease">Land for lease</a><a href="/produce/">Farm produce</a><a href="/lorries/">Shared lorries</a><a href="/materials/">Building materials</a><a href="/transport/">Register a lorry</a></div>
     <div><h3>Sell</h3><a href="/account/sell/land/">Sell land</a><a href="/account/sell/produce/">Sell produce</a><a href="/account/sell/materials/">Sell materials</a><a href="/account/">My account</a></div>
     <div><h3>Money</h3><a href="/sacco/">Sacco savings</a><a href="/sacco/cards/">Shamba Pay card</a><a href="/sacco/loan/">Loans</a></div>
   </footer>

@@ -1,0 +1,38 @@
+{% extends "members/base.html" %}
+{% block title %}Join the {{ p.name }} lorry{% endblock %}
+{% block brandsub %}Lorries · Malori{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}
+form.steps,.narrow{display:grid;gap:16px;max-width:760px}
+.tiers3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiers3 div{border:2px solid #d6d6d6;border-radius:14px;padding:10px;text-align:center}.tiers3 div.on{border-color:#111;background:#111;color:#fff}.tiers3 b{display:block;font-size:20px}
+{% endblock %}
+{% block content %}
+<a class="back" href="/lorries/">← All lorries</a>
+<div class="narrow">
+  <div><p class="kicker" style="margin:0">{{ p.status_name }} · {{ x.ref }}</p><h1>{{ p.name }} lorry</h1>
+    <p class="lead" style="font-weight:700">{{ p.when }}</p></div>
+  <section class="step"><dl class="facts"><dt>From</dt><dd>{{ p.from }}</dd>{% if x.truck %}<dt>Lorry</dt><dd>{{ x.truck }} (checked transporter)</dd>{% endif %}{% if x.coordName %}<dt>Coordinator</dt><dd>{{ x.coordName }}</dd>{% endif %}</dl>
+    <div class="fillbar"><i style="width:{{ p.pct }}%"></i></div><p style="margin:0"><b>{{ p.pct }}% full.</b> {{ p.res }} of {{ p.cap }} {{ p.unit }} taken, <b>{{ p.left }} left</b>.</p></section>
+  {% if p.status != "open" %}<div class="errors"><p>This lorry is {{ p.status_name|lower }} and is not taking more buyers. <a href="/lorries/">See other lorries</a>.</p></div>{% else %}
+  {% if errors %}<div class="errors" role="alert"><p><b>Please fix this:</b></p><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+  <form class="steps" method="post" id="join">{% csrf_token %}
+    <section class="step"><h2><span class="n">1</span>How many? · Ngapi?</h2>{% with unit=p.unit max=p.left %}{% include "market/_qty.html" %}{% endwith %}
+      <p class="soft" style="margin:0">The more you buy, the lower the price:</p>
+      <div class="tiers3" id="tiers">{% for name, price, from in p.tiers %}<div data-t="{{ forloop.counter }}"><b>KES {{ price }}</b>{{ name }}<br><small>{{ from }} or more</small></div>{% endfor %}</div></section>
+    <section class="step"><h2><span class="n">2</span>Where will you collect?</h2>
+      {% if p.drops %}<div class="choice">{% for d in p.drops %}<label><input type="radio" name="drop" value="{{ d.name }}" {% if d.name == form.drop %}checked{% endif %}><span>{{ d.name }}<small>{{ d.where }}{% if d.time %} · {{ d.time }}{% endif %}</small></span></label>{% endfor %}</div>
+      {% else %}<p style="margin:0">The drop-off points are not set yet. We will call you with them.</p>{% endif %}</section>
+    {% with n=3 %}{% include "market/_contact.html" %}{% endwith %}
+    <div class="total" aria-live="polite"><span>Total to pay <small id="each"></small></span><b id="tot">KES 0</b></div>
+    <button class="btn big" type="submit">Join this lorry · Jiunge</button>
+    <p class="soft" style="margin:0">You do not pay now. We call you to confirm your place first.</p>
+  </form>
+  <script>(function(){var f=document.getElementById('join'),P={{ prices|safe }};
+  function upd(){var q=Math.max(0,Math.round(+f.qty.value||0)),t=q>=P.t3?3:q>=P.t2?2:1,e=P['p'+t]||P.p1;
+  document.querySelectorAll('#tiers [data-t]').forEach(function(x){x.classList.toggle('on',+x.dataset.t===t)});
+  document.getElementById('tot').textContent='KES '+(q*e).toLocaleString('en-KE');document.getElementById('each').textContent='('+q+' × KES '+e.toLocaleString('en-KE')+')'}
+  f.addEventListener('input',upd);upd()})()</script>
+  {% endif %}
+  {% if coord_wa %}<a class="btn wa big" href="{{ coord_wa }}" target="_blank" rel="noopener">WhatsApp the coordinator</a>{% endif %}
+</div>
+{% include "market/_help.html" %}
+{% endblock %}

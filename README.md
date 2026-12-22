@@ -164,3 +164,20 @@ Set `SITE` to test another address and `OUT` to change the screenshot folder.
 | `machakos.jpg` | [Plain view.jpg](https://commons.wikimedia.org/wiki/File:Plain_view.jpg) | Consolata Ndunda | CC BY-SA 4.0 |
 | `mara.jpg` | [Savanna landscape with trees, Northern Mara, Kenya.jpg](https://commons.wikimedia.org/wiki/File:Savanna_landscape_with_trees,_Northern_Mara,_Kenya.jpg) | Daniel Case | CC BY-SA 4.0 |
 | `tigoni.jpg` | [Tea Plantation in Tigoni, Kenya.jpg](https://commons.wikimedia.org/wiki/File:Tea_Plantation_in_Tigoni,_Kenya.jpg) | Cmwaura | CC BY-SA 4.0 |
+
+## Simple pages (one job each)
+
+Easy pages with big text and buttons, step-by-step forms, English with Swahili, a help bar
+(call or WhatsApp the business number set in /control/site/) and an "A+ Bigger text" button.
+No account is needed to order: a name and phone number are enough.
+
+| Page | What it does |
+|---|---|
+| `/land/` and `/land/<id>/` | Find land to buy or lease, see the four checks, book a visit |
+| `/produce/` and `/produce/<id>/` | Order farm produce (saved as a basket order for the team) |
+| `/lorries/` and `/lorries/<id>/` | Join a shared lorry; the price drops as you buy more |
+| `/transport/` | Lorry, canter and pickup owners register to carry loads |
+| `/explore/` | The old all-in-one page with the map and every filter |
+
+When the team confirms a lorry buyer in /control/orders/, the lorry's "units taken" updates by itself.
+Old links such as `/land/#l-<id>` still open the right page.

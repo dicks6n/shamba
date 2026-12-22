@@ -11,6 +11,7 @@ urlpatterns = [
     path("control/", include("control.urls")),
     path("materials/", include("materials.urls")),
     path("sacco/", include("sacco.urls")),
+    path("", include("market.urls")),
     path("account/", include("members.urls")),
     path("", include("store.urls")),
 ]

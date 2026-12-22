@@ -201,7 +201,7 @@ def home(request):
                      "kind": "For lease" if x.get("kind") == "lease" else "For sale",
                      "deed": x.get("deed", ""), "where": ", ".join(p for p in (x.get("area"), x.get("county")) if p),
                      "verified": x.get("review") == "verified" or len(x.get("checks") or {}) >= 4,
-                     "featured": bool(x.get("featured")), "link": f"/land/#l-{d.key}", "created": x.get("created") or 0})
+                     "featured": bool(x.get("featured")), "link": f"/land/{d.key}/", "created": x.get("created") or 0})
     for d in Doc.objects.filter(coll="produce"):
         x = d.data or {}
         if x.get("review") == "pending" or x.get("status") == "soldout":
@@ -209,7 +209,7 @@ def home(request):
         produce.append({"title": " ".join(p for p in (x.get("crop"), x.get("variety")) if p), "photo": _first_photo(x),
                         "art": produce_art(x.get("crop")), "price": _kes(x.get("price")), "unit": x.get("unit", ""),
                         "where": ", ".join(p for p in (x.get("area"), x.get("county")) if p),
-                        "link": "/land/#farmproduce", "created": x.get("created") or 0})
+                        "link": f"/produce/{d.key}/", "created": x.get("created") or 0})
     for d in live_materials():
         i = material_item(d)
         x = i["x"]

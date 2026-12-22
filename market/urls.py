@@ -1,0 +1,15 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("land/", views.land_list),
+    path("land/<str:key>/", views.land_detail),
+    path("produce/", views.produce_list),
+    path("produce/<str:key>/", views.produce_order),
+    path("produce/<str:key>/done/", views.produce_done),
+    path("lorries/", views.lorry_list),
+    path("lorries/<str:key>/", views.lorry_join),
+    path("lorries/<str:key>/done/", views.lorry_done),
+    path("transport/", views.transport),
+]

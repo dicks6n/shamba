@@ -1,0 +1,5 @@
+<div class="helpbar" role="note"><b>Need help? · Unahitaji msaada?</b><span>{% if help_phone %}Call us and we will do it with you.{% else %}Our team is here to help.{% endif %}</span><span class="sp"></span>
+{% if help_phone %}<a class="btn dark" href="tel:{{ help_phone }}">📞 Call {{ help_phone }}</a>{% endif %}{% if help_wa %}<a class="btn wa" href="{{ help_wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}</div>
+<button type="button" id="bigText" class="btn light" style="justify-self:start" aria-pressed="false">A+ Bigger text · Herufi kubwa</button>
+<script>(function(){var b=document.getElementById('bigText'),k='bigText';function set(on){document.documentElement.style.zoom=on?'1.2':'';b.setAttribute('aria-pressed',on);b.textContent=on?'A− Normal text':'A+ Bigger text · Herufi kubwa';try{localStorage.setItem(k,on?'1':'')}catch(e){}}
+var on=false;try{on=localStorage.getItem(k)==='1'}catch(e){}set(on);b.onclick=function(){on=!on;set(on)}})()</script>

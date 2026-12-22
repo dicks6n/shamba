@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "members",
     "materials",
     "sacco",
+    "market",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

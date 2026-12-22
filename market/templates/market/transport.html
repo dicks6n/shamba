@@ -1,0 +1,34 @@
+{% extends "members/base.html" %}
+{% block title %}Register your lorry or pickup{% endblock %}
+{% block brandsub %}Transport · Usafiri{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}form.steps{display:grid;gap:16px;max-width:760px}{% endblock %}
+{% block content %}
+<a class="back" href="/lorries/">← Shared lorries</a>
+{% if done %}
+<div class="step" style="max-width:720px;border-color:#11823b"><div style="width:72px;height:72px;border-radius:50%;background:#11823b;color:#fff;display:grid;place-items:center;font-size:40px;font-weight:900">✓</div>
+  <h1>Thank you, we have your details</h1><p class="lead" style="margin:0">Our team will call you on <b>{{ form.phone }}</b> to check your papers: ID, logbook, driving licence and insurance. When the check is done, we start sending you loads.</p>
+  <div class="toolbar"><a class="btn big" href="/">Back to home</a></div></div>
+{% else %}
+<div><p class="kicker" style="margin:0">Usafiri · Transport</p><h1>Carry loads for us</h1>
+  <p class="lead">Own a lorry, canter or pickup? Fill this in. We check your papers, then send you farm loads on your routes.</p></div>
+{% if errors %}<div class="errors" role="alert"><p><b>Please fix this:</b></p><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form class="steps" method="post">{% csrf_token %}
+  <section class="step"><h2><span class="n">1</span>Your vehicle · Gari lako</h2>
+    <div class="choice">{% for v in vehicles %}<label><input type="radio" name="type" value="{{ v }}" {% if v == form.type %}checked{% endif %}><span>{{ v }}</span></label>{% endfor %}</div>
+    <label class="f">How many tonnes can it carry?<input name="cap" type="number" inputmode="decimal" min="0.5" step="0.5" value="{{ form.cap }}" required></label>
+    <label class="f">Number plate (you can leave this empty)<input name="plate" value="{{ form.plate }}" placeholder="KDA 123A" style="text-transform:uppercase"></label>
+    <label class="check"><input type="checkbox" name="ins" value="1" {% if form.ins %}checked{% endif %}> It is insured, also for the goods it carries</label></section>
+  <section class="step"><h2><span class="n">2</span>Where you drive · Unaenda wapi</h2>
+    <label class="f">County where you are based<select name="county" required><option value="">Choose…</option>{% for c in counties %}<option {% if c == form.county %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+    <label class="f">Town<input name="town" value="{{ form.town }}"></label>
+    <label class="f">Routes you can drive<input name="routes" value="{{ form.routes }}" required placeholder="e.g. Nakuru to Nairobi, Narok to Kisii"></label>
+    <label class="f">Days you are free<input name="days" value="{{ form.days }}" placeholder="e.g. Monday to Saturday"></label></section>
+  <section class="step"><h2><span class="n">3</span>Your name and phone · Jina na simu</h2>
+    <label class="f">Your name<input name="name" value="{{ form.name }}" autocomplete="name" required></label>
+    <label class="f">Your phone number<input name="phone" type="tel" inputmode="tel" value="{{ form.phone }}" placeholder="0712 345 678" required></label>
+    <label class="check"><input type="checkbox" name="agree" value="1"> I agree that the team checks my ID, logbook, licence and insurance</label></section>
+  <button class="btn big" type="submit">Send my details · Tuma</button>
+</form>
+{% endif %}
+{% include "market/_help.html" %}
+{% endblock %}

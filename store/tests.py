@@ -26,7 +26,7 @@ class StoreTests(TestCase):
         self.assertContains(r, 'href="/sacco/"')
 
     def test_page_has_the_bridge_and_a_csrf_cookie(self):
-        r = self.client.get("/land/")
+        r = self.client.get("/explore/")
         self.assertContains(r, "window.claude = { use:")
         self.assertContains(r, "Shamba Yetu")
         self.assertIn("csrftoken", r.cookies)

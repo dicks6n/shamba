@@ -1,0 +1,27 @@
+{% extends "members/base.html" %}
+{% block title %}Shared lorries{% endblock %}
+{% block brandsub %}Lorries · Malori{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}{% endblock %}
+{% block content %}
+<a class="back" href="/">← Home</a>
+<div><p class="kicker" style="margin:0">Malori · Shared lorries</p><h1>Share a lorry, pay less</h1>
+  <p class="lead">Many buyers fill one lorry from the farm together, so everyone pays the farm price. Choose a lorry, press <b>Join this lorry</b>, and say how many you want.</p></div>
+<ol class="step" style="margin:0;padding:18px 20px 18px 44px;font-size:18px">
+  <li><b>Choose a lorry</b> going your way.</li><li><b>Say how many</b> and where you will collect.</li>
+  <li><b>We call you</b> to confirm and you pay.</li><li><b>When it is full it leaves</b>, and you collect at your drop-off point.</li></ol>
+<div class="grid3">
+{% for p in rows %}
+  <a class="big-card" href="/lorries/{{ p.id }}/">
+    <div class="pic">{% if p.photos %}<img src="{{ p.photos.0 }}" alt="" loading="lazy">{% else %}<div style="display:grid;place-items:center;height:100%;font-size:80px">🚚</div>{% endif %}<div class="tags"><span {% if p.status != "open" %}class="r"{% endif %}>{{ p.status_name }}</span></div></div>
+    <div class="body"><span class="meta" style="font-weight:800;color:#111">{{ p.when }}</span><h3>{{ p.name }} from {{ p.x.fromCounty }}</h3>
+      <span class="meta">📍 {{ p.from }}</span><span class="meta">➜ {% for d in p.drops %}{{ d.name }}{% if not forloop.last %} · {% endif %}{% empty %}Drop-offs to be set{% endfor %}</span>
+      <div class="fillbar" aria-hidden="true"><i style="width:{{ p.pct }}%"></i></div>
+      <span class="meta"><b>{{ p.pct }}% full</b> · {{ p.left }} {{ p.unit }} left</span>
+      <span class="price" style="font-size:20px">From KES {{ p.tiers.2.1 }} <small>per {{ p.unit }}</small></span>
+      <span class="cta">{% if p.status == "open" %}Join this lorry{% else %}See details{% endif %}</span></div>
+  </a>
+{% empty %}<div class="step" style="grid-column:1/-1"><h2>No lorries right now.</h2><p style="margin:0">Call us and tell us what you need. We start a new lorry when enough buyers ask. Or <a href="/produce/">order produce</a> on its own.</p></div>{% endfor %}
+</div>
+<div class="step" style="grid-template-columns:1fr auto;align-items:center"><div><h2>Do you own a lorry or pickup?</h2><p style="margin:0">Register and we send you loads to carry.</p></div><a class="btn big" href="/transport/">Register my vehicle</a></div>
+{% include "market/_help.html" %}
+{% endblock %}

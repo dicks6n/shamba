@@ -1,0 +1,23 @@
+{% extends "members/base.html" %}
+{% block title %}Farm produce{% endblock %}
+{% block brandsub %}Produce · Mazao{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}{% endblock %}
+{% block content %}
+<a class="back" href="/">← Home</a>
+<div><p class="kicker" style="margin:0">Mazao · Farm produce</p><h1>Buy straight from the farm</h1>
+  <p class="lead">Press <b>Order this</b> on what you want. Write how many and where to bring it. We call you to confirm. No account needed.</p></div>
+{% if open_pools %}<a class="step" href="/lorries/" style="text-decoration:none;color:#111;grid-template-columns:auto 1fr auto;align-items:center;background:#f2fbf5;border-color:#11823b"><span style="font-size:34px">🚚</span><span><b style="font-size:19px">Buy cheaper by sharing a lorry</b><br>{{ open_pools }} lorr{{ open_pools|pluralize:"y is,ies are" }} filling up now. Join with other buyers and pay less.</span><span class="btn">See lorries</span></a>{% endif %}
+{% if crops %}<div class="chips" aria-label="Choose a crop"><a href="/produce/" {% if not crop %}aria-current="page"{% endif %}>Everything</a>{% for c in crops %}<a href="?crop={{ c|urlencode }}" {% if c == crop %}aria-current="page"{% endif %}>{{ c }}</a>{% endfor %}</div>{% endif %}
+<div class="grid3">
+{% for f in rows %}
+  <a class="big-card" href="/produce/{{ f.id }}/">
+    <div class="pic">{% if f.photos %}<img src="{{ f.photos.0 }}" alt="{{ f.name }}" loading="lazy">{% else %}{{ f.art|safe }}{% endif %}<div class="tags"><span>{{ f.x.crop }}</span>{% if f.soldout %}<span class="r">Sold out</span>{% endif %}</div></div>
+    <div class="body"><span class="price">KES {{ f.price }} <small>per {{ f.x.unit }}</small></span><h3>{{ f.name }}</h3>
+      <span class="meta">📍 {{ f.where }}</span>{% if f.x.qty %}<span class="meta">📦 {{ f.x.qty }} {{ f.x.unit }} ready</span>{% endif %}{% if f.x.ready %}<span class="meta">📅 Ready {{ f.x.ready }}</span>{% endif %}
+      <span class="cta">{% if f.soldout %}See details{% else %}Order this{% endif %}</span></div>
+  </a>
+{% empty %}<div class="step" style="grid-column:1/-1"><h2>Nothing here right now.</h2><p style="margin:0">New harvests come every week. <a href="/produce/">See everything</a> or call us.</p></div>{% endfor %}
+</div>
+<div class="step" style="grid-template-columns:1fr auto;align-items:center"><div><h2>Do you grow food?</h2><p style="margin:0">Post your harvest and buyers will call you.</p></div><a class="btn big" href="/account/sell/produce/">Sell my harvest</a></div>
+{% include "market/_help.html" %}
+{% endblock %}

@@ -4,7 +4,7 @@ from . import views
 
 urlpatterns = [
     path("", views.home),
-    path("land/", views.page),
+    path("explore/", views.page),
     path("locations.json", views.locations),
     path("team/", views.team),
     path("_blob/<str:key>", views.blob),

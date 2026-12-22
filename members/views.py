@@ -224,8 +224,8 @@ def home(request):
             posts.append({"id": d.key, "kind": kind, "title": x.get("title") or f"{x.get('crop', '')} {x.get('variety', '')}".strip(),
                           "live": live, "ref": x.get("ref", ""), "created": d.created,
                           "photo": f"/_blob/{x['photos'][0]}" if x.get("photos") and isinstance(x["photos"][0], str) else "",
-                          "link": f"/land/#l-{d.key}" if kind == "land" else f"/materials/{d.key}/" if kind == "materials"
-                          else "/land/#farmproduce"})
+                          "link": f"/land/{d.key}/" if kind == "land" else f"/materials/{d.key}/" if kind == "materials"
+                          else f"/produce/{d.key}/"})
     posts.sort(key=lambda p: p["created"], reverse=True)
     visits, orders = [], []
     for d in Doc.objects.filter(coll="orders"):

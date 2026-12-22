@@ -1,0 +1,35 @@
+{% extends "members/base.html" %}
+{% block title %}{{ x.title }}{% endblock %}
+{% block brandsub %}Land · Ardhi{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}
+.actions{position:sticky;top:80px;display:grid;gap:12px}
+@media(max-width:860px){.two{grid-template-columns:1fr}.actions{position:static}}
+{% endblock %}
+{% block content %}
+<a class="back" href="/land/">← All land</a>
+<div class="two">
+  <div style="display:grid;gap:18px">
+    {% if r.photos %}<div class="gallery" aria-label="Photos, swipe to see more">{% for p in r.photos %}<img src="{{ p }}" alt="Photo {{ forloop.counter }} of {{ x.title }}" {% if not forloop.first %}loading="lazy"{% endif %}>{% endfor %}</div>
+    {% if r.photos|length > 1 %}<p class="soft" style="margin:-8px 0 0">Swipe to see {{ r.photos|length }} photos.</p>{% endif %}{% endif %}
+    <div><p class="kicker" style="margin:0">{{ r.kind }}{% if r.verified %} · <span style="color:#11823b">✓ Checked by our team</span>{% endif %}</p><h1>{{ x.title }}</h1></div>
+    {% if r.sold %}<div class="errors"><p>This land is already {{ x.status }}. <a href="/land/?county={{ x.county|urlencode }}">See other land in {{ x.county }}</a>.</p></div>{% elif r.reserved %}<div class="errors" style="background:#fff8e1;color:#7a5a00"><p>Someone has reserved this land. Call us to ask if it is still possible.</p></div>{% endif %}
+    <section class="step"><h2>About this land</h2><dl class="facts">{% for k, v in facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+      {% if x.feats %}<ul style="margin:0;padding-left:22px">{% for f in x.feats %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+      {% if x.desc %}<p style="margin:0;white-space:pre-line">{{ x.desc }}</p>{% endif %}</section>
+    <section class="step"><h2>Our four checks</h2>
+      <ul class="ticks">{% for lab, why, done in r.checks %}<li {% if not done %}class="no"{% endif %}><i>{% if done %}✓{% else %}–{% endif %}</i><div><b>{{ lab }}{% if not done %} (not done yet){% endif %}</b><span>{{ why }}</span></div></li>{% endfor %}</ul></section>
+  </div>
+  <aside class="actions">
+    <div class="step"><span class="price" style="font-family:Archivo,sans-serif;font-weight:900;font-size:32px">{{ r.price }}</span>{% if r.per %}<span class="soft" style="margin-top:-8px">{{ r.per }}</span>{% endif %}
+      <span style="font-weight:700">📍 {{ r.where }}</span>{% if r.size %}<span style="font-weight:700">📐 {{ r.size }}</span>{% endif %}
+      {% if not r.sold %}<a class="btn big" href="/account/visit/{{ r.id }}/">Book a visit to see it</a>
+      <p class="soft" style="margin:-4px 0 0;font-size:16px">Our team takes you to the land{% if vfee %} for KES {{ vfee }}, paid by M-Pesa{% endif %}. You choose the day.</p>{% endif %}
+      {% if wa %}<a class="btn wa big" href="{{ wa }}" target="_blank" rel="noopener">Ask on WhatsApp</a>{% endif %}
+      {% if help_phone %}<a class="btn light big" href="tel:{{ help_phone }}">📞 Call {{ help_phone }}</a>{% endif %}
+      <p class="soft" style="margin:0;font-size:15px">Reference {{ x.ref }}. Say it when you call. Never pay a seller before our checks and a signed agreement.</p></div>
+  </aside>
+</div>
+{% if similar %}<h2>More land in {{ x.county }}</h2><div class="grid3">{% for r in similar %}<a class="big-card" href="/land/{{ r.id }}/"><div class="pic">{% if r.photos %}<img src="{{ r.photos.0 }}" alt="" loading="lazy">{% endif %}<div class="tags"><span>{{ r.kind }}</span>{% if r.verified %}<span class="v">✓ Checked</span>{% endif %}</div></div><div class="body"><span class="price">{{ r.price }} <small>{{ r.per }}</small></span><h3>{{ r.x.title }}</h3><span class="meta">📍 {{ r.where }}</span></div></a>{% endfor %}</div>{% endif %}
+{% include "market/_help.html" %}
+{% endblock %}

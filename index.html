@@ -1358,7 +1358,7 @@ function openView(id){
   if($('#gp')){$('#gp').onclick=()=>step(-1);$('#gn').onclick=()=>step(1)}
   g.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
   g.onscroll=()=>{const i=Math.round(g.scrollLeft/g.clientWidth);if($('#gi'))$('#gi').textContent=`${i+1} of ${ph.length}`;if($('#gc'))$('#gc').innerHTML=credit(i)};
-  $('#vCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#l-'+r.id);toast('Link copied')}catch{toast('Copy the address bar to share this plot')}};
+  $('#vCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+'/land/'+r.id+'/');toast('Link copied')}catch{toast('Copy the address bar to share this plot')}};
   if($('#aEdit'))$('#aEdit').onclick=()=>{$('#dView').close();openPost(r)};
   if($('#aVer'))$('#aVer').onclick=()=>openVerify(r);
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{try{await db.doc('listings/'+r.id).update({status:b.dataset.st});toast('Status updated');$('#dView').close()}catch(e){writeFail(e)}});

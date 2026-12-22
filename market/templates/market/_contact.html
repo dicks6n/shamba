@@ -1,0 +1,6 @@
+<section class="step"><h2><span class="n">{{ n }}</span>Your name and phone · Jina na simu</h2>
+  <p class="soft" style="margin:0">We call you on this number. No account needed.</p>
+  <label class="f">Your name<input name="name" value="{{ form.name }}" autocomplete="name" required></label>
+  <label class="f">Your phone number<input name="phone" type="tel" inputmode="tel" value="{{ form.phone }}" placeholder="0712 345 678" autocomplete="tel" required></label>
+  <label class="f">Anything else? (you can leave this empty)<textarea name="note" style="min-height:80px">{{ form.note }}</textarea></label>
+</section>
