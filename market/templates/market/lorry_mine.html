@@ -7,6 +7,25 @@
 <div><p class="kicker" style="margin:0">Kazi za lori</p><h1>My lorry jobs</h1>
   <p class="lead">Loads buyers asked your lorry to carry. Open one to accept it, confirm buyers and start loading.</p></div>
 {% if not is_owner %}<div class="step"><h2>No lorry under your phone number</h2><p style="margin:0">Log in with the same phone number you used to register your lorry. Not registered yet? <a href="/transport/">Register your lorry</a>. Your lorry gets jobs after our team checks the papers.</p></div>{% endif %}
+{% include "market/_map_head.html" %}
+{% if posted %}<div class="msg ok" style="background:#e8f6ee;border-radius:12px;padding:12px 16px;font-weight:700">Your trip is posted. Farmers and buyers near the start and the end can now see it and call you.</div>{% endif %}
+{% if here %}<div class="msg ok" style="background:#e8f6ee;border-radius:12px;padding:12px 16px;font-weight:700">Your lorry's location is updated.</div>{% endif %}
+{% if is_owner %}
+<section class="step"><h2>My lorry is here now</h2><p style="margin:0">Press the button where your lorry is parked. Buyers and farmers nearby will find it.</p>
+  {% for t in my %}<form method="post" action="/lorries/truck/{{ t.id }}/here/" class="here" style="display:grid;gap:8px">{% csrf_token %}
+    <b><span class="plate">{{ t.x.plate|default:"Lorry" }}</span> {{ t.x.type }}{% if t.x.spot %} · last seen at {{ t.x.spot }}{% endif %}</b>
+    <input type="hidden" name="here_lat"><input type="hidden" name="here_lng"><input type="hidden" name="here_acc"><input type="hidden" name="here_how" value="gps"><input type="hidden" name="here_place" value="">
+    <button type="button" class="btn big" style="background:#11823b">📍 My lorry is here now</button><span class="soft hmsg"></span></form>{% endfor %}
+</section>
+<section class="step"><div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h2>My posted trips</h2><a class="btn" href="/lorries/trip/new/">+ Post a trip</a></div>
+  <p class="soft" style="margin:0">Going back empty from Nairobi or Mombasa, or coming with space? Post it and farmers on the way call you.</p>
+  {% for t in trips %}<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:10px">
+    <div><b>{{ t.x.fromSpot|default:"Start" }} → {{ t.x.toSpot|default:"Destination" }}</b><small class="soft" style="display:block">{{ t.kind }} · {{ t.x.date }}{% if t.x.space %} · {{ t.x.space }} t free{% endif %} · {% if t.x.status == "open" %}<b style="color:#11823b">Showing</b>{% else %}Closed{% endif %}</small></div>
+    {% if t.x.status == "open" %}<form method="post" action="/lorries/trip/{{ t.id }}/close/">{% csrf_token %}<button class="btn light sm">Lorry is full · close</button></form>{% endif %}</div>
+  {% empty %}<p style="margin:0">No trips posted yet.</p>{% endfor %}
+</section>
+<h2>Loads buyers asked you to carry</h2>
+{% endif %}
 <div class="grid3">{% for p in rows %}
   <a class="big-card" href="/lorries/{{ p.id }}/owner/"><div class="body"><span class="meta" style="font-weight:800;color:{% if p.status == 'asked' %}#b3261e{% else %}#111{% endif %}">{{ p.status_name }}</span>
     <h3>{{ p.name }} from {{ p.from }}</h3><span class="meta">➜ {% for d in p.drops %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
@@ -14,4 +33,10 @@
     <span class="cta">{% if p.status == "asked" %}Accept or say no{% else %}Open this job{% endif %}</span></div></a>
 {% empty %}{% if is_owner %}<div class="step" style="grid-column:1/-1"><h2>No jobs yet.</h2><p style="margin:0">When a buyer picks your lorry, the job shows here.</p></div>{% endif %}{% endfor %}</div>
 {% include "market/_help.html" %}
+<script>document.querySelectorAll('form.here button').forEach(function(b){b.onclick=function(){var f=b.form,m=f.querySelector('.hmsg');
+if(!navigator.geolocation){m.textContent='This phone cannot share its location.';return}b.disabled=true;b.textContent='Finding the lorry…';
+var best=null,id=navigator.geolocation.watchPosition(function(p){if(!best||p.coords.accuracy<best.accuracy){best=p.coords;m.textContent='Accurate to about '+Math.round(best.accuracy)+' m…'}
+if(best.accuracy<=15)done()},function(){b.disabled=false;b.textContent='📍 My lorry is here now';m.textContent='Could not get the location. Allow location for this site.'},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+function done(){navigator.geolocation.clearWatch(id);if(!best)return;f.here_lat.value=best.latitude.toFixed(6);f.here_lng.value=best.longitude.toFixed(6);f.here_acc.value=Math.round(best.accuracy);f.submit()}
+setTimeout(done,15000)}})</script>
 {% endblock %}

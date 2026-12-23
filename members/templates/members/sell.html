@@ -64,6 +64,11 @@
     <label class="f wide">Description<textarea name="desc">{{ data.desc }}</textarea></label>
   </div>
   {% endif %}
+  <section style="display:grid;gap:8px"><h2 style="font-size:20px">📍 Exact location on the map</h2>
+    <p class="soft" style="margin:0">Buyers and our team find the exact spot and get directions. Best: stand on the {% if what == "land" %}land{% elif what == "materials" %}yard or quarry{% else %}farm{% endif %} and press the green button. On a computer, search the place and drag the pin onto it on the satellite picture.</p>
+    {% include "market/_map_head.html" %}
+    {% with p="at" lat=pin.lat lng=pin.lng acc=pin.acc how=pin.how place=pin.place county_from="county" colour="#6d4c41" %}{% include "market/_where.html" %}{% endwith %}
+  </section>
   <datalist id="counties">{% for c in counties %}<option value="{{ c }}">{% endfor %}</datalist>
   <label class="f">Photos<input type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/gif" multiple><small class="soft" style="font-weight:500">Up to 12 clear photos, each under 10 MB. The first one shows on the card.</small></label>
   <label class="check"><input type="checkbox" name="agree" required> The details are true{% if what == "land" %} and I may sell or lease this land. I will show the documents during the checks{% endif %}.</label>

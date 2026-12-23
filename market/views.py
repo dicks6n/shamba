@@ -18,7 +18,7 @@ from urllib.parse import quote, urlencode
 
 from django.conf import settings
 from django.core.paginator import Paginator
-from django.http import Http404
+from django.http import FileResponse, Http404
 from django.shortcuts import redirect, render
 from django.utils import timezone
 
@@ -121,6 +121,16 @@ def _check_contact(form, errors):
         errors.append("Write a correct phone number, like 0712 345 678.")
 
 
+def _point(post, p):
+    from .near import read_point
+    return read_point(post, p)
+
+
+def _map():
+    from .near import map_ctx
+    return map_ctx()
+
+
 def _pay_ref(okey):
     return "ORD-" + okey.upper()
 
@@ -197,7 +207,12 @@ def land_detail(request, key):
         ("Title deed", x.get("deed")), ("Tenure", x.get("tenure")), ("Good for", x.get("use")),
         ("Reference", x.get("ref"))] if v]
     similar = [_land(o) for o in _live_land() if o.key != key and (o.data or {}).get("county") == x.get("county")][:3]
+    from . import geo
+    pt = geo.of(x)
     return render(request, "market/land_detail.html", {
+        "pt": pt, "directions": geo.directions(pt),
+        "pins": json.dumps([{"lat": pt[0], "lng": pt[1], "label": x.get("title", ""), "c": "#6d4c41", "t": "🏡"}]) if pt else "",
+        **_map(),
         "r": r, "x": x, "facts": facts, "similar": similar, "vfee": _int(s.get("vfee"), 1000),
         **_help(text), "wa": _wa(s.get("phone"), text)})
 
@@ -424,10 +439,11 @@ def transport(request):
                 "name": form["name"], "phone": form["phone"], "type": form["type"], "cap": _int(form["cap"]),
                 "plate": form["plate"].upper(), "county": form["county"], "town": form["town"],
                 "routes": form["routes"], "days": form["days"], "ins": bool(form["ins"]), "checks": {},
-                "status": "pending", "source": "transport page", "created": _now_ms(), "updated": _now_ms()})
+                "status": "pending", "source": "transport page", "created": _now_ms(), "updated": _now_ms(),
+                **_point(request.POST, "at")})
             done = True
     return render(request, "market/transport.html", {
-        "form": form, "errors": errors, "done": done, "vehicles": VEHICLES, "counties": _counties(), **_help()},
+        "form": form, "errors": errors, "done": done, "vehicles": VEHICLES, "counties": _counties(), **_map(), **_help()},
         status=400 if errors else 200)
 
 
@@ -616,7 +632,11 @@ def lorry_mine(request):
         return redirect("/account/login/?next=/lorries/mine/")
     rows = [_pool(d) for d in Doc.objects.filter(coll="pools") if (d.data or {}).get("truckId") in trucks]
     rows.sort(key=lambda p: (p["status"] not in ("asked", "open", "full", "loading"), -_int(p["x"].get("created"))))
-    return render(request, "market/lorry_mine.html", {"rows": rows, "is_owner": bool(trucks), **_help()})
+    from .near import my_trips
+    my = [{"id": d.key, "x": d.data or {}} for d in Doc.objects.filter(coll="transporters", key__in=trucks)]
+    return render(request, "market/lorry_mine.html", {"rows": rows, "is_owner": bool(trucks), "trips": my_trips(request),
+                                                      "my": my, "posted": request.GET.get("posted"),
+                                                      "here": request.GET.get("here"), **_map(), **_help()})
 
 
 # --- check an order and pay for it ---------------------------------------------------------------
@@ -692,3 +712,15 @@ def order_find(request):
     return render(request, "market/order_find.html", {"error": error, "num": request.GET.get("num", ""),
                                                       "phone": request.GET.get("phone", ""), "mine": mine, **_help()},
                   status=400 if error else 200)
+
+
+# --- map files (served by Django so no static-files setup is needed) ------------------------------
+VENDOR = {"leaflet.js": "application/javascript", "leaflet.css": "text/css", "where.js": "application/javascript"}
+
+
+def map_file(request, name):
+    if name not in VENDOR:
+        raise Http404
+    r = FileResponse(open(Path(__file__).resolve().parent / "vendor" / name, "rb"), content_type=VENDOR[name])
+    r["Cache-Control"] = "public, max-age=86400"
+    return r

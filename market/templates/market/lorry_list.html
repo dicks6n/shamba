@@ -24,6 +24,7 @@
   </a>
 {% empty %}<div class="step" style="grid-column:1/-1"><h2>No lorries right now.</h2><p style="margin:0">Call us and tell us what you need. We start a new lorry when enough buyers ask. Or <a href="/produce/">order produce</a> on its own.</p></div>{% endfor %}
 </div>
+<div class="step" style="grid-template-columns:auto 1fr auto;align-items:center;background:#fff8e1;border-color:#f2b705"><span style="font-size:34px">🟡</span><div><h2>Empty lorries going back to the farms</h2><p style="margin:0">Lorries that dropped food in Nairobi or Mombasa often go back empty. Find one near you and load it cheaply.</p></div><a class="btn big" href="/near/?what=lorries">Lorries near me</a></div>
 <section style="display:grid;gap:12px" id="fleet"><div><h2>Checked lorries you can use</h2><p class="soft" style="margin:4px 0 0">Every lorry here had its logbook, driving licence, insurance and inspection checked by our team. Press <b>Use this lorry</b> to start a load with it.</p></div>
   {% if tcounties %}<div class="chips" aria-label="Lorries by county"><a href="/lorries/#fleet" {% if not county %}aria-current="page"{% endif %}>All counties</a>{% for c in tcounties %}<a href="?county={{ c|urlencode }}#fleet" {% if c == county %}aria-current="page"{% endif %}>{{ c }}</a>{% endfor %}</div>{% endif %}
   <div class="fleet">{% for t in trucks %}<div class="t"><div><span class="plate">{{ t.plate|default:"No plate" }}</span>{% if t.sample %}<small style="color:#7a5a00;font-weight:700;margin-top:4px">Sample lorry</small>{% endif %}</div>

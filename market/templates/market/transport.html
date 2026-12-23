@@ -23,7 +23,11 @@
     <label class="f">Town<input name="town" value="{{ form.town }}"></label>
     <label class="f">Routes you can drive<input name="routes" value="{{ form.routes }}" required placeholder="e.g. Nakuru to Nairobi, Narok to Kisii"></label>
     <label class="f">Days you are free<input name="days" value="{{ form.days }}" placeholder="e.g. Monday to Saturday"></label></section>
-  <section class="step"><h2><span class="n">3</span>Your name and phone · Jina na simu</h2>
+  <section class="step"><h2><span class="n">3</span>Where is the lorry parked?</h2>
+    <p style="margin:0">Buyers and farmers near you find your lorry by distance. Press the green button where the lorry usually parks.</p>
+    {% include "market/_map_head.html" %}
+    {% with p="at" colour="#111" %}{% include "market/_where.html" %}{% endwith %}</section>
+  <section class="step"><h2><span class="n">4</span>Your name and phone · Jina na simu</h2>
     <label class="f">Your name<input name="name" value="{{ form.name }}" autocomplete="name" required></label>
     <label class="f">Your phone number<input name="phone" type="tel" inputmode="tel" value="{{ form.phone }}" placeholder="0712 345 678" required></label>
     <label class="check"><input type="checkbox" name="agree" value="1"> I agree that the team checks my ID, logbook, licence and insurance</label></section>

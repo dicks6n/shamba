@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="/map/leaflet.css">
+<script src="/map/leaflet.js" defer></script><script src="/map/where.js?v=2" defer></script>
+<script>window.SY_COUNTIES={% autoescape off %}{{ county_centres_json }}{% endautoescape %};</script>
+<style>
+.where{display:grid;gap:10px}
+.w-map,.sy-map{height:320px;border-radius:16px;border:1.5px solid var(--line);z-index:0}
+.sy-map{height:380px}
+.w-row{display:flex;gap:8px;flex-wrap:wrap}
+.w-row input{flex:1;min-width:180px}
+.w-info{margin:0;font-weight:700;font-size:16px;padding:10px 14px;border-radius:12px;background:#f4f4f4}
+.w-info.ok{background:#e8f6ee;color:#0d6b30}.w-info.mid{background:#fff6dc;color:#7a5a00}.w-info.bad{background:#fdecea;color:#b3261e}
+.w-coords{font-size:14px;color:var(--soft)}
+.w-results{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.w-results button{width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.w-results button:hover{border-color:#111}
+.w-quick{display:flex;flex-wrap:wrap;gap:6px}
+.w-quick button{border:1.5px solid #d6d6d6;background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.w-quick button.city{border-color:#111}
+.sy-pin span{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#111;color:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);font-size:15px}
+.sy-pin span>*{transform:rotate(45deg)}
+.leaflet-popup-content a{font-weight:800}
+</style>

@@ -1,0 +1,23 @@
+{% extends "members/base.html" %}
+{% block title %}My farm on the map{% endblock %}
+{% block brandsub %}Near me · Karibu nami{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}form.steps{display:grid;gap:16px;max-width:820px}{% endblock %}
+{% block content %}
+{% include "market/_map_head.html" %}
+<a class="back" href="/near/?what=farmers">← Farmers near me</a>
+<div><p class="kicker" style="margin:0">Shamba langu</p><h1>Put my farm on the map</h1>
+  <p class="lead">Farmers near you can find you to share a lorry, buy or sell seed, hire labour or sell to the same buyer. Your exact spot is never shown: others only see how far away you are.</p></div>
+{% if errors %}<div class="errors" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form class="steps" method="post">{% csrf_token %}
+  <section class="step"><h2><span class="n">1</span>Where is your farm?</h2>
+    <label class="f">County<select name="county"><option value="">Choose…</option>{% for c in counties %}<option {% if c == x.county %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+    {% with p="at" lat=x.lat lng=x.lng acc=x.acc how=x.how place=x.spot county_from="county" colour="#11823b" %}{% include "market/_where.html" %}{% endwith %}</section>
+  <section class="step"><h2><span class="n">2</span>About you</h2>
+    <label class="f">Your name<input name="name" value="{{ x.name|default:'' }}" required></label>
+    <label class="f">What do you grow or keep?<input name="crops" value="{{ x.crops|default:'' }}" placeholder="e.g. Maize, beans, dairy cows"></label>
+    <label class="f">Anything else? (you can leave this empty)<textarea name="about" style="min-height:80px" placeholder="e.g. Looking for others to share a lorry to Nairobi every Tuesday">{{ x.about|default:'' }}</textarea></label>
+    <label class="check"><input type="checkbox" name="show" value="1" {% if x.show or not x.updated %}checked{% endif %}> Show me to other farmers near me (logged-in members can call me)</label></section>
+  <button class="btn big" type="submit">Save my farm · Hifadhi</button>
+</form>
+{% include "market/_help.html" %}
+{% endblock %}

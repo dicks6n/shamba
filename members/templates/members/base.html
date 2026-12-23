@@ -3,7 +3,7 @@
 {% block brandsub %}{% if user.is_authenticated %}My account{% else %}Land · Produce · Building{% endif %}{% endblock %}
 {% block topright %}
   <nav class="mainnav" aria-label="Sections">
-    <a href="/land/" {% if tab == "land" %}aria-current="page"{% endif %}>Land</a><a href="/produce/" {% if tab == "produce" %}aria-current="page"{% endif %}>Produce</a><a href="/lorries/" {% if tab == "lorries" %}aria-current="page"{% endif %}>Lorries</a>
+    <a href="/land/" {% if tab == "land" %}aria-current="page"{% endif %}>Land</a><a href="/produce/" {% if tab == "produce" %}aria-current="page"{% endif %}>Produce</a><a href="/lorries/" {% if tab == "lorries" %}aria-current="page"{% endif %}>Lorries</a><a href="/near/" {% if tab == "near" %}aria-current="page"{% endif %}>Near me</a>
     <a href="/materials/" {% if tab == "materials" %}aria-current="page"{% endif %}>Materials</a>
     <a href="/sacco/" {% if tab == "sacco" %}aria-current="page"{% endif %}>Sacco</a>
   </nav>

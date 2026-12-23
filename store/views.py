@@ -17,7 +17,7 @@ from django.views.decorators.http import require_GET
 from .models import Asset, Doc
 
 PUBLIC = {"listings", "produce", "pools", "site", "materials"}
-TEAM_ONLY = {"orders", "transporters"}
+TEAM_ONLY = {"orders", "transporters", "farmers", "trips"}
 REVIEWED = {"listings", "produce", "materials", "pools"}         # pending posts stay hidden from the public
 NAME = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 MAX_DOC = 200_000                           # bytes of JSON per document

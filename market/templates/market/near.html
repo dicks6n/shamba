@@ -1,0 +1,70 @@
+{% extends "members/base.html" %}
+{% block title %}Near me{% endblock %}
+{% block brandsub %}Near me · Karibu nami{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}
+.res{display:grid;gap:10px}
+.hit{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;text-decoration:none;color:#111}
+.hit .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:var(--tint);overflow:hidden}
+.hit .ic img{width:100%;height:100%;object-fit:cover}
+.hit small{display:block;color:#555;font-size:15px}
+.hit .km{font-family:Archivo,sans-serif;font-weight:900;font-size:18px;white-space:nowrap}
+.hit .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tagk{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:4px}
+.tagk.empty{background:#fff1c7;color:#7a5a00}.tagk.incoming{background:#e3eefc;color:#0d47a1}
+@media(max-width:600px){.hit{grid-template-columns:auto 1fr}.hit .km{grid-column:2}}
+{% endblock %}
+{% block content %}
+{% include "market/_map_head.html" %}
+<a class="back" href="/">← Home</a>
+<div><p class="kicker" style="margin:0">Karibu nami · Near me</p><h1>Farmers, lorries and food near you</h1>
+  <p class="lead">Find farmers to work with, empty lorries going back to the farms, and lorries coming to Nairobi, Mombasa and other markets, all within the distance you choose.</p></div>
+<form class="filters" method="get" id="nearForm">
+  <input type="hidden" name="lat" value="{{ lat }}"><input type="hidden" name="lng" value="{{ lng }}"><input type="hidden" name="what" value="{{ what }}">
+  <button type="button" class="btn big" id="gpsNear" style="background:#11823b;grid-column:1/-1">📍 Use where I am now</button>
+  <label>Or choose a county<select name="county" onchange="this.form.lat.value='';this.form.lng.value='';this.form.submit()"><option value="">Choose…</option>{% for c in counties %}<option {% if c == county %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <label>How far?<select name="r" onchange="this.form.submit()">{% for k in radii %}<option value="{{ k }}" {% if k == r %}selected{% endif %}>Within {{ k }} km</option>{% endfor %}</select></label>
+  <p id="gpsMsg" class="soft" style="margin:0;grid-column:1/-1">{% if me and exact %}Using your exact location.{% elif me %}Using the middle of {{ county }} County. For exact distances, press the green button.{% endif %}</p>
+</form>
+<div class="chips" aria-label="Show">
+  <a href="?{% if lat %}lat={{ lat }}&amp;lng={{ lng }}&amp;{% endif %}county={{ county|urlencode }}&amp;r={{ r }}&amp;what=all" {% if what == "all" %}aria-current="page"{% endif %}>Everything</a>
+  <a href="?{% if lat %}lat={{ lat }}&amp;lng={{ lng }}&amp;{% endif %}county={{ county|urlencode }}&amp;r={{ r }}&amp;what=farmers" {% if what == "farmers" %}aria-current="page"{% endif %}>🧑🏾‍🌾 Farmers</a>
+  <a href="?{% if lat %}lat={{ lat }}&amp;lng={{ lng }}&amp;{% endif %}county={{ county|urlencode }}&amp;r={{ r }}&amp;what=lorries" {% if what == "lorries" %}aria-current="page"{% endif %}>🚚 Lorries</a>
+  <a href="?{% if lat %}lat={{ lat }}&amp;lng={{ lng }}&amp;{% endif %}county={{ county|urlencode }}&amp;r={{ r }}&amp;what=produce" {% if what == "produce" %}aria-current="page"{% endif %}>🥑 Produce</a>
+  <a href="?{% if lat %}lat={{ lat }}&amp;lng={{ lng }}&amp;{% endif %}county={{ county|urlencode }}&amp;r={{ r }}&amp;what=land" {% if what == "land" %}aria-current="page"{% endif %}>🏡 Land</a>
+</div>
+{% if not me %}<div class="step"><h2>Where are you?</h2><p style="margin:0">Press <b>Use where I am now</b> (your phone asks to share your location), or choose your county above.</p></div>
+{% else %}
+<div class="sy-map" data-points='{{ pins }}' data-me="{{ me.0 }},{{ me.1 }}" data-r="{{ r }}" aria-label="Map of results"></div>
+<p style="margin:0;font-weight:700">{{ count }} found within {{ r }} km.</p>
+{% if what == "all" or what == "farmers" %}<section class="res" id="farmers"><h2>🧑🏾‍🌾 Farmers near you ({{ out.farmers|length }})</h2>
+  {% if not has_profile %}<a class="step" href="/near/me/" style="text-decoration:none;color:#111;background:#f2fbf5;border-color:#11823b"><b style="font-size:18px">Are you a farmer? Put your farm on the map</b><span>Other farmers near you can find you to share lorries, seeds, labour and buyers.</span></a>{% endif %}
+  {% for f in out.farmers %}<div class="hit"><span class="ic">🧑🏾‍🌾</span><div><b>{{ f.x.name }}</b><small>{% if f.x.crops %}Grows {{ f.x.crops }}{% endif %}{% if f.x.spot %} · near {{ f.x.spot }}{% endif %}</small>{% if f.x.about %}<small>{{ f.x.about }}</small>{% endif %}
+    <div class="acts">{% if f.phone %}<a class="btn sm" href="tel:{{ f.phone }}">📞 Call</a>{% if f.wa %}<a class="btn wa sm" href="{{ f.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}{% else %}<a class="btn light sm" href="/account/login/?next={{ request.get_full_path|urlencode }}">Log in to call</a>{% endif %}</div></div><span class="km">{{ f.away }}</span></div>
+  {% empty %}<p class="soft" style="margin:0">No farmers listed within {{ r }} km yet. Try a bigger distance.</p>{% endfor %}</section>{% endif %}
+{% if what == "all" or what == "lorries" %}<section class="res" id="lorries"><h2>🚚 Empty and incoming lorries ({{ out.trips|length }})</h2>
+  {% for t in out.trips %}<div class="hit"><span class="ic">🚚</span><div><span class="tagk {{ t.x.kind }}">{{ t.kind }}</span><b>{{ t.x.fromSpot|default:"Start" }} → {{ t.x.toSpot|default:"Destination" }}</b>
+    <small><span class="plate" style="font-size:14px">{{ t.t.plate|default:"Lorry" }}</span> {{ t.t.type }} · {{ t.x.date }}{% if t.x.space %} · {{ t.x.space }} tonnes free{% endif %} · {{ t.which }}</small>{% if t.x.price %}<small>Price: {{ t.x.price }}</small>{% endif %}{% if t.x.note %}<small>{{ t.x.note }}</small>{% endif %}
+    <div class="acts">{% if t.phone %}<a class="btn sm" href="tel:{{ t.phone }}">📞 Call the driver</a>{% if t.wa %}<a class="btn wa sm" href="{{ t.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}{% elif logged %}<a class="btn light sm" href="/lorries/start/?truck={{ t.x.truckId }}">Use this lorry</a>{% else %}<a class="btn light sm" href="/account/login/?next={{ request.get_full_path|urlencode }}">Log in to call</a>{% endif %}</div></div><span class="km">{{ t.away }}</span></div>
+  {% empty %}<p class="soft" style="margin:0">No empty or incoming lorries posted within {{ r }} km right now.</p>{% endfor %}
+  <h3 style="margin-top:8px">Checked lorries based near you ({{ out.lorries|length }})</h3>
+  {% for t in out.lorries %}<div class="hit"><span class="ic"><span class="plate" style="font-size:11px;padding:1px 4px">{{ t.x.plate|default:"—" }}</span></span><div><b>{{ t.x.type }} · {{ t.x.cap }} tonnes</b><small>{{ t.x.town|default:t.x.county }}{% if not t.exact %} (county, approximate){% endif %} · Owner {{ t.first }}</small>{% if t.x.routes %}<small>Routes: {{ t.x.routes }}</small>{% endif %}
+    <div class="acts"><a class="btn sm" href="/lorries/start/?truck={{ t.id }}">Use this lorry</a>{% if t.phone %}<a class="btn light sm" href="tel:{{ t.phone }}">📞 Call</a>{% endif %}</div></div><span class="km">{{ t.away }}</span></div>
+  {% empty %}<p class="soft" style="margin:0">No checked lorries based within {{ r }} km.</p>{% endfor %}</section>{% endif %}
+{% if what == "all" or what == "produce" %}<section class="res" id="produce"><h2>🥑 Produce near you ({{ out.produce|length }})</h2>
+  {% for f in out.produce %}<a class="hit" href="/produce/{{ f.id }}/"><span class="ic">{% if f.photo %}<img src="{{ f.photo }}" alt="">{% else %}🥑{% endif %}</span><div><b>{{ f.x.crop }} {{ f.x.variety }}</b><small>KES {{ f.x.price }} per {{ f.x.unit }} · {{ f.x.spot|default:f.x.area }}, {{ f.x.county }}{% if not f.exact %} (approximate){% endif %}</small></div><span class="km">{{ f.away }}</span></a>
+  {% empty %}<p class="soft" style="margin:0">No produce within {{ r }} km.</p>{% endfor %}</section>{% endif %}
+{% if what == "all" or what == "land" %}<section class="res" id="land"><h2>🏡 Land near you ({{ out.land|length }})</h2>
+  {% for l in out.land %}<a class="hit" href="/land/{{ l.id }}/"><span class="ic">{% if l.photo %}<img src="{{ l.photo }}" alt="">{% else %}🏡{% endif %}</span><div><b>{{ l.x.title }}</b><small>{{ l.price }} · {{ l.x.area }}, {{ l.x.county }}{% if not l.exact %} (approximate){% endif %}</small></div><span class="km">{{ l.away }}</span></a>
+  {% empty %}<p class="soft" style="margin:0">No land within {{ r }} km.</p>{% endfor %}</section>{% endif %}
+{% endif %}
+<div class="step" style="grid-template-columns:1fr auto;align-items:center"><div><h2>Own a lorry?</h2><p style="margin:0">Going back empty from Nairobi or Mombasa? Post it, and farmers on your way will call you.</p></div><a class="btn big" href="/lorries/trip/new/">Post my lorry trip</a></div>
+{% include "market/_help.html" %}
+<script>
+document.getElementById('gpsNear').onclick=function(){var b=this,m=document.getElementById('gpsMsg'),f=document.getElementById('nearForm');
+if(!navigator.geolocation){m.textContent='This phone cannot share its location. Choose your county instead.';return}
+b.disabled=true;b.textContent='Finding you…';m.textContent='Allow location when your phone asks.';
+navigator.geolocation.getCurrentPosition(function(p){f.lat.value=p.coords.latitude.toFixed(6);f.lng.value=p.coords.longitude.toFixed(6);f.county.value='';f.submit()},
+function(e){b.disabled=false;b.textContent='📍 Use where I am now';m.textContent=e.code===1?'Location is blocked. Allow it in your browser settings, or choose your county.':'Could not find you. Choose your county instead.'},
+{enableHighAccuracy:true,timeout:20000,maximumAge:60000})};
+</script>
+{% endblock %}

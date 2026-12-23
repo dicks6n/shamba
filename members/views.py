@@ -302,6 +302,11 @@ def home(request):
         "seller": bool(posts) or (profile and profile.role in ("seller", "farmer"))})
 
 
+def _map_ctx():
+    from market.near import map_ctx
+    return map_ctx()
+
+
 @member_only
 def password(request):
     error = ""
@@ -367,6 +372,8 @@ def sell(request, what="land"):
             profile = Profile.objects.filter(user=request.user).first()
             phone = _local(profile.phone if profile else request.user.username)
             photos = _save_photos(request)
+            from market.near import read_point
+            data.update(read_point(request.POST, "at"))
             data.update({"owner": request.user.pk, "name": request.user.get_full_name() or phone, "phone": phone,
                          "photos": photos, "credits": [], "review": "pending",
                          "created": int(timezone.now().timestamp() * 1000), "source": "account"})
@@ -389,7 +396,8 @@ def sell(request, what="land"):
             return redirect("/account/")
     return render(request, "members/sell.html", {
         "what": what, "data": data, "errors": errors, "status": status, "plans": _plans(request.user),
-        "counties": sorted(_counties()), "cats": CATEGORIES, "deliveries": DELIVERY})
+        "counties": sorted(_counties()), "cats": CATEGORIES, "deliveries": DELIVERY,
+        "pin": {k: request.POST.get(f"at_{k}", "") for k in ("lat", "lng", "acc", "how", "place")}, **_map_ctx()})
 
 
 @member_only

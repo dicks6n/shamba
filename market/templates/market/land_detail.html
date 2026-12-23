@@ -17,6 +17,9 @@
     <section class="step"><h2>About this land</h2><dl class="facts">{% for k, v in facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
       {% if x.feats %}<ul style="margin:0;padding-left:22px">{% for f in x.feats %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
       {% if x.desc %}<p style="margin:0;white-space:pre-line">{{ x.desc }}</p>{% endif %}</section>
+    {% if pt %}<section class="step"><h2>📍 Where it is</h2>{% include "market/_map_head.html" %}
+      <div class="sy-map" data-points='{{ pins }}' data-base="Satellite" aria-label="Map of the land"></div>
+      <div class="toolbar"><a class="btn big" href="{{ directions }}" target="_blank" rel="noopener">Get directions</a><span class="soft">{% if x.spot %}{{ x.spot }} · {% endif %}{{ pt.0|floatformat:5 }}, {{ pt.1|floatformat:5 }}{% if x.acc %} (pinned to about {{ x.acc }} m){% endif %}</span></div></section>{% endif %}
     <section class="step"><h2>Our four checks</h2>
       <ul class="ticks">{% for lab, why, done in r.checks %}<li {% if not done %}class="no"{% endif %}><i>{% if done %}✓{% else %}–{% endif %}</i><div><b>{{ lab }}{% if not done %} (not done yet){% endif %}</b><span>{{ why }}</span></div></li>{% endfor %}</ul></section>
   </div>

@@ -1,0 +1,30 @@
+{% extends "members/base.html" %}
+{% block title %}Post my lorry trip{% endblock %}
+{% block brandsub %}Lorry owner · Mwenye lori{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "market/_simple.html" %}form.steps{display:grid;gap:16px;max-width:860px}{% endblock %}
+{% block content %}
+{% include "market/_map_head.html" %}
+<a class="back" href="/lorries/mine/">← My lorry jobs</a>
+<div><p class="kicker" style="margin:0">Safari ya lori</p><h1>Post my lorry trip</h1>
+  <p class="lead">Tell farmers and buyers where your lorry is going. People within reach of the start or the end of your trip will see it and call you.</p></div>
+{% if not trucks %}<div class="step"><h2>No checked lorry under your number</h2><p style="margin:0">Log in with the phone number you used to <a href="/transport/">register your lorry</a>. You can post trips after our team checks the papers.</p></div>
+{% else %}
+{% if errors %}<div class="errors" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form class="steps" method="post">{% csrf_token %}
+  <section class="step"><h2><span class="n">1</span>What kind of trip?</h2>
+    <div class="choice">{% for k, lab in kinds.items %}<label><input type="radio" name="kind" value="{{ k }}" {% if k == form.kind %}checked{% endif %}><span>{% if k == "empty" %}🟡 {% else %}🔵 {% endif %}{{ lab }}<small>{% if k == "empty" %}e.g. going back empty from Nairobi or Mombasa to the farms: farmers can load you cheaply{% else %}e.g. coming to Nairobi or Mombasa with space left for more produce{% endif %}</small></span></label>{% endfor %}</div>
+    <label class="f">Which lorry?<select name="truck">{% if trucks|length > 1 %}<option value="">Choose…</option>{% endif %}{% for t in trucks %}<option value="{{ t.key }}" {% if t.key == form.truck %}selected{% endif %}>{{ t.data.plate }} · {{ t.data.type }}</option>{% endfor %}</select></label></section>
+  <section class="step"><h2><span class="n">2</span>Where does it start?</h2>
+    {% with p="from" title="" colour="#e08a00" quick=True %}{% include "market/_where.html" %}{% endwith %}</section>
+  <section class="step"><h2><span class="n">3</span>Where is it going?</h2>
+    {% with p="to" title="" colour="#1565c0" quick=True gps="no" %}{% include "market/_where.html" %}{% endwith %}</section>
+  <section class="step"><h2><span class="n">4</span>When and how much space?</h2>
+    <label class="f">Day it leaves<input name="date" type="date" value="{{ form.date }}" required></label>
+    <label class="f">Free space (tonnes)<input name="space" type="number" min="0" step="0.5" value="{{ form.space }}" placeholder="e.g. 7"></label>
+    <label class="f">Price (you can leave this empty)<input name="price" value="{{ form.price }}" placeholder="e.g. KES 150 per bag, or ask"></label>
+    <label class="f">Note (you can leave this empty)<input name="note" value="{{ form.note }}" placeholder="e.g. Can pick up along Nakuru road"></label></section>
+  <button class="btn big" type="submit">Post my trip · Tangaza</button>
+</form>
+{% endif %}
+{% include "market/_help.html" %}
+{% endblock %}

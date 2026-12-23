@@ -1,0 +1,14 @@
+<div class="where" data-p="{{ p }}" data-colour="{{ colour|default:'#111' }}" {% if county_from %}data-county-from="{{ county_from }}"{% endif %}>
+  {% if title %}<b style="font-size:18px">{{ title }}</b>{% endif %}
+  {% if gps != "no" %}<button type="button" class="btn big w-gps" style="background:#11823b">📍 Use my location now (GPS)</button>
+  <p class="soft" style="margin:-4px 0 0;font-size:15px">Best done standing at the spot, outside. Or search below, or tap the map.</p>{% endif %}
+  {% if quick %}<div class="w-quick" aria-label="Main markets">{% for name, la, ln, c in markets %}<button type="button" class="{% if c == 'Nairobi' or c == 'Mombasa' %}city{% endif %}" data-quick="{{ la }},{{ ln }}" data-name="{{ name }}">{{ name }}</button>{% endfor %}</div>{% endif %}
+  <div class="w-row"><input class="w-search" placeholder="Search a village, town or market" aria-label="Search a place"><button type="button" class="btn light w-go">Search</button></div>
+  <ul class="w-results"></ul>
+  <div class="w-map" role="application" aria-label="Map: tap to place the pin, drag the pin to the exact spot"></div>
+  <p class="w-info">{% if lat %}Saved spot shown. Drag the pin to change it.{% else %}No spot chosen yet.{% endif %}</p>
+  <span class="w-coords"></span>
+  <label class="f">Name of the place<input name="{{ p }}_place" value="{{ place|default:'' }}" placeholder="e.g. Kiminini, near the church"></label>
+  <input type="hidden" name="{{ p }}_lat" value="{{ lat|default:'' }}"><input type="hidden" name="{{ p }}_lng" value="{{ lng|default:'' }}">
+  <input type="hidden" name="{{ p }}_acc" value="{{ acc|default:'' }}"><input type="hidden" name="{{ p }}_how" value="{{ how|default:'' }}">
+</div>

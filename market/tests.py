@@ -224,3 +224,64 @@ class OrdersAndPay(TestCase):
         self.assertEqual(Doc.objects.get(key="smpload01").data["status"], "loading")
         self.assertIn("KCB 233L", Doc.objects.get(key="smpload01").data["truck"])
         self.assertContains(self.client.get("/lorries/"), "Loading now")
+
+
+class NearMe(TestCase):
+    def setUp(self):
+        Doc.objects.create(coll="farmers", key="uX", data={"name": "Jane Wanjiru", "crops": "Kale", "lat": -1.2900,
+                                                         "lng": 36.8200, "show": True, "phone": "0711222333"})
+        Doc.objects.create(coll="farmers", key="uY", data={"name": "Hidden Farmer", "lat": -1.29, "lng": 36.82, "show": False})
+        Doc.objects.create(coll="farmers", key="uZ", data={"name": "Far Farmer", "lat": -0.30, "lng": 36.08, "show": True})
+
+    def test_geo(self):
+        from market import geo
+        self.assertAlmostEqual(geo.km((-1.2864, 36.8172), (-4.0435, 39.6682)), 440, delta=10)   # Nairobi to Mombasa
+        self.assertIsNone(geo.point("51.5", "-0.1"))                                             # London: not Kenya
+        b = geo.blur((-1.234567, 36.765432))
+        self.assertLess(geo.km(b, (-1.234567, 36.765432)), 0.4)
+
+    def test_farmers_within_radius_and_private(self):
+        r = self.client.get("/near/?lat=-1.2864&lng=36.8172&r=10&what=farmers")
+        self.assertContains(r, "Jane Wanjiru")
+        self.assertNotContains(r, "Hidden Farmer")
+        self.assertNotContains(r, "Far Farmer")
+        self.assertNotContains(r, "0711222333")                   # phone only for members
+        self.assertNotContains(r, "-1.29,")                       # exact spot never in the page
+        self.assertContains(r, "under 1 km away")
+        self.assertContains(r, "Log in to call")
+        u = get_user_model().objects.create_user("254700000009", password="pw-12345678")
+        self.client.force_login(u)
+        self.assertContains(self.client.get("/near/?lat=-1.2864&lng=36.8172&r=10&what=farmers"), "tel:0711222333")
+        self.assertContains(self.client.get("/near/?lat=-1.2864&lng=36.8172&r=200&what=farmers"), "Far Farmer")
+        self.assertEqual(self.client.get("/api/db/farmers").status_code, 403)
+
+    def test_county_fallback_and_sample_lorries(self):
+        r = self.client.get("/near/?county=Nairobi&r=25&what=lorries")
+        self.assertContains(r, "Empty lorry looking for a load")
+        self.assertContains(r, "Kongowea")   # the Mombasa to Nairobi empty refrigerated truck ends in Nairobi
+
+    def test_farm_profile_and_trip(self):
+        u = get_user_model().objects.create_user("254733000222", password="pw-12345678", first_name="Kamau")
+        self.client.force_login(u)
+        r = self.client.post("/near/me/", {"name": "Kamau", "crops": "Maize"})
+        self.assertContains(r, "Put your farm on the map", status_code=400)
+        self.client.post("/near/me/", {"name": "Kamau", "crops": "Maize", "show": "1", "at_lat": "-0.30", "at_lng": "36.08",
+                                       "at_acc": "6", "at_how": "gps", "at_place": "Lanet"})
+        x = Doc.objects.get(coll="farmers", key=f"u{u.pk}").data
+        self.assertEqual((x["lat"], x["lng"], x["acc"], x["spot"]), (-0.3, 36.08, 6, "Lanet"))
+        # a registered, approved lorry under the same phone can post a trip and update its spot
+        Doc.objects.create(coll="transporters", key="mytruck", data={"name": "Kamau", "phone": "0733000222",
+                                                                     "status": "approved", "plate": "KDB 111A"})
+        self.client.post("/lorries/trip/new/", {"kind": "empty", "truck": "mytruck", "date": "2099-01-01",
+                                                "from_lat": "-1.2869", "from_lng": "36.8306", "from_place": "Wakulima",
+                                                "to_lat": "-0.30", "to_lng": "36.08", "to_place": "Nakuru"})
+        t = Doc.objects.get(coll="trips", data__truckId="mytruck")
+        self.assertEqual((t.data["fromSpot"], t.data["toLat"], t.data["status"]), ("Wakulima", -0.3, "open"))
+        self.client.post("/lorries/truck/mytruck/here/", {"here_lat": "-0.31", "here_lng": "36.07", "here_acc": "9"})
+        self.assertEqual(Doc.objects.get(key="mytruck").data["lat"], -0.31)
+        self.client.post(f"/lorries/trip/{t.key}/close/")
+        self.assertEqual(Doc.objects.get(key=t.key).data["status"], "closed")
+
+    def test_map_files(self):
+        self.assertEqual(self.client.get("/map/leaflet.js")["Content-Type"], "application/javascript")
+        self.assertEqual(self.client.get("/map/nope.js").status_code, 404)

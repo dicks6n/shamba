@@ -199,3 +199,19 @@ fixed to the order total). When M-Pesa confirms, the order is marked paid and th
 
 Sample data: 10 checked lorries with Kenyan plates (`smptruck01`-`10`) and two sample loads
 (`smpload01` loading, `smpload02` on the road). Delete them in /control/ when real ones exist.
+
+## Near me: farmers, lorries and exact locations
+
+- Every form that needs a place (posting land, harvest or materials, registering a lorry, a farm
+  profile, a lorry trip) has a location picker: "Use my location now" keeps the phone's GPS reading
+  until it is within about 10 m, and the pin can be dragged on a satellite map to the exact spot.
+  Search uses OpenStreetMap; map tiles come from Esri (satellite) and OpenStreetMap (streets).
+  Leaflet is served from `market/vendor/` by `/map/<file>`, so no static-files setup is needed.
+- `/near/` lists farmers, empty and incoming lorries, checked lorries, produce and land within
+  5 to 200 km of the visitor (GPS or county centre), on a map.
+- Farmers join at `/near/me/`. Their exact spot is never shown: distance is measured from a point
+  rounded to about 500 m, and phone numbers show to logged-in members only.
+- Lorry owners post trips at `/lorries/trip/new/` (empty lorry looking for a load, or lorry with
+  space on the way), mostly to and from Nairobi and Mombasa markets, and tap "My lorry is here now"
+  at `/lorries/mine/`.
+- Land pages show the pin on a satellite map with a Get directions button.
